@@ -4,7 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import { BaseBadge, BaseButton, BaseInput, EmptyState } from '../../src/index'
 import { CATEGORIES, ENTRIES, ENTRY_LABEL, plain } from '../catalog'
-import { ART_SPRITE, NEW, artFor } from '../catalog-art'
+import { ART_SPRITE, HINT, NEW, artFor } from '../catalog-art'
 
 /**
  * Every component as a lightweight card: name, one-line summary, entry. No
@@ -184,10 +184,18 @@ function morph(event: MouseEvent) {
             class="cat-item"
             :style="{ '--i': Math.min(i, 17) }"
           >
-            <RouterLink :to="`/c/${e.name}`" class="cat-card focus-ring" @click="morph">
+            <RouterLink
+              :to="`/c/${e.name}`"
+              class="cat-card focus-ring"
+              :aria-describedby="HINT[e.name] ? `tip-${e.name}` : undefined"
+              @click="morph"
+            >
               <svg class="cat-art" aria-hidden="true">
                 <use :href="`#${artFor(e.name, e.category)}`" />
               </svg>
+              <span v-if="HINT[e.name]" :id="`tip-${e.name}`" class="cat-tip" role="tooltip">{{
+                HINT[e.name]
+              }}</span>
               <span class="cat-name site-mono" data-name>{{ e.name }}</span>
               <span class="cat-sum">{{ plain(e.summary) }}</span>
               <span class="cat-meta">
@@ -386,6 +394,38 @@ function morph(event: MouseEvent) {
     ),
     var(--color-canvas);
   transition: opacity var(--site-dur-2) var(--site-ease-out);
+}
+/* Inside the card, so an edge column can never push it off screen; it never
+   takes pointer events, so the card stays clickable. */
+.cat-tip {
+  position: absolute;
+  inset-inline: 12px;
+  top: 12px;
+  z-index: 2;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--site-dur-2) var(--site-ease-out),
+    transform var(--site-dur-2) var(--site-ease-out);
+}
+.cat-card:hover .cat-tip,
+.cat-card:focus-visible .cat-tip {
+  opacity: 1;
+  transform: none;
 }
 .cat-card:hover .cat-art {
   opacity: 0.92;

@@ -4,10 +4,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } f
 import type { Component } from 'vue'
 
 import { MATERIALS } from '../src/index'
-import { BaseToolbar } from '../src/web/index'
+import { BaseButton } from '../src/index'
+import { BaseModal, BaseToolbar } from '../src/web/index'
 import AiPromptPanel from './AiPromptPanel.vue'
 import { entryByName } from './catalog'
 import CodeBlock from './CodeBlock.vue'
+import StageSandbox from './StageSandbox.vue'
 
 /**
  * The preview stage: one live example with an in-stage material switcher
@@ -73,6 +75,21 @@ function onTabKey(event: KeyboardEvent) {
   if (event.key === 'Home') tab.value = 'code'
   if (event.key === 'End') tab.value = 'ai'
   void nextTick(() => document.getElementById(`tab-${tab.value}-${name}`)?.focus())
+}
+
+/* Bubble phase on purpose: a RouterLink (sandboxed, see StageSandbox) has
+   already handled and prevented its own click by the time it gets here, so
+   what is left is a real link that would leave the page. */
+const leaving = ref(false)
+function onLinkClick(event: MouseEvent) {
+  if (event.defaultPrevented) return
+  const link = (event.target as Element | null)?.closest?.('a[href]')
+  if (!link) return
+  const href = link.getAttribute('href') ?? ''
+  if (href.startsWith('#') && body.value?.querySelector(`[id="${CSS.escape(href.slice(1))}"]`))
+    return
+  event.preventDefault()
+  leaving.value = true
 }
 
 async function toggleQuad() {
@@ -164,18 +181,28 @@ function onKeydown(event: KeyboardEvent) {
         class="stage-body seam-local"
         :class="{ 'is-quad': quadOn, canvas: picked && !quadOn }"
         :data-material="!quadOn && picked ? picked : undefined"
+        @click="onLinkClick"
       >
         <template v-if="!quadOn">
-          <div class="stage-one"><component :is="example" /></div>
+          <div class="stage-one"><StageSandbox :example="example" /></div>
         </template>
         <template v-else>
           <div v-for="m in MATERIALS" :key="m" class="stage-cell canvas" :data-material="m">
             <span class="stage-chip site-mono">{{ m }}</span>
-            <component :is="example" />
+            <StageSandbox :example="example" />
           </div>
         </template>
       </div>
     </div>
+
+    <BaseModal v-model="leaving" title="This preview stays here" close-label="Close">
+      <p class="text-ink-soft text-sm">
+        Links in a preview do not navigate, so you cannot leave the page from here.
+      </p>
+      <template #actions>
+        <BaseButton @click="leaving = false">Close</BaseButton>
+      </template>
+    </BaseModal>
 
     <div v-if="drawer" :id="`code-${name}`" ref="drawerEl" class="stage-drawer">
       <div class="drawer-bar">

@@ -248,8 +248,15 @@
         display: none;
       }
 
+      .boot-stage.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms ease-out;
+      }
+
       .js .boot-stage {
         position: fixed;
+        z-index: 100;
         inset: 0;
         display: flex;
         flex-direction: column;

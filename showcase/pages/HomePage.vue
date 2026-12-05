@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 
+import AiFriendlySection from '../AiFriendlySection.vue'
 import FaqSection from '../FaqSection.vue'
 import FeatureSection from '../FeatureSection.vue'
 import InstallSection from '../InstallSection.vue'
@@ -21,5 +22,6 @@ const NewSection = defineAsyncComponent(() => import('../NewSection.vue'))
   <LooksSection class="home-defer" />
   <NewSection class="home-defer" />
   <InstallSection class="home-defer" />
+  <AiFriendlySection class="home-defer" />
   <FaqSection class="home-defer" />
 </template>

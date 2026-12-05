@@ -42,7 +42,16 @@ export { default as AuthShell } from './AuthShell.vue'
  *
  * @example
  * ```vue
- * <FabButton label="New entry" @click="create">+</FabButton>
+ * <div
+ *   class="rounded-shell border-hair surface relative h-96 w-full max-w-xs overflow-hidden border"
+ * >
+ *   <ul class="divide-hair flex h-full flex-col divide-y overflow-y-auto p-4 pb-24">
+ *     <li v-for="e in entries" :key="e" class="text-ink py-3 text-sm">{{ e }}</li>
+ *   </ul>
+ *   <div class="absolute inset-x-0 bottom-0 flex justify-end p-4">
+ *     <FabButton label="New entry" @click="create"><Plus class="size-5" /></FabButton>
+ *   </div>
+ * </div>
  * ```
  */
 export { default as FabButton } from './FabButton.vue'
@@ -69,7 +78,16 @@ export { default as LocaleSheet } from './LocaleSheet.vue'
  *
  * @example
  * ```vue
- * <OfflineBanner label="You are offline. Changes will sync when you are back." />
+ * <div
+ *   class="rounded-shell border-hair surface relative flex h-72 w-full max-w-sm flex-col gap-6 overflow-hidden border p-6"
+ * >
+ *   <OfflineBanner
+ *     :offline="offline"
+ *     label="You are offline. Changes will sync when you are back."
+ *   />
+ *   <BaseSwitch v-model="offline" label="Simulate offline" />
+ *   <p class="text-ink-soft mt-auto text-sm">The banner floats over the page; nothing reflows.</p>
+ * </div>
  * ```
  */
 export { default as OfflineBanner } from './OfflineBanner.vue'
@@ -78,13 +96,19 @@ export { default as OfflineBanner } from './OfflineBanner.vue'
  *
  * @example
  * ```vue
- * <TabShell>
- *   <RouterView />
- *
- *   <template #aside>
- *     <p>© 2026 My app</p>
- *   </template>
- * </TabShell>
+ * <div
+ *   class="rounded-shell border-hair h-[32rem] w-full max-w-sm transform-gpu overflow-hidden border [&_.shell-frame]:h-full [&_.shell-frame]:rounded-none [&_.shell-frame]:border-0 [&_.shell-frame]:shadow-none"
+ * >
+ *   <TabShell>
+ *     <template #chrome>
+ *       <TabBar :items="tabs" :active="active" label="Main" />
+ *     </template>
+ *     <main class="flex h-full flex-col gap-2 px-6 pt-10">
+ *       <h2 class="text-ink text-2xl font-semibold">{{ current.label }}</h2>
+ *       <p class="text-ink-soft text-sm">This is the {{ current.label.toLowerCase() }} tab.</p>
+ *     </main>
+ *   </TabShell>
+ * </div>
  * ```
  */
 export { default as TabShell } from './TabShell.vue'
@@ -93,22 +117,24 @@ export { default as TabShell } from './TabShell.vue'
  *
  * @example
  * ```vue
+ * <BaseButton @click="start">Start the tour</BaseButton>
  * <TourShell
  *   v-model="open"
  *   :index="step"
- *   :total="3"
+ *   :total="total"
  *   dialog-label="Welcome tour"
  *   skip-label="Skip"
  *   back-label="Back"
  *   next-label="Next"
- *   last-label="Start"
+ *   last-label="Done"
  *   :step-label="(n) => `Step ${n}`"
- *   @next="step++"
+ *   @next="next"
  *   @back="step--"
+ *   @goTo="(i) => (step = i)"
  *   @dismiss="open = false"
  * >
  *   <template #default="{ index }">
- *     <h2>Step {{ index + 1 }}</h2>
+ *     <h2 :key="index" class="text-ink text-3xl font-semibold">Step {{ index + 1 }}</h2>
  *   </template>
  * </TourShell>
  * ```

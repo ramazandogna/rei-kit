@@ -112,6 +112,8 @@ export { default as BaseAlert } from './components/BaseAlert.vue'
  * ```vue
  * <BaseBadge tone="success">Paid</BaseBadge>
  * ```
+ *
+ * @see {@link BaseChip} — the near-neighbour this is mistaken for
  */
 export { default as BaseBadge } from './components/BaseBadge.vue'
 /**
@@ -126,6 +128,8 @@ export { default as BaseBadge } from './components/BaseBadge.vue'
  *   <BaseButton as="a" href="/docs" variant="ghost">Read the docs</BaseButton>
  * </div>
  * ```
+ *
+ * @see {@link BaseLink} — the near-neighbour this is mistaken for
  */
 export { default as BaseButton } from './components/BaseButton.vue'
 /**
@@ -142,6 +146,8 @@ export { default as BaseButton } from './components/BaseButton.vue'
  *   <template #suffix><span aria-hidden="true">kg</span></template>
  * </BaseInput>
  * ```
+ *
+ * @see {@link PasswordInput} — the near-neighbour this is mistaken for
  */
 export { default as BaseInput } from './components/BaseInput.vue'
 /**
@@ -158,6 +164,8 @@ export { default as BaseInput } from './components/BaseInput.vue'
  *   <button type="button" role="menuitem" @click="signOut">Sign out</button>
  * </BaseMenu>
  * ```
+ *
+ * @see {@link BaseModal}, {@link BasePopover}, {@link CommandMenu}, {@link MegaMenu}, {@link NavLinks} — the near-neighbours this is mistaken for
  */
 export { default as BaseMenu } from './components/BaseMenu.vue'
 /**
@@ -171,6 +179,8 @@ export { default as BaseMenu } from './components/BaseMenu.vue'
  *   <p>Anything that belongs to a thumb.</p>
  * </BaseSheet>
  * ```
+ *
+ * @see {@link BaseDrawer}, {@link BaseModal} — the near-neighbours this is mistaken for
  */
 export { default as BaseSheet } from './components/BaseSheet.vue'
 /**
@@ -220,6 +230,8 @@ export { default as BaseCard } from './components/BaseCard.vue'
  *   @search="search"
  * />
  * ```
+ *
+ * @see {@link BaseSelect}, {@link TagsInput}, {@link TransferList} — the near-neighbours this is mistaken for
  */
 export { default as BaseCombobox } from './components/BaseCombobox.vue'
 export type { ComboboxOption } from './components/BaseCombobox.vue'
@@ -228,8 +240,14 @@ export type { ComboboxOption } from './components/BaseCombobox.vue'
  *
  * @example
  * ```vue
- * <BaseCheckbox v-model="remember" label="Remember me" />
+ * <div class="surface rounded-card flex w-72 max-w-full flex-col gap-3 p-5">
+ *   <BaseCheckbox v-model="news" label="Send me product news" hint="At most one email a month." />
+ *   <BaseCheckbox v-model="remember" label="Remember me" size="sm" />
+ *   <BaseCheckbox v-model="locked" label="Unavailable option" disabled />
+ * </div>
  * ```
+ *
+ * @see {@link BaseSwitch} — the near-neighbour this is mistaken for
  */
 export { default as BaseCheckbox } from './components/BaseCheckbox.vue'
 /**
@@ -237,14 +255,18 @@ export { default as BaseCheckbox } from './components/BaseCheckbox.vue'
  *
  * @example
  * ```vue
- * <BaseCheckboxGroup
- *   v-model="days"
- *   legend="Remind me on"
- *   :options="weekdays"
- *   select-all-label="Every weekday"
- *   :columns="2"
- * />
+ * <div class="surface rounded-card w-96 max-w-full p-5">
+ *   <BaseCheckboxGroup
+ *     v-model="days"
+ *     legend="Remind me on"
+ *     :options="weekdays"
+ *     select-all-label="Every weekday"
+ *     hint="Reminders arrive at 9:00."
+ *   />
+ * </div>
  * ```
+ *
+ * @see {@link BaseListbox}, {@link BaseRadioGroup} — the near-neighbours this is mistaken for
  */
 export { default as BaseCheckboxGroup } from './components/BaseCheckboxGroup.vue'
 export type { CheckboxOption } from './components/BaseCheckboxGroup.vue'
@@ -255,6 +277,8 @@ export type { CheckboxOption } from './components/BaseCheckboxGroup.vue'
  * ```vue
  * <BaseRadioGroup v-model="plan" legend="Plan" :options="plans" />
  * ```
+ *
+ * @see {@link BaseCheckboxGroup}, {@link BaseListbox}, {@link BaseSelect} — the near-neighbours this is mistaken for
  */
 export { default as BaseRadioGroup } from './components/BaseRadioGroup.vue'
 /**
@@ -264,6 +288,8 @@ export { default as BaseRadioGroup } from './components/BaseRadioGroup.vue'
  * ```vue
  * <BaseSelect v-model="currency" label="Currency" :options="options" placeholder="Choose one" />
  * ```
+ *
+ * @see {@link BaseCombobox}, {@link BaseListbox}, {@link BaseRadioGroup} — the near-neighbours this is mistaken for
  */
 export { default as BaseSelect } from './components/BaseSelect.vue'
 /**
@@ -273,6 +299,8 @@ export { default as BaseSelect } from './components/BaseSelect.vue'
  * ```vue
  * <BaseSlider v-model="goal" label="Daily goal" :min="5" :max="60" :step="5" show-value />
  * ```
+ *
+ * @see {@link NumberInput}, {@link SliderField} — the near-neighbours this is mistaken for
  */
 export { default as BaseSlider } from './components/BaseSlider.vue'
 
@@ -294,6 +322,8 @@ export { default as BaseSlider } from './components/BaseSlider.vue'
  *   hint="Drag for roughly right, type for exactly right."
  * />
  * ```
+ *
+ * @see {@link BaseSlider}, {@link NumberInput} — the near-neighbours this is mistaken for
  */
 export { default as SliderField } from './components/SliderField.vue'
 /**
@@ -303,6 +333,8 @@ export { default as SliderField } from './components/SliderField.vue'
  * ```vue
  * <BaseSpinner label="Loading entries" />
  * ```
+ *
+ * @see {@link ProgressBar} — the near-neighbour this is mistaken for
  */
 export { default as BaseSpinner } from './components/BaseSpinner.vue'
 /**
@@ -312,6 +344,8 @@ export { default as BaseSpinner } from './components/BaseSpinner.vue'
  * ```vue
  * <BaseSwitch v-model="reminders" label="Daily reminder" hint="Every evening at 21:00" />
  * ```
+ *
+ * @see {@link BaseCheckbox} — the near-neighbour this is mistaken for
  */
 export { default as BaseSwitch } from './components/BaseSwitch.vue'
 /**
@@ -323,6 +357,8 @@ export { default as BaseSwitch } from './components/BaseSwitch.vue'
  *   <template #amount="{ value }">{{ value }} ₺</template>
  * </BaseTable>
  * ```
+ *
+ * @see {@link DataTable} — the near-neighbour this is mistaken for
  */
 export { default as BaseTable } from './components/BaseTable.vue'
 export type { Column } from './components/BaseTable.vue'
@@ -372,14 +408,18 @@ export { default as FormField } from './components/FormField.vue'
  *
  * @example
  * ```vue
- * <ErrorBoundary @error="report">
- *   <RouterView />
- *
- *   <template #fallback="{ reset }">
- *     <p>That part of the page failed.</p>
- *     <BaseButton @click="reset">Try again</BaseButton>
- *   </template>
- * </ErrorBoundary>
+ * <div class="surface rounded-card flex w-80 max-w-full flex-col gap-3 p-5">
+ *   <ErrorBoundary>
+ *     <Widget />
+ *     <template #fallback="{ error, reset: retry }">
+ *       <BaseAlert tone="danger">Something broke: {{ (error as Error).message }}</BaseAlert>
+ *       <BaseButton size="sm" class="mt-2 w-fit" @click="reset(retry)">Try again</BaseButton>
+ *     </template>
+ *   </ErrorBoundary>
+ *   <BaseButton variant="ghost" size="sm" class="self-start" @click="broken = true">
+ *     Make it throw
+ *   </BaseButton>
+ * </div>
  * ```
  */
 export { default as ErrorBoundary } from './components/ErrorBoundary.vue'
@@ -388,10 +428,17 @@ export { default as ErrorBoundary } from './components/ErrorBoundary.vue'
  *
  * @example
  * ```vue
- * <PageContainer width="reading" as="article">
- *   <h1>A long read</h1>
- *   <p>Set at about 68 characters a line.</p>
- * </PageContainer>
+ * <div class="bg-muted rounded-card w-full max-w-2xl py-4">
+ *   <p class="text-ink-soft mb-2 text-center text-xs">Window edge, full width</p>
+ *   <PageContainer width="reading" as="article">
+ *     <div class="border-primary bg-canvas rounded-cell border border-dashed py-4 text-center">
+ *       <h3 class="text-ink text-base font-semibold">Capped at the reading measure</h3>
+ *       <p class="text-ink-soft px-4 text-sm">
+ *         Centred, with gutters, and never wider than about 68 characters a line.
+ *       </p>
+ *     </div>
+ *   </PageContainer>
+ * </div>
  * ```
  */
 export { default as PageContainer } from './components/PageContainer.vue'
@@ -400,11 +447,18 @@ export { default as PageContainer } from './components/PageContainer.vue'
  *
  * @example
  * ```vue
- * <PageHeader title="Settings">
- *   <template #right>
- *     <BaseButton size="sm" variant="ghost">Done</BaseButton>
- *   </template>
- * </PageHeader>
+ * <div class="surface rounded-card w-80 max-w-full px-2">
+ *   <PageHeader title="Settings" as="h2">
+ *     <template #left>
+ *       <BaseButton icon variant="ghost" size="sm" aria-label="Back"
+ *         ><ArrowLeft class="size-4"
+ *       /></BaseButton>
+ *     </template>
+ *     <template #right>
+ *       <BaseButton size="sm" variant="ghost">Done</BaseButton>
+ *     </template>
+ *   </PageHeader>
+ * </div>
  * ```
  */
 export { default as PageHeader } from './components/PageHeader.vue'
@@ -415,6 +469,8 @@ export { default as PageHeader } from './components/PageHeader.vue'
  * ```vue
  * <ProgressBar :value="18" :max="28" label="Course progress" />
  * ```
+ *
+ * @see {@link BaseSpinner} — the near-neighbour this is mistaken for
  */
 export { default as ProgressBar } from './components/ProgressBar.vue'
 /**
@@ -453,6 +509,8 @@ export { default as SectionHeading } from './components/SectionHeading.vue'
  * ```vue
  * <SegmentedControl v-model="range" :options="ranges" />
  * ```
+ *
+ * @see {@link ToggleGroup} — the near-neighbour this is mistaken for
  */
 export { default as SegmentedControl } from './components/SegmentedControl.vue'
 /**
@@ -460,11 +518,19 @@ export { default as SegmentedControl } from './components/SegmentedControl.vue'
  *
  * @example
  * ```vue
- * <SettingsGroup title="Notifications">
- *   <SettingsRow label="Daily reminder">
- *     <BaseSwitch v-model="reminders" label="Daily reminder" label-hidden />
- *   </SettingsRow>
- * </SettingsGroup>
+ * <div class="flex w-80 max-w-full flex-col gap-4">
+ *   <SettingsGroup title="Notifications">
+ *     <SettingsRow label="Daily reminder" description="Every day at 9:00">
+ *       <BaseSwitch v-model="reminders" label="Daily reminder" label-hidden />
+ *     </SettingsRow>
+ *     <SettingsRow label="Weekly digest" description="Sundays">
+ *       <BaseSwitch v-model="digest" label="Weekly digest" label-hidden />
+ *     </SettingsRow>
+ *   </SettingsGroup>
+ *   <p class="text-ink-soft text-xs">
+ *     Reminders {{ reminders ? 'on' : 'off' }}, digest {{ digest ? 'on' : 'off' }}.
+ *   </p>
+ * </div>
  * ```
  */
 export { default as SettingsGroup } from './components/SettingsGroup.vue'
@@ -473,15 +539,27 @@ export { default as SettingsGroup } from './components/SettingsGroup.vue'
  *
  * @example
  * ```vue
- * <SettingsGroup title="Account">
- *   <SettingsRow
- *     label="Language"
- *     description="English"
- *     :icon="Languages"
- *     interactive
- *     @click="openLanguages"
- *   />
- * </SettingsGroup>
+ * <div class="flex w-80 max-w-full flex-col gap-3">
+ *   <SettingsGroup title="Account">
+ *     <SettingsRow
+ *       label="Language"
+ *       description="English"
+ *       :icon="Languages"
+ *       interactive
+ *       @click="picked = 'Language'"
+ *     />
+ *     <SettingsRow
+ *       label="Appearance"
+ *       description="System"
+ *       :icon="Palette"
+ *       interactive
+ *       @click="picked = 'Appearance'"
+ *     />
+ *   </SettingsGroup>
+ *   <p class="text-ink-soft text-xs" aria-live="polite">
+ *     {{ picked ? `Opened: ${picked}` : 'Tap a row.' }}
+ *   </p>
+ * </div>
  * ```
  */
 export { default as SettingsRow } from './components/SettingsRow.vue'
@@ -490,8 +568,22 @@ export { default as SettingsRow } from './components/SettingsRow.vue'
  *
  * @example
  * ```vue
- * <SkeletonList :rows="4" label="Loading entries" />
+ * <div class="flex w-80 max-w-full flex-col gap-4">
+ *   <BaseSwitch v-model="loading" label="Loading" />
+ *   <SkeletonList v-if="loading" :rows="4" row-height="h-12" label="Loading entries" />
+ *   <ul v-else class="flex flex-col gap-1">
+ *     <li
+ *       v-for="entry in entries"
+ *       :key="entry"
+ *       class="surface rounded-card text-ink flex h-12 items-center px-4 text-sm"
+ *     >
+ *       {{ entry }}
+ *     </li>
+ *   </ul>
+ * </div>
  * ```
+ *
+ * @see {@link BaseSkeleton} — the near-neighbour this is mistaken for
  */
 export { default as SkeletonList } from './components/SkeletonList.vue'
 /**
@@ -539,7 +631,13 @@ export { default as LocaleLinks } from './components/LocaleLinks.vue'
  *
  * @example
  * ```vue
- * <GoogleButton label="Continue with Google" @click="signInWithGoogle" />
+ * <div class="surface rounded-card flex w-72 max-w-full flex-col gap-1 p-5">
+ *   <h3 class="text-ink text-base font-semibold">Welcome back</h3>
+ *   <p class="text-ink-soft mb-3 text-sm">Sign in to continue.</p>
+ *   <GoogleButton label="Continue with Google" @click="signInWithGoogle" />
+ *   <BaseSeparator label="or" spacing="sm" />
+ *   <p class="text-ink-soft text-center text-xs">Email sign-in is available too.</p>
+ * </div>
  * ```
  */
 export { default as GoogleButton } from './components/GoogleButton.vue'
@@ -548,8 +646,12 @@ export { default as GoogleButton } from './components/GoogleButton.vue'
  *
  * @example
  * ```vue
- * <TabBar :items="tabs" :active="active" label="Main" />
+ * <div class="relative h-28 w-full max-w-sm">
+ *   <TabBar :items="tabs" :active="active" label="Main" />
+ * </div>
  * ```
+ *
+ * @see {@link BaseTabs}, {@link NavLinks} — the near-neighbours this is mistaken for
  */
 export { default as TabBar } from './components/TabBar.vue'
 export type { TabItem } from './components/TabBar.vue'
@@ -568,6 +670,8 @@ export type { TabItem } from './components/TabBar.vue'
  *   @select="toast.info($event)"
  * />
  * ```
+ *
+ * @see {@link BaseCalendar} — the near-neighbour this is mistaken for
  */
 export { default as ActivityGrid } from './components/ActivityGrid.vue'
 /**
@@ -585,6 +689,8 @@ export { default as ActivityGrid } from './components/ActivityGrid.vue'
  *   :fill="(item) => (item.key === 'rei' ? 'bg-positive' : 'bg-muted')"
  * />
  * ```
+ *
+ * @see {@link DonutChart} — the near-neighbour this is mistaken for
  */
 export { default as BarChart } from './components/BarChart.vue'
 /**
@@ -599,6 +705,8 @@ export { default as BarChart } from './components/BarChart.vue'
  *   :fill="(_, index) => TONES[index % TONES.length]!"
  * />
  * ```
+ *
+ * @see {@link BarChart} — the near-neighbour this is mistaken for
  */
 export { default as DonutChart } from './components/DonutChart.vue'
 /**
@@ -608,13 +716,25 @@ export { default as DonutChart } from './components/DonutChart.vue'
  *
  * @example
  * ```vue
- * <!-- Nothing inside takes focus, so this becomes a named focus stop on its
- *      own and the far end stays reachable with a keyboard. -->
- * <ScrollArea axis="x" scrollbar="hidden" label="The year so far" class="max-w-sm">
- *   <p class="flex gap-3 whitespace-nowrap">
- *     <span v-for="month in MONTHS" :key="month" class="text-ink-soft text-sm">{{ month }}</span>
- *   </p>
- * </ScrollArea>
+ * <div class="w-80 max-w-full">
+ *   <p class="text-ink-soft mb-2 text-xs">Scroll sideways →</p>
+ *   <ScrollArea
+ *     axis="x"
+ *     scrollbar="hidden"
+ *     label="The year so far"
+ *     class="[--scroll-fade-color:var(--color-canvas)]"
+ *   >
+ *     <p class="flex gap-2 py-1 whitespace-nowrap">
+ *       <span
+ *         v-for="month in MONTHS"
+ *         :key="month"
+ *         class="surface rounded-control text-ink px-4 py-2 text-sm"
+ *       >
+ *         {{ month }}
+ *       </span>
+ *     </p>
+ *   </ScrollArea>
+ * </div>
  * ```
  */
 export { default as ScrollArea } from './components/ScrollArea.vue'
@@ -661,9 +781,22 @@ export { default as AnnounceHost } from './components/AnnounceHost.vue'
  *
  * @example
  * ```vue
- * <form class="flex flex-col gap-3" novalidate @submit.prevent="submit">
- *   <!-- Takes focus itself the first time the form is rejected, so the
- *        reader is not left on a button that appeared to do nothing. -->
+ * <form class="flex w-80 max-w-full flex-col gap-3" novalidate @submit.prevent="submitted = true">
+ *   <BaseInput
+ *     v-model="email"
+ *     label="Email"
+ *     type="email"
+ *     :error="errors['email']"
+ *     :field-id="fieldId('email')"
+ *   />
+ *   <PasswordInput
+ *     v-model="password"
+ *     label="Password"
+ *     toggle-label="Show password"
+ *     :error="errors['password']"
+ *     :field-id="fieldId('password')"
+ *   />
+ *   <!-- Beside the button that was pressed: on a short form, no scroll at all. -->
  *   <ErrorSummary
  *     :errors="errors"
  *     title="There are fields to fix"
@@ -671,27 +804,6 @@ export { default as AnnounceHost } from './components/AnnounceHost.vue'
  *     :field-id="fieldId"
  *     :fields="['email', 'password']"
  *   />
- *
- *   <!-- The same function on both sides: the summary builds the href from it
- *        and each field takes its id from it, so the link lands on the field. -->
- *   <BaseInput
- *     v-model="email"
- *     label="Email"
- *     type="email"
- *     autocomplete="email"
- *     :error="errors['email']"
- *     :field-id="fieldId('email')"
- *   />
- *
- *   <PasswordInput
- *     v-model="password"
- *     label="Password"
- *     toggle-label="Show password"
- *     autocomplete="new-password"
- *     :error="errors['password']"
- *     :field-id="fieldId('password')"
- *   />
- *
  *   <BaseButton type="submit" class="self-start">Sign up</BaseButton>
  * </form>
  * ```
@@ -736,6 +848,8 @@ export { default as AvatarStack } from './components/AvatarStack.vue'
  *   :min="todayKey()"
  * />
  * ```
+ *
+ * @see {@link ActivityGrid}, {@link BaseDatePicker} — the near-neighbours this is mistaken for
  */
 export { default as BaseCalendar } from './components/BaseCalendar.vue'
 /**
@@ -754,6 +868,8 @@ export { default as BaseCalendar } from './components/BaseCalendar.vue'
  *   />
  * </div>
  * ```
+ *
+ * @see {@link BaseBadge} — the near-neighbour this is mistaken for
  */
 export { default as BaseChip } from './components/BaseChip.vue'
 /**
@@ -772,6 +888,8 @@ export { default as BaseKbd } from './components/BaseKbd.vue'
  * ```vue
  * <BaseListbox v-model="chosen" mode="multiple" :options="people" label="People with access" />
  * ```
+ *
+ * @see {@link BaseCheckboxGroup}, {@link BaseRadioGroup}, {@link BaseSelect}, {@link TransferList} — the near-neighbours this is mistaken for
  */
 export { default as BaseListbox } from './components/BaseListbox.vue'
 export type { ListboxOption } from './components/BaseListbox.vue'
@@ -785,6 +903,8 @@ export type { ListboxOption } from './components/BaseListbox.vue'
  *   <BaseLink href="https://vuejs.org" external>Vue guide</BaseLink>.
  * </p>
  * ```
+ *
+ * @see {@link BaseButton} — the near-neighbour this is mistaken for
  */
 export { default as BaseLink } from './components/BaseLink.vue'
 /**
@@ -805,9 +925,19 @@ export { default as BaseRating } from './components/BaseRating.vue'
  *
  * @example
  * ```vue
- * <p>Signed in already?</p>
- * <BaseSeparator label="or" />
- * <p>Create an account.</p>
+ * <div class="flex w-72 max-w-full flex-col items-stretch">
+ *   <p class="text-ink text-sm">Signed in already?</p>
+ *   <BaseSeparator label="or" />
+ *   <p class="text-ink text-sm">Create an account.</p>
+ *   <BaseSeparator />
+ *   <div class="text-ink-soft flex h-6 items-center text-sm">
+ *     <span>Docs</span>
+ *     <BaseSeparator orientation="vertical" spacing="sm" />
+ *     <span>Blog</span>
+ *     <BaseSeparator orientation="vertical" spacing="sm" />
+ *     <span>Changelog</span>
+ *   </div>
+ * </div>
  * ```
  */
 export { default as BaseSeparator } from './components/BaseSeparator.vue'
@@ -824,6 +954,8 @@ export { default as BaseSeparator } from './components/BaseSeparator.vue'
  *   </div>
  * </div>
  * ```
+ *
+ * @see {@link SkeletonList} — the near-neighbour this is mistaken for
  */
 export { default as BaseSkeleton } from './components/BaseSkeleton.vue'
 /**
@@ -918,6 +1050,8 @@ export { default as FileDrop } from './components/FileDrop.vue'
  *   :max="5"
  * />
  * ```
+ *
+ * @see {@link BaseCombobox}, {@link TransferList} — the near-neighbours this is mistaken for
  */
 export { default as TagsInput } from './components/TagsInput.vue'
 /**
@@ -937,6 +1071,8 @@ export { default as TagsInput } from './components/TagsInput.vue'
  *   hint="Stored as HH:mm, shown in your own clock."
  * />
  * ```
+ *
+ * @see {@link BaseDatePicker} — the near-neighbour this is mistaken for
  */
 export { default as TimePicker } from './components/TimePicker.vue'
 /**
@@ -952,6 +1088,8 @@ export { default as TimePicker } from './components/TimePicker.vue'
  *   </template>
  * </BaseTimeline>
  * ```
+ *
+ * @see {@link BaseStepper} — the near-neighbour this is mistaken for
  */
 export { default as BaseTimeline } from './components/BaseTimeline.vue'
 export type { TimelineEvent } from './components/BaseTimeline.vue'
@@ -972,6 +1110,8 @@ export type { DateRange } from './components/BaseCalendar.vue'
  *   next-label="Next month"
  * />
  * ```
+ *
+ * @see {@link BaseCalendar}, {@link TimePicker} — the near-neighbours this is mistaken for
  */
 export { default as BaseDatePicker } from './components/BaseDatePicker.vue'
 export type { DatePreset } from './components/BaseDatePicker.vue'
@@ -991,6 +1131,8 @@ export type { DatePreset } from './components/BaseDatePicker.vue'
  *   </template>
  * </BasePopconfirm>
  * ```
+ *
+ * @see {@link ResponsiveDialog} — the near-neighbour this is mistaken for
  */
 export { default as BasePopconfirm } from './components/BasePopconfirm.vue'
 /**
@@ -1010,6 +1152,8 @@ export { default as BasePopconfirm } from './components/BasePopconfirm.vue'
  *   </template>
  * </BasePopover>
  * ```
+ *
+ * @see {@link BaseMenu}, {@link BaseModal} — the near-neighbours this is mistaken for
  */
 export { default as BasePopover } from './components/BasePopover.vue'
 export type { PopoverTriggerProps } from './components/BasePopover.vue'
@@ -1020,6 +1164,8 @@ export type { PopoverTriggerProps } from './components/BasePopover.vue'
  * ```vue
  * <ToggleGroup v-model="marks" mode="multiple" :options="marksOptions" label="Text style" />
  * ```
+ *
+ * @see {@link SegmentedControl} — the near-neighbour this is mistaken for
  */
 export { default as ToggleGroup } from './components/ToggleGroup.vue'
 /**
@@ -1036,6 +1182,8 @@ export { default as ToggleGroup } from './components/ToggleGroup.vue'
  *   increment-label="More guests"
  * />
  * ```
+ *
+ * @see {@link BaseSlider}, {@link SliderField} — the near-neighbours this is mistaken for
  */
 export { default as NumberInput } from './components/NumberInput.vue'
 /**
@@ -1065,6 +1213,8 @@ export { default as PinInput } from './components/PinInput.vue'
  *   autocomplete="new-password"
  * />
  * ```
+ *
+ * @see {@link BaseInput} — the near-neighbour this is mistaken for
  */
 export { default as PasswordInput } from './components/PasswordInput.vue'
 /**
@@ -1085,15 +1235,22 @@ export { default as CircularProgress } from './components/CircularProgress.vue'
  *
  * @example
  * ```vue
- * <BaseStepper
- *   v-model="step"
- *   :steps="steps"
- *   label="Sign-up"
- *   interactive
- *   :state-labels="{ complete: 'done', error: 'needs attention' }"
- * />
- * <BaseButton class="mt-4" @click="step = 'payment'">Next</BaseButton>
+ * <div class="flex w-96 max-w-full flex-col gap-5">
+ *   <BaseStepper
+ *     v-model="step"
+ *     :steps="steps"
+ *     label="Sign-up"
+ *     interactive
+ *     :state-labels="{ complete: 'done', error: 'needs attention' }"
+ *   />
+ *   <div class="flex justify-between">
+ *     <BaseButton variant="ghost" :disabled="index === 0" @click="go(-1)">Back</BaseButton>
+ *     <BaseButton :disabled="index === steps.length - 1" @click="go(1)">Next</BaseButton>
+ *   </div>
+ * </div>
  * ```
+ *
+ * @see {@link BaseTimeline} — the near-neighbour this is mistaken for
  */
 export { default as BaseStepper } from './components/BaseStepper.vue'
 export type { StepperStep } from './components/BaseStepper.vue'

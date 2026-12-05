@@ -9,8 +9,23 @@
  *
  * @example
  * ```vue
- * <NumberTicker :value="balance" :format="{ style: 'currency', currency: 'TRY' }" />
+ * <div class="flex flex-col items-center gap-6">
+ *   <NumberTicker
+ *     :value="balance"
+ *     :format="{ style: 'currency', currency: 'TRY' }"
+ *     class="text-ink text-5xl font-semibold tabular-nums sm:text-6xl"
+ *   />
+ *   <div class="flex gap-2">
+ *     <BaseButton variant="secondary" @click="change(-1250)">−</BaseButton>
+ *     <BaseButton variant="secondary" @click="balance = Math.round(Math.random() * 99999)">
+ *       Random
+ *     </BaseButton>
+ *     <BaseButton variant="secondary" @click="change(1250)">+</BaseButton>
+ *   </div>
+ * </div>
  * ```
+ *
+ * @see {@link CountUp} — the near-neighbour this is mistaken for
  */
 export { default as NumberTicker } from './NumberTicker.vue'
 /**
@@ -18,8 +33,19 @@ export { default as NumberTicker } from './NumberTicker.vue'
  *
  * @example
  * ```vue
- * <CountUp :value="12480" />
+ * <div class="flex flex-col items-center gap-6">
+ *   <CountUp :value="total" class="text-ink text-5xl font-semibold tabular-nums sm:text-6xl" />
+ *   <div class="flex gap-2">
+ *     <BaseButton variant="secondary" @click="change(-1000)">−</BaseButton>
+ *     <BaseButton variant="secondary" @click="total = Math.round(Math.random() * 99999)">
+ *       Random
+ *     </BaseButton>
+ *     <BaseButton variant="secondary" @click="change(1000)">+</BaseButton>
+ *   </div>
+ * </div>
  * ```
+ *
+ * @see {@link NumberTicker} — the near-neighbour this is mistaken for
  */
 export { default as CountUp } from './CountUp.vue'
 /**
@@ -28,7 +54,12 @@ export { default as CountUp } from './CountUp.vue'
  *
  * @example
  * ```vue
- * <h1>Build it <TextRotate :words="['glass', 'brutal', 'soft']" /></h1>
+ * <div class="flex flex-col items-center gap-6">
+ *   <h1 class="text-ink text-4xl font-semibold sm:text-5xl">
+ *     Build it <TextRotate :key="run" :words="['glass', 'brutal', 'soft']" />
+ *   </h1>
+ *   <BaseButton variant="secondary" @click="run++">Restart</BaseButton>
+ * </div>
  * ```
  */
 export { default as TextRotate } from './TextRotate.vue'
@@ -38,7 +69,14 @@ export { default as TextRotate } from './TextRotate.vue'
  *
  * @example
  * ```vue
- * <TypeWriter :text="['Write it once.', 'Change the look.', 'Ship it.']" />
+ * <div class="flex flex-col items-center gap-6">
+ *   <TypeWriter
+ *     :key="run"
+ *     :text="['Write it once.', 'Change the look.', 'Ship it.']"
+ *     class="text-ink text-4xl font-semibold sm:text-5xl"
+ *   />
+ *   <BaseButton variant="secondary" @click="run++">Replay</BaseButton>
+ * </div>
  * ```
  */
 export { default as TypeWriter } from './TypeWriter.vue'
@@ -47,9 +85,14 @@ export { default as TypeWriter } from './TypeWriter.vue'
  *
  * @example
  * ```vue
- * <BaseReveal v-for="(item, i) in items" :key="item" :delay="i * 80">
- *   <BaseCard>{{ item }}</BaseCard>
- * </BaseReveal>
+ * <div class="flex w-full max-w-sm flex-col gap-4">
+ *   <BaseButton class="self-start" size="sm" variant="secondary" @click="run++">Replay</BaseButton>
+ *   <div :key="run" class="flex flex-col gap-3">
+ *     <BaseReveal v-for="(item, i) in items" :key="item" :delay="i * 120">
+ *       <BaseCard class="p-4">{{ item }}</BaseCard>
+ *     </BaseReveal>
+ *   </div>
+ * </div>
  * ```
  */
 export { default as BaseReveal } from './BaseReveal.vue'
@@ -103,7 +146,8 @@ export { default as SpotlightCard } from './SpotlightCard.vue'
  */
 export { default as BorderBeam } from './BorderBeam.vue'
 /**
- * A line between two elements with a pulse of light travelling along it.
+ * A decorative curved line between two elements with a pulse of light travelling
+ * along it. Hidden from assistive tech, so state the relationship in text too.
  *
  * @example
  * ```vue

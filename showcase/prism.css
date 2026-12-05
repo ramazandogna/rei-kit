@@ -231,16 +231,10 @@
   font-size: 12px;
   color: var(--color-ink);
   background: color-mix(in oklab, var(--color-surface) 80%, transparent);
-  backdrop-filter: blur(8px);
   border: 1px solid var(--color-hair);
 }
 .prism-play span:first-child {
   font-size: 9px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .prism-play {
-    display: none;
-  }
 }
 .prism-stage.is-reset {
   transition:
@@ -392,55 +386,38 @@
   scale: 1.35;
 }
 
-/* ---- labels ---- */
-.prism-labels {
+/* ---- tags: fixed labels inside each layer; the layer's clip-path is the
+   curtain, so a tag is covered and revealed as the seams pass over it ---- */
+.prism-layer {
   position: relative;
-  width: min(100%, 34rem);
-  height: 36px;
-  --s1: 25%;
-  --s2: 50%;
-  --s3: 75%;
 }
-.prism-labels button {
+.prism-tag {
   position: absolute;
-  top: 0;
+  bottom: 14px;
+  left: max(44px, calc((var(--i, 0) * 2 + 1) * 12.5% - var(--skc, 60px)));
   translate: -50% 0;
-  min-height: 36px;
-  border: 1px solid var(--color-hair);
+  padding: 4px 12px;
   border-radius: 9999px;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-control);
-  opacity: 1;
-  padding: 0 14px;
-  font-family: var(--site-mono);
   font-size: var(--site-text-xs);
-  color: var(--color-ink-soft);
-  white-space: nowrap;
-}
-.prism-labels button:hover {
   color: var(--color-ink);
-  border-color: var(--color-primary);
+  background: var(--color-surface);
+  border: var(--surface-border-width, 1px) solid var(--color-hair);
+  box-shadow: var(--shadow-control);
+  white-space: nowrap;
+  text-transform: capitalize;
+  pointer-events: none;
 }
-.prism-labels button[aria-pressed='true'] {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+.prism-layer[data-i='0'] {
+  --i: 0;
 }
-.prism-labels button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+.prism-layer[data-i='1'] {
+  --i: 1;
 }
-.prism-labels button:nth-child(1) {
-  left: calc(var(--s1) / 2);
+.prism-layer[data-i='2'] {
+  --i: 2;
 }
-.prism-labels button:nth-child(2) {
-  left: calc((var(--s1) + var(--s2)) / 2);
-}
-.prism-labels button:nth-child(3) {
-  left: calc((var(--s2) + var(--s3)) / 2);
-}
-.prism-labels button:nth-child(4) {
-  left: calc((100% + var(--s3)) / 2);
+.prism-layer[data-i='3'] {
+  --i: 3;
 }
 
 .prism-ring {
@@ -569,21 +546,6 @@
 .prism:not(.prism--rest) .prism-layer[data-i='3'] {
   animation: prism-soft 450ms var(--site-ease-soft) 800ms both;
 }
-.prism:not(.prism--rest) .prism-labels button {
-  animation: prism-rise 250ms var(--site-ease-out) both;
-}
-.prism:not(.prism--rest) .prism-labels button:nth-child(1) {
-  animation-delay: 350ms;
-}
-.prism:not(.prism--rest) .prism-labels button:nth-child(2) {
-  animation-delay: 410ms;
-}
-.prism:not(.prism--rest) .prism-labels button:nth-child(3) {
-  animation-delay: 470ms;
-}
-.prism:not(.prism--rest) .prism-labels button:nth-child(4) {
-  animation-delay: 530ms;
-}
 .prism:not(.prism--rest) .prism-hint {
   animation: prism-fadein 300ms var(--site-ease-out) 2400ms both;
 }
@@ -628,12 +590,6 @@
     scale: 0.98;
   }
 }
-@keyframes prism-rise {
-  from {
-    opacity: 0;
-    translate: -50% 6px;
-  }
-}
 @keyframes prism-fadein {
   from {
     opacity: 0;
@@ -650,35 +606,36 @@
   .prism-wrap {
     display: contents;
   }
-  .prism-labels {
-    order: 0;
-    height: auto;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
   .prism-stage {
     order: 1;
     width: 100%;
-    max-height: 46svh;
-    -webkit-mask-image: linear-gradient(#000 72%, transparent);
-    mask-image: linear-gradient(#000 72%, transparent);
+    height: 40svh;
+    grid-template-rows: minmax(0, 1fr);
+    -webkit-mask-image: linear-gradient(#000 88%, transparent);
+    mask-image: linear-gradient(#000 88%, transparent);
     box-shadow: none;
   }
+  /* No pull-up: the soft band and its label live at the stage's foot. */
   .prism-copy {
     order: 2;
     position: relative;
     z-index: 2;
-    margin-top: -48px;
   }
   .prism-ring {
     order: 3;
   }
   .prism-play {
     order: 1;
-    top: 64px;
+    top: 12px;
     right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+    opacity: 0.85;
+  }
+  .prism-play-text {
+    display: none;
   }
   .prism-layer[data-i='0'] {
     clip-path: inset(0 0 calc(100% - var(--s1)) 0);
@@ -713,19 +670,14 @@
   .prism:not(.prism--rest) .prism-seam {
     animation-name: prism-draw-h;
   }
-  .prism-labels button,
-  .prism-labels button:nth-child(n) {
-    position: static;
-    translate: none;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 8px;
+  .prism-layer {
+    overflow: hidden;
   }
-  @keyframes prism-rise {
-    from {
-      opacity: 0;
-      translate: 0 6px;
-    }
+  .prism-tag {
+    bottom: auto;
+    left: 12px;
+    top: calc((var(--i, 0) * 2 + 1) * 12.5%);
+    translate: 0 -50%;
   }
   .prism-hint {
     display: none;

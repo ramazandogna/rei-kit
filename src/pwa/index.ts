@@ -18,13 +18,19 @@ export { useSnooze } from './use-snooze'
  *
  * @example
  * ```vue
- * <InstallPrompt
- *   storage-key="my-app-install"
- *   title="Install My app"
- *   body="Open it from your home screen, even offline."
- *   action="Install"
- *   later="Not now"
- * />
+ * <div class="flex w-full max-w-sm flex-col items-start gap-4">
+ *   <InstallPrompt
+ *     :open="shown"
+ *     storage-key="my-app-install"
+ *     title="Install My app"
+ *     body="Open it from your home screen, even offline."
+ *     action="Install"
+ *     later="Not now"
+ *     @install="shown = false"
+ *     @dismiss="shown = false"
+ *   />
+ *   <BaseButton v-if="!shown" variant="secondary" @click="shown = true">Show prompt</BaseButton>
+ * </div>
  * ```
  */
 export { default as InstallPrompt } from './InstallPrompt.vue'
@@ -33,14 +39,25 @@ export { default as InstallPrompt } from './InstallPrompt.vue'
  *
  * @example
  * ```vue
- * <InstallSettings
- *   title="App"
- *   label="Install on this device"
- *   installed-label="Installed"
- *   body="Opens from your home screen, works offline."
- *   ios-body="Tap Share, then Add to Home Screen."
- *   action="Install"
- * />
+ * <div class="flex w-full max-w-sm flex-col gap-4">
+ *   <SegmentedControl
+ *     v-model="state"
+ *     :options="[
+ *       { value: 'available', label: 'Chrome' },
+ *       { value: 'ios', label: 'iPhone' },
+ *       { value: 'installed', label: 'Installed' },
+ *     ]"
+ *   />
+ *   <InstallSettings
+ *     :state="state"
+ *     title="App"
+ *     label="Install on this device"
+ *     installed-label="Installed"
+ *     body="Opens from your home screen, works offline."
+ *     ios-body="Tap Share, then Add to Home Screen."
+ *     action="Install"
+ *   />
+ * </div>
  * ```
  */
 export { default as InstallSettings } from './InstallSettings.vue'
@@ -49,15 +66,20 @@ export { default as InstallSettings } from './InstallSettings.vue'
  *
  * @example
  * ```vue
- * <UpdatePrompt
- *   :open="needRefresh"
- *   title="A new version is ready"
- *   body="Reload to get it."
- *   action="Reload"
- *   dismiss-label="Later"
- *   @update="reload"
- *   @dismiss="needRefresh = false"
- * />
+ * <div
+ *   class="rounded-shell border-hair surface relative flex h-64 w-full max-w-sm transform-gpu flex-col items-start gap-4 overflow-hidden border p-6"
+ * >
+ *   <BaseButton variant="secondary" @click="needRefresh = true">Show prompt</BaseButton>
+ *   <UpdatePrompt
+ *     :open="needRefresh"
+ *     title="A new version is ready"
+ *     body="Reload to get it."
+ *     action="Reload"
+ *     dismiss-label="Later"
+ *     @update="needRefresh = false"
+ *     @dismiss="needRefresh = false"
+ *   />
+ * </div>
  * ```
  */
 export { default as UpdatePrompt } from './UpdatePrompt.vue'

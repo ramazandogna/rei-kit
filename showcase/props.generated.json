@@ -4043,7 +4043,18 @@
     "entry": "rei-kit/pwa",
     "summary": "The card that offers to install the app, and remembers being turned down.",
     "slots": [],
-    "emits": [],
+    "emits": [
+      {
+        "name": "install",
+        "payload": "[]",
+        "description": ""
+      },
+      {
+        "name": "dismiss",
+        "payload": "[]",
+        "description": ""
+      }
+    ],
     "props": [
       {
         "name": "storageKey",
@@ -4100,6 +4111,13 @@
         "type": "number",
         "description": "",
         "default": "7"
+      },
+      {
+        "name": "open",
+        "required": false,
+        "type": "boolean",
+        "description": "Shows the card whatever the browser offers. For demos, where no install event ever fires.",
+        "default": "false"
       }
     ]
   },
@@ -4151,6 +4169,13 @@
         "type": "string",
         "description": "The install button. Absent on iOS, which has no API to call.",
         "default": ""
+      },
+      {
+        "name": "state",
+        "required": false,
+        "type": "'available' | 'ios' | 'installed'",
+        "description": "Forces a state regardless of the browser. For demos, where no install event ever fires.",
+        "default": "undefined"
       }
     ]
   },
@@ -4568,6 +4593,13 @@
         "type": "string",
         "description": "The message. Required, because the kit has no language of its own.",
         "default": ""
+      },
+      {
+        "name": "offline",
+        "required": false,
+        "type": "boolean",
+        "description": "Overrides detection when given: `true` shows the banner, `false` hides it. For demos and tests.",
+        "default": "undefined"
       }
     ]
   },

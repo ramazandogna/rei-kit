@@ -45,6 +45,10 @@ router.beforeResolve((to, from) => {
     startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> }
   }
   if (!from.name || to.path === from.path || !doc.startViewTransition || reduceMotion()) return
+  /* On a phone a full-viewport snapshot wipe (clip-path on a root-sized
+     pseudo-element, plus a separately captured blurred header) drops frames
+     exactly while the new page mounts. The page simply swaps there. */
+  if (matchMedia('(max-width: 39.99rem)').matches) return
 
   document.documentElement.dataset['vt'] = 'seam'
   showSeamLine()
@@ -72,4 +76,25 @@ router.onError(() => {
   done = undefined
 })
 
-createApp(App).use(router).mount('#app')
+/* The boot stage is lifted out of #app so Vue's mount does not erase it, shown
+   for at least ~300 ms in total on the first load (a fast page otherwise never
+   shows it at all), then faded out. Reduced motion: no wait, no fade. */
+const MIN_BOOT_MS = 300
+const bootStage = document.querySelector<HTMLElement>('.boot-stage')
+if (bootStage) document.body.append(bootStage)
+const wait = reduceMotion() ? 0 : Math.max(0, MIN_BOOT_MS - performance.now())
+/* `use(router)` starts the first navigation, so isReady can settle before mount. */
+const app = createApp(App).use(router)
+void Promise.all([
+  router.isReady().catch(() => undefined),
+  new Promise((r) => setTimeout(r, wait)),
+]).then(() => {
+  app.mount('#app')
+  if (!bootStage) return
+  if (reduceMotion()) {
+    bootStage.remove()
+    return
+  }
+  bootStage.classList.add('is-leaving')
+  setTimeout(() => bootStage.remove(), 260)
+})

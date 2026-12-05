@@ -4,20 +4,22 @@ import { BaseCheckboxGroup } from 'rei-kit'
 
 const days = ref(['mon', 'thu'])
 const weekdays = [
-  { value: 'mon', label: 'Monday' },
-  { value: 'tue', label: 'Tuesday' },
-  { value: 'wed', label: 'Wednesday' },
-  { value: 'thu', label: 'Thursday' },
+  { value: 'mon', label: 'Monday', hint: 'Start the week well' },
+  { value: 'tue', label: 'Tuesday', hint: 'Stand-up day' },
+  { value: 'wed', label: 'Wednesday', hint: 'Midweek check-in' },
+  { value: 'thu', label: 'Thursday', hint: 'Review day' },
   { value: 'fri', label: 'Friday', hint: 'Busiest day' },
 ]
 </script>
 
 <template>
-  <BaseCheckboxGroup
-    v-model="days"
-    legend="Remind me on"
-    :options="weekdays"
-    select-all-label="Every weekday"
-    :columns="2"
-  />
+  <div class="surface rounded-card w-96 max-w-full p-5">
+    <BaseCheckboxGroup
+      v-model="days"
+      legend="Remind me on"
+      :options="weekdays"
+      select-all-label="Every weekday"
+      hint="Reminders arrive at 9:00."
+    />
+  </div>
 </template>

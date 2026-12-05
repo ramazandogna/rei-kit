@@ -30,3 +30,6 @@ ROADMAP.md
 
 # Team workspace (private: maps, reports, screenshots)
 .team/
+
+# Local agent rules, read together with the map in .team/map/
+CLAUDE.md

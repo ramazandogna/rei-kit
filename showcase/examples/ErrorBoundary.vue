@@ -1,19 +1,33 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
-import { BaseButton, ErrorBoundary } from 'rei-kit'
+import { defineComponent, h, ref } from 'vue'
+import { BaseAlert, BaseButton, ErrorBoundary } from 'rei-kit'
 
-function report(cause: unknown) {
-  console.error(cause)
+const broken = ref(false)
+
+const Widget = defineComponent({
+  setup: () => () => {
+    if (broken.value) throw new Error('The chart data was malformed')
+    return h('p', { class: 'text-ink text-sm' }, 'The chart renders fine.')
+  },
+})
+
+function reset(retry: () => void) {
+  broken.value = false
+  retry()
 }
 </script>
 
 <template>
-  <ErrorBoundary @error="report">
-    <RouterView />
-
-    <template #fallback="{ reset }">
-      <p>That part of the page failed.</p>
-      <BaseButton @click="reset">Try again</BaseButton>
-    </template>
-  </ErrorBoundary>
+  <div class="surface rounded-card flex w-80 max-w-full flex-col gap-3 p-5">
+    <ErrorBoundary>
+      <Widget />
+      <template #fallback="{ error, reset: retry }">
+        <BaseAlert tone="danger">Something broke: {{ (error as Error).message }}</BaseAlert>
+        <BaseButton size="sm" class="mt-2 w-fit" @click="reset(retry)">Try again</BaseButton>
+      </template>
+    </ErrorBoundary>
+    <BaseButton variant="ghost" size="sm" class="self-start" @click="broken = true">
+      Make it throw
+    </BaseButton>
+  </div>
 </template>

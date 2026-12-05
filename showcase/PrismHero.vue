@@ -22,7 +22,7 @@ import './prism.css'
 /**
  * "Change one attribute." The Prism: one card cut into four strips, each in a
  * different material. Plays once per session from CSS alone, then rests.
- * Seams drag (pointer and keyboard); a strip or label switches the site.
+ * Seams drag (pointer and keyboard); a strip switches the site. Each strip carries a fixed label that the curtain covers and reveals.
  */
 const material = useMaterial()
 const palette = usePalette()
@@ -35,7 +35,12 @@ function played() {
     return false
   }
 }
-const rest = ref(reduceMotion() || played())
+/* A phone, or a reader who asked for less motion, gets the clearest still
+   frame (all four materials in equal parts) and starts the tour themselves. */
+const still =
+  reduceMotion() ||
+  (typeof matchMedia === 'function' && matchMedia('(max-width: 39.99rem)').matches)
+const rest = ref(still || played())
 onMounted(() => {
   try {
     sessionStorage.setItem(KEY, '1')
@@ -72,8 +77,6 @@ function paint() {
   const el = stage.value
   if (!el) return
   pos.value.forEach((p, i) => el.style.setProperty(`--s${i + 1}`, `${p}%`))
-  const labels = el.parentElement?.querySelector<HTMLElement>('.prism-labels')
-  pos.value.forEach((p, i) => labels?.style.setProperty(`--s${i + 1}`, `${p}%`))
   layoutBands()
 }
 
@@ -171,13 +174,12 @@ onMounted(() => {
     if (stage.value) layoutObserver.observe(stage.value)
   }
   layoutBands()
-  countUp()
-  if (reduceMotion()) return
+  if (!still) countUp()
   if (typeof IntersectionObserver === 'function' && stage.value) {
     seen = new IntersectionObserver(([entry]) => (onScreen = entry?.isIntersecting ?? true))
     seen.observe(stage.value)
   }
-  tourStart = setTimeout(play, rest.value ? 900 : 3200)
+  if (!still) tourStart = setTimeout(play, rest.value ? 900 : 3200)
 })
 onBeforeUnmount(() => {
   narrow?.removeEventListener('change', syncOrientation)
@@ -232,14 +234,6 @@ function pick(m: Material, origin?: { x: number; y: number }) {
     material.value = m
     applyMaterial(m)
   }, origin)
-}
-function pickLabel(m: Material, event: MouseEvent) {
-  const r = (event.currentTarget as HTMLElement).getBoundingClientRect()
-  const origin =
-    event.detail === 0
-      ? { x: r.left + r.width / 2, y: r.top + r.height / 2 }
-      : { x: event.clientX, y: event.clientY }
-  pick(m, origin)
 }
 function clickStage(event: MouseEvent) {
   if ((event.target as HTMLElement).closest('.prism-seam')) return
@@ -385,6 +379,7 @@ const count = computed(() => COMPONENT_COUNT)
           aria-hidden="true"
         >
           <PrismCard />
+          <span class="prism-tag site-mono">{{ m }}</span>
         </div>
         <span
           v-for="(pair, i) in SEAMS"
@@ -411,26 +406,12 @@ const count = computed(() => COMPONENT_COUNT)
       <button
         type="button"
         class="prism-play focus-ring"
-        :aria-pressed="!playing"
         :aria-label="playing ? 'Pause the tour' : 'Play the tour'"
         @click="toggleTour"
       >
         <span aria-hidden="true">{{ playing ? '❚❚' : '▶' }}</span>
-        <span>{{ playing ? 'Pause' : 'Play' }}</span>
+        <span class="prism-play-text">{{ playing ? 'Pause' : 'Play' }}</span>
       </button>
-
-      <div class="prism-labels" role="group" aria-label="Use a material on this site">
-        <button
-          v-for="m in MATERIALS"
-          :key="m"
-          type="button"
-          :data-material-pick="m"
-          :aria-pressed="material === m"
-          @click="pickLabel(m, $event)"
-        >
-          {{ m }}
-        </button>
-      </div>
 
       <div class="prism-ring" role="radiogroup" aria-label="Palette" @keydown="ringKey">
         <button

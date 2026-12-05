@@ -2,15 +2,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
-import {
-  BaseBadge,
-  BaseButton,
-  BaseChip,
-  BaseInput,
-  EmptyState,
-  ScrollArea,
-  useDebouncedCallback,
-} from '../../src/index'
+import { BaseBadge, BaseButton, BaseChip, BaseInput, EmptyState, ScrollArea } from '../../src/index'
 import { CATEGORIES, ENTRIES, ENTRY_LABEL, plain } from '../catalog'
 import { ART_SPRITE, HINT, NEW, artFor } from '../catalog-art'
 
@@ -26,15 +18,9 @@ const catFromUrl = () => {
   const c = one(route.query['cat'])
   return [...CATEGORIES, 'More'].includes(c) ? c : null
 }
-/* `typed` is the field; `query` is what the list and the URL follow. Applying
-   every keystroke re-filtered, rewrote the URL and reflowed the grid on each
-   letter, so a reader watched the page flicker while still typing. */
-const typed = ref(one(route.query['q']))
-const query = ref(typed.value)
-const { run: applyQuery } = useDebouncedCallback(() => {
-  query.value = typed.value
-}, 220)
-watch(typed, () => applyQuery())
+/* Filtered on every keystroke: 120 entries in memory are instant, and the URL
+   follows with `replace`, which keeps the page mounted (App keys on the path). */
+const query = ref(one(route.query['q']))
 /* A category is a filter, not an anchor: on a phone, scrolling past seven
    groups to reach the one you tapped is the problem, and a `#id` link is a
    route change under hash routing. Both filters live in the URL (?cat=&q=)
@@ -63,7 +49,7 @@ watch(
     const c = catFromUrl()
     if (c !== active.value) active.value = c
     const q = one(route.query['q'])
-    if (q.trim() !== query.value.trim()) query.value = typed.value = q
+    if (q.trim() !== query.value.trim()) query.value = q
   },
 )
 
@@ -128,7 +114,7 @@ function morph(event: MouseEvent) {
       </p>
       <div class="cat-filter">
         <BaseInput
-          v-model="typed"
+          v-model="query"
           type="search"
           label="Filter components"
           placeholder="combobox, date, table…"
@@ -178,7 +164,7 @@ function morph(event: MouseEvent) {
       :description="`Nothing is called or described as “${query}”.`"
     >
       <template #action>
-        <BaseButton variant="secondary" @click="((typed = query = ''), (active = null))">
+        <BaseButton variant="secondary" @click="((query = ''), (active = null))">
           Clear filter
         </BaseButton>
       </template>
@@ -252,8 +238,8 @@ function morph(event: MouseEvent) {
   position: sticky;
   top: 56px;
   z-index: 5;
-  margin: 0 -16px;
-  padding: 10px 16px;
+  /* Inside the page column, so the row ends where the cards end. */
+  padding-block: 10px;
   scroll-margin-top: 56px;
   background: color-mix(in oklab, var(--color-canvas) 88%, transparent);
   backdrop-filter: blur(10px);

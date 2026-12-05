@@ -69,7 +69,9 @@ onBeforeUnmount(() => {
     <SiteHeader @find="openFind" />
 
     <main id="top" class="site-main" tabindex="-1">
-      <RouterView :key="route.path.startsWith('/docs') ? 'docs' : route.fullPath" />
+      <!-- The path, never the full path: a query is a filter on the same page,
+           and keying on it remounted the catalogue on every letter typed. -->
+      <RouterView :key="route.path.startsWith('/docs') ? 'docs' : route.path" />
     </main>
 
     <SiteFooter />

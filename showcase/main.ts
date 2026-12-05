@@ -29,8 +29,10 @@ const router = createRouter({
     { path: '/docs/:page?', name: 'docs', component: () => import('./pages/DocsPage.vue') },
     { path: '/:pathMatch(.*)*', name: '404', component: () => import('./pages/NotFound.vue') },
   ],
-  scrollBehavior(to, _from, saved) {
+  scrollBehavior(to, from, saved) {
     if (saved) return saved
+    // Same page, new query (a filter): stay where the reader is.
+    if (to.path === from.path && to.hash === from.hash) return false
     if (to.hash) return { el: to.hash, top: 72 }
     return { top: 0 }
   },

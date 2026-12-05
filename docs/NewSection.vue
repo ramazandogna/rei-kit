@@ -195,6 +195,15 @@ const n4 = ref<HTMLElement | null>(null)
   backdrop-filter: none;
   overflow: visible;
 }
+.nb .bc-text {
+  /* BentoCell's slot wrapper is a plain block: make it fill the cell so each
+     card's title + link sits on the bottom edge and the demo above gets a gap. */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
 .nb .nb-fill {
   height: 100%;
 }
@@ -222,7 +231,7 @@ const n4 = ref<HTMLElement | null>(null)
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 16px;
+  gap: 4px 16px;
   margin-top: auto;
 }
 .nb-text h3 {

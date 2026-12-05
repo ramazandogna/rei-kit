@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import { entryByName } from './catalog'
+import { m } from './i18n'
 import catalogue from './props.generated.json'
 
 /**
@@ -85,10 +86,14 @@ const rows = computed<Row[]>(() => {
 const entry = computed(() => catalogue.find((c) => c.name === name))
 const label = computed(() =>
   section === 'props'
-    ? `${rows.value.length} ${rows.value.length === 1 ? 'prop' : 'props'} · ${entry.value?.entry ?? ''}`
-    : `${rows.value.length} ${section === 'slots' ? (rows.value.length === 1 ? 'slot' : 'slots') : rows.value.length === 1 ? 'event' : 'events'}`,
+    ? m.value.pages.propTable.props(rows.value.length, entry.value?.entry ?? '')
+    : section === 'slots'
+      ? m.value.pages.propTable.slots(rows.value.length)
+      : m.value.pages.propTable.events(rows.value.length),
 )
-const typeHead = computed(() => (section === 'props' ? 'Type' : 'Payload'))
+const typeHead = computed(() =>
+  section === 'props' ? m.value.pages.propTable.type : m.value.pages.propTable.payload,
+)
 const isProps = computed(() => section === 'props')
 </script>
 
@@ -100,28 +105,26 @@ const isProps = computed(() => section === 'props')
       <table class="ptable">
         <caption class="sr-only">
           {{
-            section
-          }}
-          of
-          {{
-            name
+            m.pages.propTable.caption(section, name)
           }}
         </caption>
         <thead>
           <tr>
-            <th scope="col" class="c-name">{{ isProps ? 'Prop' : 'Name' }}</th>
+            <th scope="col" class="c-name">
+              {{ isProps ? m.pages.propTable.prop : m.pages.propTable.name }}
+            </th>
             <th scope="col" class="c-type">{{ typeHead }}</th>
-            <th v-if="isProps" scope="col" class="c-def">Default</th>
-            <th scope="col">Note</th>
+            <th v-if="isProps" scope="col" class="c-def">{{ m.pages.propTable.default }}</th>
+            <th scope="col">{{ m.pages.propTable.note }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="row in rows" :key="row.name">
             <td class="pt-name">
               <code class="site-mono">{{ row.name }}</code>
-              <span v-if="row.required" class="pt-req">required</span>
+              <span v-if="row.required" class="pt-req">{{ m.pages.propTable.required }}</span>
             </td>
-            <td data-label="Type">
+            <td :data-label="m.pages.propTable.type">
               <code v-if="row.segments.length" class="pt-type site-mono">
                 <span v-for="(seg, i) in row.segments" :key="i" class="pt-seg">
                   {{ seg }}<i v-if="i < row.segments.length - 1" aria-hidden="true"> |</i>
@@ -129,16 +132,22 @@ const isProps = computed(() => section === 'props')
               </code>
               <span v-else class="pt-none">—</span>
             </td>
-            <td v-if="isProps" data-label="Default">
+            <td v-if="isProps" :data-label="m.pages.propTable.default">
               <code v-if="row.default" class="pt-default site-mono">{{ row.default }}</code>
               <span v-else class="pt-none">—</span>
             </td>
-            <!-- eslint-disable-next-line vue/no-v-html -- md() escapes first, then adds only code/strong -->
-            <td v-if="row.note" class="pt-note" data-label="Note" v-html="md(row.note)" />
-            <td v-else class="pt-note pt-none" data-label="Note">—</td>
+            <!-- eslint-disable vue/no-v-html -- md() escapes first, then adds only code/strong -->
+            <td
+              v-if="row.note"
+              class="pt-note"
+              :data-label="m.pages.propTable.note"
+              v-html="md(row.note)"
+            />
+            <!-- eslint-enable vue/no-v-html -->
+            <td v-else class="pt-note pt-none" :data-label="m.pages.propTable.note">—</td>
           </tr>
           <tr v-if="isProps && rows.length === 0">
-            <td colspan="4" class="pt-none">Takes no props. It is driven by slots.</td>
+            <td colspan="4" class="pt-none">{{ m.pages.propTable.noProps }}</td>
           </tr>
         </tbody>
       </table>

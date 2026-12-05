@@ -11,7 +11,7 @@ import {
   usePalette,
 } from '../src/index'
 import { HeroBackdrop } from '../src/motion/index'
-import { m } from './i18n'
+import { lp, m } from './i18n'
 import { COMPONENT_COUNT } from './site'
 import { SIZE, kb } from './sizes'
 import PrismCard, { prismAmount } from './PrismCard.vue'
@@ -286,33 +286,33 @@ const count = computed(() => COMPONENT_COUNT)
         >
       </p>
       <h1 id="hero-title" class="prism-title">
-        <span class="sr-only">{{ m.home.h1 }}. </span>Change one attribute.<span
-          >Every surface follows.</span
-        >
+        <span class="sr-only">{{ m.home.h1 }}. </span>{{ m.home.hero.changeOne
+        }}<span>{{ m.home.hero.everySurface }}</span>
       </h1>
       <p class="prism-sub">
-        {{ count }} accessible Vue 3 components for Tailwind CSS 4. Four materials, ten WCAG-checked
-        palettes and dark mode, from the same markup. A button costs {{ kb(SIZE.button) }}.
+        {{ m.home.hero.sub(count, kb(SIZE.button)) }}
       </p>
       <div class="prism-actions">
         <div class="prism-install surface">
           <span>pnpm add rei-kit</span>
           <CopyButton
             text="pnpm add rei-kit"
-            copy-label="Copy install command"
-            copied-label="Copied"
-            error-label="Could not copy"
+            :copy-label="m.home.hero.copyInstall"
+            :copied-label="m.home.hero.copied"
+            :error-label="m.home.hero.copyError"
           />
         </div>
-        <RouterLink to="/components" class="prism-link focus-ring">Browse components →</RouterLink>
+        <RouterLink :to="lp('/components')" class="prism-link focus-ring">{{
+          m.home.hero.browse
+        }}</RouterLink>
       </div>
-      <p class="prism-hint">⌘K to search</p>
+      <p class="prism-hint">{{ m.home.hero.searchHint }}</p>
     </div>
 
     <div class="prism-wrap">
       <figure ref="stage" class="prism-stage" :class="`is-intro-${intro}`">
         <figcaption class="sr-only">
-          The same card shown in four materials: quiet, glass, brutal and soft.
+          {{ m.home.hero.stageCaption }}
         </figcaption>
         <div
           v-for="(mat, i) in MATERIALS"
@@ -341,14 +341,19 @@ const count = computed(() => COMPONENT_COUNT)
       <button
         type="button"
         class="prism-play focus-ring"
-        :aria-label="playing ? 'Pause the tour' : 'Play the tour'"
+        :aria-label="playing ? m.home.hero.tourPause : m.home.hero.tourPlay"
         @click="toggleTour"
       >
         <span aria-hidden="true">{{ playing ? '❚❚' : '▶' }}</span>
-        <span class="prism-play-text">{{ playing ? 'Pause' : 'Play' }}</span>
+        <span class="prism-play-text">{{ playing ? m.home.hero.pause : m.home.hero.play }}</span>
       </button>
 
-      <div class="prism-ring" role="radiogroup" aria-label="Palette" @keydown="ringKey">
+      <div
+        class="prism-ring"
+        role="radiogroup"
+        :aria-label="m.home.hero.palette"
+        @keydown="ringKey"
+      >
         <button
           v-for="p in PALETTES"
           :key="p.name"

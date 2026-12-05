@@ -4,7 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import { BaseBadge, BaseButton, BaseChip, BaseInput, EmptyState, ScrollArea } from '../../src/index'
 import { CATEGORIES, ENTRIES, ENTRY_LABEL, plain } from '../catalog'
-import { splitLocale } from '../i18n'
+import { m, splitLocale } from '../i18n'
 import { ART_SPRITE, HINT, NEW, artFor } from '../catalog-art'
 
 /**
@@ -21,6 +21,9 @@ const catFromUrl = () => {
 }
 /* Filtered on every keystroke: 120 entries in memory are instant, and the URL
    follows with `replace`, which keeps the page mounted (App keys on the path). */
+/* A category's display name: the id is its English name as a slug. */
+const catName = (category: string) =>
+  m.value.pages.catalog.categories[category.toLowerCase().replaceAll(' ', '-')] ?? category
 const query = ref(one(route.query['q']))
 /* A category is a filter, not an anchor: on a phone, scrolling past seven
    groups to reach the one you tapped is the problem, and a `#id` link is a
@@ -111,19 +114,18 @@ function morph(event: MouseEvent) {
   <div class="site-page cat">
     <header class="cat-head">
       <div class="cat-title">
-        <h1 class="site-h1">Components</h1>
+        <h1 class="site-h1">{{ m.pages.catalog.title }}</h1>
         <BaseBadge tone="primary">{{ ENTRIES.length }}</BaseBadge>
       </div>
       <p class="cat-sub">
-        {{ ENTRIES.length }} accessible Vue parts across {{ CATEGORIES.length }} categories, each
-        restyled by your palette and material. Pick one to see it live.
+        {{ m.pages.catalog.lead(ENTRIES.length, CATEGORIES.length) }}
       </p>
       <div class="cat-filter">
         <BaseInput
           v-model="query"
           type="search"
-          label="Filter components"
-          placeholder="combobox, date, table…"
+          :label="m.pages.catalog.filterLabel"
+          :placeholder="m.pages.catalog.filterPlaceholder"
         />
       </div>
     </header>
@@ -134,13 +136,18 @@ function morph(event: MouseEvent) {
       <ScrollArea
         axis="x"
         scrollbar="hidden"
-        label="Categories"
+        :label="m.pages.catalog.categoriesLabel"
         class="[--scroll-fade-color:var(--color-canvas)]"
       >
-        <div ref="chips" class="cat-chips" role="group" aria-label="Filter by category">
+        <div
+          ref="chips"
+          class="cat-chips"
+          role="group"
+          :aria-label="m.pages.catalog.filterByCategory"
+        >
           <BaseChip
             variant="outline"
-            :label="`All ${found.length}`"
+            :label="m.pages.catalog.all(found.length)"
             :selected="active === null"
             @select="choose(null)"
           />
@@ -148,32 +155,34 @@ function morph(event: MouseEvent) {
             v-for="g in all"
             :key="g.id"
             variant="outline"
-            :label="`${g.category} ${g.items.length}`"
+            :label="m.pages.catalog.chip(catName(g.category), g.items.length)"
             :selected="active === g.category"
             @select="choose(g.category)"
           />
         </div>
       </ScrollArea>
-      <p class="sr-only" aria-live="polite">{{ shown }} components shown</p>
+      <p class="sr-only" aria-live="polite">{{ m.pages.catalog.shown(shown) }}</p>
     </div>
 
     <EmptyState
       v-if="groups.length === 0 && active && inAll > 0"
-      :title="`No “${query.trim()}” in ${active}`"
-      :description="`${inAll} ${inAll === 1 ? 'match' : 'matches'} in other categories.`"
+      :title="m.pages.catalog.noneIn(query.trim(), catName(active))"
+      :description="m.pages.catalog.matchesElsewhere(inAll)"
     >
       <template #action>
-        <BaseButton variant="secondary" @click="active = null"> Search all categories </BaseButton>
+        <BaseButton variant="secondary" @click="active = null">
+          {{ m.pages.catalog.searchAll }}
+        </BaseButton>
       </template>
     </EmptyState>
     <EmptyState
       v-else-if="groups.length === 0"
-      title="No component matches"
-      :description="`Nothing is called or described as “${query}”.`"
+      :title="m.pages.catalog.noMatch"
+      :description="m.pages.catalog.nothingCalled(query)"
     >
       <template #action>
         <BaseButton variant="secondary" @click="((query = ''), (active = null))">
-          Clear filter
+          {{ m.pages.catalog.clearFilter }}
         </BaseButton>
       </template>
     </EmptyState>
@@ -189,7 +198,7 @@ function morph(event: MouseEvent) {
         :aria-labelledby="`${g.id}-h`"
       >
         <h2 :id="`${g.id}-h`" class="site-h3">
-          {{ g.category }} <span class="cat-count site-mono">{{ g.items.length }}</span>
+          {{ catName(g.category) }} <span class="cat-count site-mono">{{ g.items.length }}</span>
         </h2>
         <ul class="cat-grid">
           <li
@@ -214,7 +223,9 @@ function morph(event: MouseEvent) {
               <span class="cat-sum">{{ plain(e.summary) }}</span>
               <span class="cat-meta">
                 <span class="cat-tag site-mono">{{ ENTRY_LABEL[e.entry] ?? e.entry }}</span>
-                <span v-if="NEW.has(e.name)" class="cat-tag cat-new">New</span>
+                <span v-if="NEW.has(e.name)" class="cat-tag cat-new">{{
+                  m.pages.catalog.new
+                }}</span>
               </span>
             </RouterLink>
           </li>

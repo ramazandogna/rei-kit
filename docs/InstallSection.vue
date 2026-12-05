@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
+import { lp, m } from './i18n'
 import CodeBlock from './CodeBlock.vue'
 import InstallCommand from './InstallCommand.vue'
 
@@ -23,25 +24,25 @@ const JS = TS.replace(' lang="ts"', '')
 
 <template>
   <section id="install" class="site-page site-section" aria-labelledby="install-h">
-    <p class="site-eyebrow">Install</p>
-    <h2 id="install-h" class="site-h2">Install rei-kit in three steps.</h2>
+    <p class="site-eyebrow">{{ m.home.install.eyebrow }}</p>
+    <h2 id="install-h" class="site-h2">{{ m.home.install.title }}</h2>
 
     <ol class="is-steps">
       <li id="install-step-1">
-        <h3 class="site-h3">Add the package</h3>
+        <h3 class="site-h3">{{ m.home.install.step1 }}</h3>
         <InstallCommand kind="add" args="rei-kit" />
       </li>
       <li id="install-step-2">
-        <h3 class="site-h3">Import the styles</h3>
+        <h3 class="site-h3">{{ m.home.install.step2 }}</h3>
         <CodeBlock :code="CSS" lang="css" file="main.css" />
       </li>
       <li id="install-step-3">
-        <h3 class="site-h3">Use a component</h3>
+        <h3 class="site-h3">{{ m.home.install.step3 }}</h3>
         <CodeBlock :code="TS" :js="JS" file="App.vue" />
       </li>
     </ol>
 
-    <RouterLink to="/docs/install" class="is-link">Read the full install guide →</RouterLink>
+    <RouterLink :to="lp('/docs/install')" class="is-link">{{ m.home.install.guide }}</RouterLink>
   </section>
 </template>
 

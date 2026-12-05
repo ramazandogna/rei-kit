@@ -16,6 +16,7 @@ import {
 } from '../src/index'
 import type { Material, ThemePreference } from '../src/index'
 import { BaseToolbar } from '../src/web/index'
+import { m } from './i18n'
 import { seam } from './seam'
 
 /**
@@ -77,11 +78,11 @@ function onScroll() {
   tucked.value = dy > 0 && y > 160 && !menuOpen.value
   lastY = y
 }
-const MODES: { value: ThemePreference; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-  { value: 'system', label: 'Auto' },
-]
+const MODES = computed<{ value: ThemePreference; label: string }[]>(() => [
+  { value: 'light', label: m.value.chrome.dock.light },
+  { value: 'dark', label: m.value.chrome.dock.dark },
+  { value: 'system', label: m.value.chrome.dock.auto },
+])
 function setMode(next: ThemePreference) {
   seam(() => {
     theme.value = next
@@ -119,44 +120,49 @@ function toggleMode(event: MouseEvent) {
 
 <template>
   <div class="dock-wrap" :class="{ 'is-tucked': tucked }">
-    <BaseToolbar label="Appearance" class="dock surface-overlay">
+    <BaseToolbar :label="m.chrome.dock.appearance" class="dock surface-overlay">
       <div class="dock-menu">
         <button
           type="button"
           class="dock-btn focus-ring"
           :aria-expanded="menuOpen"
           aria-haspopup="menu"
-          aria-label="Material"
+          :aria-label="m.chrome.dock.material"
           @click="menuOpen = !menuOpen"
         >
           <span class="site-mono dock-label">{{ material }}</span>
           <ChevronDown class="size-3.5" aria-hidden="true" />
         </button>
-        <div v-if="menuOpen" class="dock-panel surface-overlay" role="menu" aria-label="Material">
+        <div
+          v-if="menuOpen"
+          class="dock-panel surface-overlay"
+          role="menu"
+          :aria-label="m.chrome.dock.material"
+        >
           <button
-            v-for="m in MATERIALS"
-            :key="m"
+            v-for="mat in MATERIALS"
+            :key="mat"
             type="button"
             role="menuitem"
             class="dock-item focus-ring"
-            @click="setMaterial(m)"
+            @click="setMaterial(mat)"
           >
-            <span class="dock-swatch" :data-material="m" aria-hidden="true" />
-            <span class="site-mono">{{ m }}</span>
-            <Check v-if="m === material" class="dock-check size-3.5" aria-hidden="true" />
+            <span class="dock-swatch" :data-material="mat" aria-hidden="true" />
+            <span class="site-mono">{{ mat }}</span>
+            <Check v-if="mat === material" class="dock-check size-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       <BaseSeparator orientation="vertical" spacing="none" class="dock-sep" />
 
-      <BasePopover label="Palette" side="top" align="center">
+      <BasePopover :label="m.chrome.dock.palette" side="top" align="center">
         <template #trigger="{ props }">
           <button
             v-bind="props"
             type="button"
             class="dock-btn focus-ring"
-            :aria-label="`Palette: ${current.label}`"
+            :aria-label="m.chrome.dock.paletteNamed(current.label)"
           >
             <span
               class="dock-dot"
@@ -166,7 +172,7 @@ function toggleMode(event: MouseEvent) {
             <span class="dock-label dock-palette-name">{{ current.label }}</span>
           </button>
         </template>
-        <div class="dock-grid" role="radiogroup" aria-label="Palette">
+        <div class="dock-grid" role="radiogroup" :aria-label="m.chrome.dock.palette">
           <button
             v-for="p in PALETTES"
             :key="p.name"
@@ -191,13 +197,13 @@ function toggleMode(event: MouseEvent) {
       <button
         type="button"
         class="dock-btn dock-mode focus-ring"
-        :aria-label="`Switch to ${NEXT} mode`"
-        :title="`Switch to ${NEXT} mode`"
+        :aria-label="m.chrome.dock.switchTo(NEXT as 'light' | 'dark')"
+        :title="m.chrome.dock.switchTo(NEXT as 'light' | 'dark')"
         @click="toggleMode"
       >
         <Sun v-if="isDark" class="size-4" aria-hidden="true" />
         <Moon v-else class="size-4" aria-hidden="true" />
-        <span class="dock-label">{{ isDark ? 'Dark' : 'Light' }}</span>
+        <span class="dock-label">{{ isDark ? m.chrome.dock.dark : m.chrome.dock.light }}</span>
       </button>
     </BaseToolbar>
 
@@ -207,37 +213,41 @@ function toggleMode(event: MouseEvent) {
           id="appearance-sheet"
           class="dock-sheet surface-overlay"
           role="dialog"
-          aria-label="Appearance"
+          :aria-label="m.chrome.dock.appearance"
         >
           <header class="dock-sheet-head">
-            <p class="dock-sheet-title">Appearance</p>
+            <p class="dock-sheet-title">{{ m.chrome.dock.appearance }}</p>
             <button
               type="button"
               class="dock-btn focus-ring"
-              aria-label="Close"
+              :aria-label="m.chrome.dock.close"
               @click="sheetOpen = false"
             >
               <X class="size-4" aria-hidden="true" />
             </button>
           </header>
 
-          <p class="dock-sheet-label">Material</p>
-          <div class="dock-seg" role="radiogroup" aria-label="Material">
+          <p class="dock-sheet-label">{{ m.chrome.dock.material }}</p>
+          <div class="dock-seg" role="radiogroup" :aria-label="m.chrome.dock.material">
             <button
-              v-for="m in MATERIALS"
-              :key="m"
+              v-for="mat in MATERIALS"
+              :key="mat"
               type="button"
               role="radio"
               class="dock-seg-btn site-mono focus-ring"
-              :aria-checked="m === material"
-              @click="setMaterial(m)"
+              :aria-checked="mat === material"
+              @click="setMaterial(mat)"
             >
-              {{ m }}
+              {{ mat }}
             </button>
           </div>
 
-          <p class="dock-sheet-label">Palette</p>
-          <div class="dock-grid dock-grid-sheet" role="radiogroup" aria-label="Palette">
+          <p class="dock-sheet-label">{{ m.chrome.dock.palette }}</p>
+          <div
+            class="dock-grid dock-grid-sheet"
+            role="radiogroup"
+            :aria-label="m.chrome.dock.palette"
+          >
             <button
               v-for="p in PALETTES"
               :key="p.name"
@@ -256,18 +266,18 @@ function toggleMode(event: MouseEvent) {
             </button>
           </div>
 
-          <p class="dock-sheet-label">Mode</p>
-          <div class="dock-seg" role="radiogroup" aria-label="Mode">
+          <p class="dock-sheet-label">{{ m.chrome.dock.mode }}</p>
+          <div class="dock-seg" role="radiogroup" :aria-label="m.chrome.dock.mode">
             <button
-              v-for="m in MODES"
-              :key="m.value"
+              v-for="mode in MODES"
+              :key="mode.value"
               type="button"
               role="radio"
               class="dock-seg-btn focus-ring"
-              :aria-checked="m.value === theme"
-              @click="setMode(m.value)"
+              :aria-checked="mode.value === theme"
+              @click="setMode(mode.value)"
             >
-              {{ m.label }}
+              {{ mode.label }}
             </button>
           </div>
         </section>

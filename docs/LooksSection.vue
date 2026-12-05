@@ -9,6 +9,7 @@ import {
   useMaterial,
   usePalette,
 } from '../src/index'
+import { m } from './i18n'
 import SampleScreen from './SampleScreen.vue'
 import { seam } from './seam'
 
@@ -26,11 +27,11 @@ const shown = computed(() => preview.value ?? { m: material.value, p: palette.va
 const at = ref({ r: Math.max(0, MATERIALS.indexOf(material.value)), c: 0 })
 const grid = useTemplateRef<HTMLElement>('grid')
 
-function keep(m: (typeof MATERIALS)[number], p: string) {
+function keep(mat: (typeof MATERIALS)[number], p: string) {
   seam(() => {
-    material.value = m
+    material.value = mat
     palette.value = p
-    applyMaterial(m)
+    applyMaterial(mat)
     applyPalette(p)
   })
 }
@@ -76,9 +77,9 @@ function onKey(event: KeyboardEvent, r: number, c: number) {
 
 <template>
   <section id="looks" class="looks site-page site-section" aria-labelledby="looks-h">
-    <p class="site-eyebrow">The three axes</p>
-    <h2 id="looks-h" class="site-h2">4 materials × 10 palettes × light and dark.</h2>
-    <p class="site-lead looks-sub">Same markup. Pick a tile to preview, press Enter to keep it.</p>
+    <p class="site-eyebrow">{{ m.sections.looks.eyebrow }}</p>
+    <h2 id="looks-h" class="site-h2">{{ m.sections.looks.title }}</h2>
+    <p class="site-lead looks-sub">{{ m.sections.looks.lead }}</p>
 
     <div class="looks-grid">
       <div
@@ -90,8 +91,13 @@ function onKey(event: KeyboardEvent, r: number, c: number) {
         <SampleScreen />
       </div>
 
-      <div class="looks-matrix-wrap" role="region" aria-label="Looks matrix" tabindex="-1">
-        <div ref="grid" class="looks-matrix" role="group" aria-label="Material and palette">
+      <div
+        class="looks-matrix-wrap"
+        role="region"
+        :aria-label="m.sections.looks.matrixLabel"
+        tabindex="-1"
+      >
+        <div ref="grid" class="looks-matrix" role="group" :aria-label="m.sections.looks.groupLabel">
           <span />
           <span v-for="p in PALETTES" :key="p.name" class="looks-col" :title="p.label">
             <i
@@ -101,13 +107,13 @@ function onKey(event: KeyboardEvent, r: number, c: number) {
             />
             <span class="sr-only">{{ p.label }}</span>
           </span>
-          <template v-for="(m, r) in MATERIALS" :key="m">
-            <span class="looks-row site-mono">{{ m }}</span>
+          <template v-for="(mat, r) in MATERIALS" :key="mat">
+            <span class="looks-row site-mono">{{ mat }}</span>
             <span
               v-for="(p, c) in PALETTES"
               :key="p.name"
               class="looks-tile-wrap"
-              :data-material="m"
+              :data-material="mat"
               :data-palette="p.name"
             >
               <button
@@ -115,15 +121,15 @@ function onKey(event: KeyboardEvent, r: number, c: number) {
                 class="looks-tile focus-ring"
                 :data-r="r"
                 :data-c="c"
-                :aria-label="`${m}, ${p.name}`"
-                :aria-pressed="material === m && palette === p.name"
+                :aria-label="`${mat}, ${p.name}`"
+                :aria-pressed="material === mat && palette === p.name"
                 :tabindex="at.r === r && at.c === c ? 0 : -1"
-                @mouseenter="preview = { m, p: p.name }"
+                @mouseenter="preview = { m: mat, p: p.name }"
                 @mouseleave="preview = null"
-                @focus="((preview = { m, p: p.name }), (at = { r, c }))"
+                @focus="((preview = { m: mat, p: p.name }), (at = { r, c }))"
                 @blur="preview = null"
                 @keydown="onKey($event, r, c)"
-                @click="keep(m, p.name)"
+                @click="keep(mat, p.name)"
               />
             </span>
           </template>

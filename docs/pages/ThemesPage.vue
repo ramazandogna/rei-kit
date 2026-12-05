@@ -15,6 +15,7 @@ import {
   useTheme,
 } from '../../src/index'
 import type { Material, ThemePreference } from '../../src/index'
+import { m } from '../i18n'
 import CodeBlock from '../CodeBlock.vue'
 import SampleScreen from '../SampleScreen.vue'
 import { seam } from '../seam'
@@ -56,12 +57,12 @@ const mode = computed<ThemePreference>({
 
 const dark = computed(() => mode.value === 'dark')
 
-const materials = MATERIALS.map((m) => ({ value: m, label: m }))
-const modes: { value: ThemePreference; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-  { value: 'system', label: 'System' },
-]
+const materials = MATERIALS.map((id) => ({ value: id, label: id }))
+const modes = computed<{ value: ThemePreference; label: string }[]>(() => [
+  { value: 'light', label: m.value.pages.themes.light },
+  { value: 'dark', label: m.value.pages.themes.dark },
+  { value: 'system', label: m.value.pages.themes.system },
+])
 
 const html = computed(
   () =>
@@ -82,12 +83,15 @@ const rows = PALETTES.map((p) => ({
   light: '',
   dark: '',
 }))
-const cols = [
-  { key: 'name', label: 'Palette' },
-  { key: 'origin', label: 'Origin' },
-  { key: 'light', label: 'Light roles' },
-  { key: 'dark', label: 'Dark roles' },
-] as const
+const cols = computed(
+  () =>
+    [
+      { key: 'name', label: m.value.pages.themes.palette },
+      { key: 'origin', label: m.value.pages.themes.origin },
+      { key: 'light', label: m.value.pages.themes.lightRoles },
+      { key: 'dark', label: m.value.pages.themes.darkRoles },
+    ] as const,
+)
 const ROLES = [
   'primary',
   'accent',
@@ -108,18 +112,18 @@ const byKey = (key: string) => PALETTES.find((p) => p.name === key)!
 
 <template>
   <div class="site-page th">
-    <h1 class="site-h1">Themes</h1>
-    <p class="site-lead">Four materials, ten palettes, light and dark. Same markup.</p>
+    <h1 class="site-h1">{{ m.pages.themes.title }}</h1>
+    <p class="site-lead">{{ m.pages.themes.lead }}</p>
 
     <div class="th-grid">
       <div class="th-controls">
         <div class="th-field">
-          <span id="th-m" class="th-label">Material</span>
+          <span id="th-m" class="th-label">{{ m.pages.themes.material }}</span>
           <SegmentedControl v-model="material" :options="materials" aria-labelledby="th-m" />
         </div>
         <div class="th-field">
-          <span class="th-label">Palette</span>
-          <div class="th-picker" role="radiogroup" aria-label="Palette">
+          <span class="th-label">{{ m.pages.themes.palette }}</span>
+          <div class="th-picker" role="radiogroup" :aria-label="m.pages.themes.palette">
             <button
               v-for="p in PALETTES"
               :key="p.name"
@@ -135,11 +139,11 @@ const byKey = (key: string) => PALETTES.find((p) => p.name === key)!
           </div>
         </div>
         <div class="th-field">
-          <span id="th-mode" class="th-label">Mode</span>
+          <span id="th-mode" class="th-label">{{ m.pages.themes.mode }}</span>
           <SegmentedControl v-model="mode" :options="modes" aria-labelledby="th-mode" />
         </div>
-        <BaseSwitch v-model="rtl" label="Right to left" />
-        <p class="th-note" role="status">Applies to the whole site as you choose.</p>
+        <BaseSwitch v-model="rtl" :label="m.pages.themes.rtl" />
+        <p class="th-note" role="status">{{ m.pages.themes.note }}</p>
       </div>
 
       <div class="th-sample canvas" :dir="rtl ? 'rtl' : 'ltr'">
@@ -148,7 +152,7 @@ const byKey = (key: string) => PALETTES.find((p) => p.name === key)!
     </div>
 
     <section class="th-sec" aria-labelledby="th-use">
-      <h2 id="th-use" class="site-h2">Use it</h2>
+      <h2 id="th-use" class="site-h2">{{ m.pages.themes.useIt }}</h2>
       <div class="th-code">
         <CodeBlock :code="html" lang="html" />
         <CodeBlock :code="css" lang="css" />
@@ -157,8 +161,14 @@ const byKey = (key: string) => PALETTES.find((p) => p.name === key)!
     </section>
 
     <section class="th-sec" aria-labelledby="th-pal">
-      <h2 id="th-pal" class="site-h2">Palettes</h2>
-      <BaseTable caption="Palettes" caption-hidden row-key="key" :columns="cols" :rows="rows">
+      <h2 id="th-pal" class="site-h2">{{ m.pages.themes.palettes }}</h2>
+      <BaseTable
+        :caption="m.pages.themes.palettes"
+        caption-hidden
+        row-key="key"
+        :columns="cols"
+        :rows="rows"
+      >
         <template #light="{ row }">
           <span class="th-sw">
             <i

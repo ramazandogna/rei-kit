@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { Github, Globe, Mail } from 'lucide-vue-next'
 
+import I18nText from './I18nText.vue'
+import { m } from './i18n'
+
 /**
  * Who made this, in the footer's bottom row: a name and three ways to reach
  * him, small and out of the way of the thing being read.
@@ -13,7 +16,11 @@ import { Github, Globe, Mail } from 'lucide-vue-next'
 
 <template>
   <div class="ac">
-    <p class="ac-name">Made by <b>Ramazan Doğan</b></p>
+    <p class="ac-name">
+      <I18nText :text="m.chrome.credit.made"
+        ><template #name><b>Ramazan Doğan</b></template></I18nText
+      >
+    </p>
     <ul class="ac-links">
       <li>
         <a

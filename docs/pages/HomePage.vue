@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import type { ContentsItem } from '../../src/web/index'
 import AiFriendlySection from '../AiFriendlySection.vue'
+import { m } from '../i18n'
 import FaqSection from '../FaqSection.vue'
 import FeatureSection from '../FeatureSection.vue'
 import InstallSection from '../InstallSection.vue'
@@ -17,17 +18,20 @@ import SiteContents from '../SiteContents.vue'
    the first byte and the hero's paint (LCP); it streams in right after. */
 const NewSection = defineAsyncComponent(() => import('../NewSection.vue'))
 
-const SECTIONS: ContentsItem[] = [
-  { id: 'why', label: 'Why rei-kit' },
-  { id: 'looks', label: 'Materials and palettes' },
-  { id: 'new', label: 'Effects' },
-  { id: 'install', label: 'Install' },
-  { id: 'install-step-1', label: '1. Install', level: 2 },
-  { id: 'install-step-2', label: '2. Import the styles', level: 2 },
-  { id: 'install-step-3', label: '3. Use a component', level: 2 },
-  { id: 'ai', label: 'AI-friendly' },
-  { id: 'faq', label: 'FAQ' },
-]
+const SECTIONS = computed<ContentsItem[]>(() => {
+  const n = m.value.home.nav
+  return [
+    { id: 'why', label: n.why },
+    { id: 'looks', label: n.looks },
+    { id: 'new', label: n.effects },
+    { id: 'install', label: n.install },
+    { id: 'install-step-1', label: n.step1, level: 2 },
+    { id: 'install-step-2', label: n.step2, level: 2 },
+    { id: 'install-step-3', label: n.step3, level: 2 },
+    { id: 'ai', label: n.ai },
+    { id: 'faq', label: n.faq },
+  ]
+})
 
 /* The contents join the page once the hero is behind the reader: over the
    hero they would be a second navigation competing with the first look. */

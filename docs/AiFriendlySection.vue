@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { m } from './i18n'
 import { BaseBadge, BaseCard, CodeBlock } from '../src/index'
 
 /* Verbatim from the doc comment above `export { default as BaseCombobox }`
@@ -16,29 +17,22 @@ const hover = `/**
  * />
  */
 (alias) const BaseCombobox: DefineComponent<…>`
-
-const points = [
-  'Every example is a real file, type-checked against the component’s props, then copied into the JSDoc your editor shows on hover.',
-  'Every component page has an AI prompt tab: a goal, the prompt it makes, ready to paste into your assistant.',
-  'The site ships llms.txt and llms-full.txt, a map and a one-line summary of every component.',
-]
 </script>
 
 <template>
   <section id="ai" class="site-page site-section" aria-labelledby="ai-h">
-    <BaseBadge tone="primary">AI / LLM</BaseBadge>
-    <h2 id="ai-h" class="site-h2 ai-h">100% AI/LLM-friendly modern UI kit</h2>
+    <BaseBadge tone="primary">{{ m.home.ai.badge }}</BaseBadge>
+    <h2 id="ai-h" class="site-h2 ai-h">{{ m.home.ai.title }}</h2>
     <p class="ai-pitch">
-      Every component carries a JSDoc written for the next reader, human or model, so generated code
-      uses the real props instead of guessing.
+      {{ m.home.ai.pitch }}
     </p>
     <div class="ai-grid">
       <BaseCard class="ai-hover">
-        <template #head>Hover BaseCombobox in your editor</template>
-        <CodeBlock :code="hover" label="JSDoc shown on hover for BaseCombobox" language="ts" wrap />
+        <template #head>{{ m.home.ai.hoverTitle }}</template>
+        <CodeBlock :code="hover" :label="m.home.ai.hoverLabel" language="ts" wrap />
       </BaseCard>
       <ul class="ai-points">
-        <li v-for="p in points" :key="p" class="surface ai-point">{{ p }}</li>
+        <li v-for="p in m.home.ai.points" :key="p" class="surface ai-point">{{ p }}</li>
       </ul>
     </div>
   </section>

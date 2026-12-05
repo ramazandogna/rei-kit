@@ -17,7 +17,7 @@ import type { ThemePreference } from '../src/index'
 import { CommandMenu } from '../src/web/index'
 import { ENTRIES, ENTRY_LABEL, REPO, plain } from './catalog'
 import { DOC_PAGES } from './docs'
-import { lp } from './i18n'
+import { lp, m } from './i18n'
 import { seam } from './seam'
 
 /**
@@ -73,13 +73,18 @@ const groups = computed(() => {
     : []
 
   const q = typed.value.trim().toLowerCase()
+  /* What a typed name is matched against, whatever the language of the label:
+     the material, the palette's own name, or the mode. */
+  const nameOf = (i: { id: string; label: string }) => {
+    const [kind, value = ''] = i.id.split(':')
+    if (kind === 'pal')
+      return (PALETTES.find((p) => p.name === value)?.label ?? value).toLowerCase()
+    return value.toLowerCase()
+  }
   const rank = (items: { id: string; label: string }[]) => {
     if (q.length < 2) return 0
     const hit = items.filter((i) => {
-      const name = i.label
-        .toLowerCase()
-        .replace(/^use /, '')
-        .replace(/ mode$/, '')
+      const name = nameOf(i)
       return name === q || (q.length >= 3 && name.startsWith(q))
     })
     return hit.length
@@ -87,20 +92,28 @@ const groups = computed(() => {
 
   const all = [
     {
-      label: 'Pages',
+      label: m.value.chrome.palette.pages,
       items: [
-        { id: 'go:/', label: 'Home', keywords: ['start', 'hero'] },
-        { id: 'go:/components', label: 'Components', keywords: ['catalog', 'all'] },
-        { id: 'go:/themes', label: 'Themes', keywords: ['materials', 'palettes'] },
-        { id: 'go:/docs', label: 'Docs', keywords: ['install', 'guide'] },
+        { id: 'go:/', label: m.value.chrome.palette.home, keywords: ['start', 'hero'] },
+        {
+          id: 'go:/components',
+          label: m.value.chrome.palette.components,
+          keywords: ['catalog', 'all'],
+        },
+        {
+          id: 'go:/themes',
+          label: m.value.chrome.palette.themes,
+          keywords: ['materials', 'palettes'],
+        },
+        { id: 'go:/docs', label: m.value.chrome.palette.docsPage, keywords: ['install', 'guide'] },
       ],
     },
     {
-      label: 'Recent',
+      label: m.value.chrome.palette.recent,
       items: recents.map((e) => ({ id: `c:${e.name}`, label: e.name, hint: plain(e.summary) })),
     },
     {
-      label: 'Components',
+      label: m.value.chrome.palette.components,
       items: ENTRIES.map((e) => ({
         id: `c:${e.name}`,
         label: e.name,
@@ -109,56 +122,78 @@ const groups = computed(() => {
       })),
     },
     {
-      label: 'Docs',
+      label: m.value.chrome.palette.docs,
       items: DOC_PAGES.flatMap((p) => [
-        { id: `doc:${p.slug}`, label: `Docs: ${p.title}`, keywords: [p.summary, 'install'] },
+        {
+          id: `doc:${p.slug}`,
+          label: m.value.chrome.palette.docPage(p.title),
+          keywords: [p.summary, 'install'],
+        },
         ...p.sections.map((s) => ({
           id: `doc:${p.slug}#${s.id}`,
-          label: `${p.title}: ${s.label}`,
+          label: m.value.chrome.palette.docSection(p.title, s.label),
         })),
       ]),
     },
     {
-      label: 'Material',
-      items: MATERIALS.map((m) => ({ id: `mat:${m}`, label: `Use ${m}`, keywords: ['material'] })),
+      label: m.value.chrome.palette.material,
+      items: MATERIALS.map((mat) => ({
+        id: `mat:${mat}`,
+        label: m.value.chrome.palette.useName(mat),
+        keywords: ['material'],
+      })),
     },
     {
-      label: 'Palette',
+      label: m.value.chrome.palette.palette,
       items: PALETTES.map((p) => ({
         id: `pal:${p.name}`,
-        label: `Use ${p.label}`,
+        label: m.value.chrome.palette.useName(p.label),
         keywords: ['palette', 'colour', 'color'],
       })),
     },
     {
-      label: 'Mode',
+      label: m.value.chrome.palette.mode,
       items: [
-        { id: 'mode:light', label: 'Light mode', keywords: ['theme', 'light'] },
-        { id: 'mode:dark', label: 'Dark mode', keywords: ['theme', 'dark', 'night'] },
-        { id: 'mode:system', label: 'System mode', keywords: ['theme', 'auto', 'system'] },
+        { id: 'mode:light', label: m.value.chrome.palette.lightMode, keywords: ['theme', 'light'] },
+        {
+          id: 'mode:dark',
+          label: m.value.chrome.palette.darkMode,
+          keywords: ['theme', 'dark', 'night'],
+        },
+        {
+          id: 'mode:system',
+          label: m.value.chrome.palette.systemMode,
+          keywords: ['theme', 'auto', 'system'],
+        },
       ],
     },
     {
-      label: 'Actions',
+      label: m.value.chrome.palette.actions,
       items: [
-        { id: 'act:rtl', label: 'Toggle right-to-left', keywords: ['rtl', 'direction'] },
-        { id: 'act:install', label: 'Copy install command', keywords: ['install', 'pnpm'] },
-        { id: 'act:github', label: 'Open GitHub', keywords: ['source', 'repo'] },
-        { id: 'act:npm', label: 'Open npm', keywords: ['package'] },
+        { id: 'act:rtl', label: m.value.chrome.palette.toggleRtl, keywords: ['rtl', 'direction'] },
+        {
+          id: 'act:install',
+          label: m.value.chrome.palette.copyInstall,
+          keywords: ['install', 'pnpm'],
+        },
+        {
+          id: 'act:github',
+          label: m.value.chrome.palette.openGithub,
+          keywords: ['source', 'repo'],
+        },
+        { id: 'act:npm', label: m.value.chrome.palette.openNpm, keywords: ['package'] },
       ],
     },
   ].filter((g) => g.items.length > 0)
 
-  const appearance = new Set(['Material', 'Palette', 'Mode'])
-  const hit = all.filter((g) => appearance.has(g.label) && rank(g.items) > 0)
+  const appearance = new Set(['mat', 'pal', 'mode'])
+  const hit = all.filter(
+    (g) => appearance.has(g.items[0]?.id.split(':')[0] ?? '') && rank(g.items) > 0,
+  )
   if (hit.length === 0) return all
   const first = hit.map((g) => {
-    const exact = (i: { label: string }) => {
-      const name = i.label
-        .toLowerCase()
-        .replace(/^use /, '')
-        .replace(/ mode$/, '')
-      return name === q ? 0 : 1
+    const exact = (i: { id: string; label: string }) => {
+      return nameOf(i) === q ? 0 : 1
     }
     return { ...g, items: [...g.items].sort((a, b) => exact(a) - exact(b)) }
   })
@@ -198,9 +233,9 @@ async function onSelect(id: string) {
   } else if (id === 'act:install') {
     try {
       await navigator.clipboard.writeText('pnpm add rei-kit')
-      toast.success('Copied')
+      toast.success(m.value.chrome.palette.copied)
     } catch {
-      toast.danger('Could not copy')
+      toast.danger(m.value.chrome.palette.copyFailed)
     }
   } else if (id === 'act:github') window.open(REPO, '_blank', 'noopener')
   else if (id === 'act:npm')
@@ -212,9 +247,9 @@ async function onSelect(id: string) {
   <CommandMenu
     v-model="open"
     :groups="groups"
-    label="Find anything in the kit"
-    placeholder="Search components, docs and actions…"
-    empty-label="Nothing matches that."
+    :label="m.chrome.palette.label"
+    :placeholder="m.chrome.palette.placeholder"
+    :empty-label="m.chrome.palette.empty"
     hotkey="k"
     @select="onSelect"
   />

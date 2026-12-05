@@ -6,7 +6,7 @@ import { ToastHost } from '../src/index'
 import { BackToTop } from '../src/web/index'
 import MobileTabBar from './MobileTabBar.vue'
 import SiteHeader from './SiteHeader.vue'
-import { splitLocale } from './i18n'
+import { m, splitLocale } from './i18n'
 import { seamKey } from './seam'
 
 /* The palette carries the whole catalogue (the props of 123 components), so
@@ -76,8 +76,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <SiteFooter />
     <MobileTabBar :look-open="lookOpen" @look="lookOpen = !lookOpen" />
     <AppearanceDock v-model:sheet="lookOpen" />
-    <BackToTop class="site-totop" label="Back to top" for="top" :threshold="600" />
-    <ToastHost close-label="Close" />
+    <BackToTop class="site-totop" :label="m.chrome.app.backToTop" for="top" :threshold="600" />
+    <ToastHost :close-label="m.chrome.app.close" />
     <CommandPalette v-if="paletteMounted" v-model="findOpen" />
     <span v-if="seamKey" :key="seamKey" class="seam-line" aria-hidden="true" />
   </div>

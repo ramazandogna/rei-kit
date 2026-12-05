@@ -13,8 +13,9 @@ import {
   TypeWriter,
 } from '../src/motion/index'
 import CodeBlock from './CodeBlock.vue'
+import { m } from './i18n'
+import I18nText from './I18nText.vue'
 import PartPitch from './PartPitch.vue'
-import { MOTION_PARTS } from './motion-parts'
 import type { MotionPartId } from './motion-parts'
 import { NEUTRAL } from './tones'
 
@@ -68,7 +69,7 @@ ${SCRIPT_END}
   <TextRotate :words="['glass', 'brutal', 'soft', 'quiet']" />
 </h2>`,
   'motion-type': `<TypeWriter
-  :text="['Write it once.', 'Change the look.', 'Ship it.']"
+  :text="m.sections.motion.typeLines"
 />`,
   'motion-reveal': `<BaseReveal
   v-for="(item, i) in items"
@@ -104,8 +105,8 @@ ${SCRIPT_END}
   'motion-attention': `<!-- the dot breathes, not the words -->
 <span><span class="text-positive animate-pulse-soft" aria-hidden="true">●</span> Live</span>
 <Bell class="animate-wiggle" />
-<BaseBadge class="animate-pop">New</BaseBadge>
-<BaseButton class="animate-glow">Upgrade</BaseButton>
+<BaseBadge class="animate-pop">{{ m.sections.motion.new }}</BaseBadge>
+<BaseButton class="animate-glow">{{ m.sections.motion.upgrade }}</BaseButton>
 <div class="animate-float">…</div>`,
 }
 
@@ -122,18 +123,17 @@ const PALETTE_NAMES = [
   'Matcha',
 ]
 
-const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
+const part = (id: MotionPartId) => m.value.sections.motion.parts[id]
 </script>
 
 <template>
   <section id="motion" class="mt-14">
-    <SectionHeading :tone="NEUTRAL" label="Motion" />
-    <h2 class="motion-title text-shimmer">Things that move, on purpose.</h2>
+    <SectionHeading :tone="NEUTRAL" :label="m.sections.motion.label" />
+    <h2 class="motion-title text-shimmer">{{ m.sections.motion.title }}</h2>
     <p class="motion-lead">
-      <code>rei-kit/motion</code> — counters, changing words, arriving content and a handful of
-      effects for the parts of a page that should catch the eye. Every one renders its finished
-      state on a server and for anyone who asked their system for less motion, reads only the final
-      value to a screen reader, and stops while you hover it. All of them together add under 2 KB.
+      <I18nText :text="m.sections.motion.lead"
+        ><template #code><code>rei-kit/motion</code></template></I18nText
+      >
     </p>
 
     <!-- NumberTicker -->
@@ -151,10 +151,12 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
               locale="tr-TR"
             />
           </p>
-          <p class="text-ink-soft mt-1 text-xs">Balance</p>
+          <p class="text-ink-soft mt-1 text-xs">{{ m.sections.motion.balance }}</p>
           <div class="mt-4 flex gap-2">
-            <BaseButton size="sm" @click="earn">Earn</BaseButton>
-            <BaseButton size="sm" variant="secondary" @click="spend">Spend</BaseButton>
+            <BaseButton size="sm" @click="earn">{{ m.sections.motion.earn }}</BaseButton>
+            <BaseButton size="sm" variant="secondary" @click="spend">{{
+              m.sections.motion.spend
+            }}</BaseButton>
           </div>
         </BaseCard>
         <CodeBlock :code="CODE['motion-ticker']" />
@@ -174,13 +176,13 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
               <p class="text-ink text-3xl font-bold tracking-tight">
                 <CountUp :value="12480" locale="en-GB" />
               </p>
-              <p class="text-ink-soft text-xs">Downloads</p>
+              <p class="text-ink-soft text-xs">{{ m.sections.motion.downloads }}</p>
             </div>
             <div>
               <p class="text-ink text-3xl font-bold tracking-tight">
                 <CountUp :value="99.9" :format="{ maximumFractionDigits: 1 }" locale="en-GB" />%
               </p>
-              <p class="text-ink-soft text-xs">Uptime</p>
+              <p class="text-ink-soft text-xs">{{ m.sections.motion.uptime }}</p>
             </div>
           </div>
         </BaseCard>
@@ -197,7 +199,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
       <div class="sc-part-row">
         <BaseCard>
           <p class="text-ink text-2xl font-bold tracking-tight">
-            Build it
+            {{ m.sections.motion.buildIt }}
             <span class="text-primary"
               ><TextRotate :words="['glass', 'brutal', 'soft', 'quiet']"
             /></span>
@@ -216,7 +218,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
       <div class="sc-part-row">
         <BaseCard>
           <p class="text-ink font-mono text-lg">
-            <TypeWriter :text="['Write it once.', 'Change the look.', 'Ship it.']" />
+            <TypeWriter :text="m.sections.motion.typeLines" />
           </p>
         </BaseCard>
         <CodeBlock :code="CODE['motion-type']" />
@@ -232,8 +234,10 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
       <div class="sc-part-row">
         <BaseCard>
           <div class="flex items-center justify-between">
-            <p class="text-ink-soft text-xs">Scrolls in, one after another.</p>
-            <BaseButton size="sm" variant="ghost" @click="replay++">Replay</BaseButton>
+            <p class="text-ink-soft text-xs">{{ m.sections.motion.scrollsIn }}</p>
+            <BaseButton size="sm" variant="ghost" @click="replay++">{{
+              m.sections.motion.replay
+            }}</BaseButton>
           </div>
           <div :key="replay" class="mt-3 grid grid-cols-3 gap-2">
             <BaseReveal v-for="n in 6" :key="n" :delay="(n - 1) * 80" effect="rise">
@@ -271,14 +275,16 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
       </header>
       <div class="sc-part-row">
         <BaseCard>
-          <p class="text-shimmer text-3xl font-bold tracking-tight">Ship on Friday</p>
+          <p class="text-shimmer text-3xl font-bold tracking-tight">
+            {{ m.sections.motion.shipFriday }}
+          </p>
           <p
             class="text-shimmer mt-3 text-3xl font-bold tracking-tight [--shimmer-band:var(--color-accent)] [--shimmer-base:var(--color-primary)]"
           >
-            Every look.
+            {{ m.sections.motion.everyLook }}
           </p>
           <p class="text-ink-soft mt-3 text-xs">
-            Used on this page's own headline, and on this section's title.
+            {{ m.sections.motion.shimmerNote }}
           </p>
         </BaseCard>
         <CodeBlock :code="CODE['motion-shimmer']" lang="html" />
@@ -296,7 +302,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
           <p class="text-4xl font-bold tracking-tight">
             <TextShimmer :duration="3">rei-kit</TextShimmer>
           </p>
-          <p class="text-ink-soft mt-3 text-xs">The wordmark in this site's footer.</p>
+          <p class="text-ink-soft mt-3 text-xs">{{ m.sections.motion.wordmarkNote }}</p>
         </BaseCard>
         <CodeBlock :code="CODE['motion-text-shimmer']" />
       </div>
@@ -315,18 +321,18 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
               <span class="effect-demo">
                 <span class="text-ink text-sm font-semibold"
                   ><span class="text-positive animate-pulse-soft" aria-hidden="true">●</span>
-                  Live</span
+                  {{ m.sections.motion.live }}</span
                 >
               </span>
               <code>animate-pulse-soft</code>
-              <span class="effect-use">a status that is on</span>
+              <span class="effect-use">{{ m.sections.motion.useStatus }}</span>
             </li>
             <li class="effect">
               <span class="effect-demo">
                 <button
                   type="button"
                   class="text-ink focus-ring relative rounded-full p-1"
-                  aria-label="Notifications"
+                  :aria-label="m.sections.motion.notifications"
                   @click="unread = 0"
                 >
                   <Bell :class="['size-5', { 'animate-wiggle': unread > 0 }]" aria-hidden="true" />
@@ -338,32 +344,36 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
                 </button>
               </span>
               <code>animate-wiggle</code>
-              <span class="effect-use">something is waiting — press the bell</span>
+              <span class="effect-use">{{ m.sections.motion.useBell }}</span>
             </li>
             <li class="effect">
               <span class="effect-demo">
-                <BaseBadge :key="replay" tone="primary" class="animate-pop">New</BaseBadge>
+                <BaseBadge :key="replay" tone="primary" class="animate-pop">{{
+                  m.sections.motion.new
+                }}</BaseBadge>
               </span>
               <code>animate-pop</code>
-              <span class="effect-use">it just arrived</span>
+              <span class="effect-use">{{ m.sections.motion.useArrived }}</span>
             </li>
             <li class="effect">
               <span class="effect-demo">
-                <BaseButton size="sm" pill class="animate-glow">Upgrade</BaseButton>
+                <BaseButton size="sm" pill class="animate-glow">{{
+                  m.sections.motion.upgrade
+                }}</BaseButton>
               </span>
               <code>animate-glow</code>
-              <span class="effect-use">the one action that matters</span>
+              <span class="effect-use">{{ m.sections.motion.useAction }}</span>
             </li>
             <li class="effect">
               <span class="effect-demo">
                 <Sparkles class="text-accent animate-float size-6" aria-hidden="true" />
               </span>
               <code>animate-float</code>
-              <span class="effect-use">an illustration at rest</span>
+              <span class="effect-use">{{ m.sections.motion.useRest }}</span>
             </li>
           </ul>
           <BaseButton class="mt-4" size="sm" variant="ghost" @click="replayAttention">
-            Replay
+            {{ m.sections.motion.replay }}
           </BaseButton>
         </BaseCard>
         <CodeBlock :code="CODE['motion-attention']" lang="html" />

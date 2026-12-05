@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Accessibility, Bot, Code2, Feather, SlidersHorizontal } from 'lucide-vue-next'
 
 import bench from '../bench/results.json'
+import { m } from './i18n'
 import { COMPONENT_COUNT } from './site'
 import { SIZE, kb } from './sizes'
 
@@ -9,28 +11,10 @@ import { SIZE, kb } from './sizes'
  * The feature blocks under the hero. Every number is measured: `pnpm size`
  * (minified, gzip -9, Vue excluded) and bench/results.json.
  */
-const BLOCKS = [
-  {
-    icon: Bot,
-    title: 'AI-ready from the first prompt',
-    body: 'Every component page has an AI prompt tab you can paste straight into your assistant, and the site ships llms.txt and llms-full.txt. Typed props give Copilot, Cursor and Claude a precise contract, so generated code compiles instead of guessing.',
-  },
-  {
-    icon: Code2,
-    title: 'TypeScript and JavaScript, both first-class',
-    body: 'Every example is shown in TypeScript and JavaScript. Props, emits and slots are fully typed with no any, so autocomplete and type checks work out of the box.',
-  },
-  {
-    icon: Accessibility,
-    title: 'Accessible by default',
-    body: 'Components follow WAI-ARIA patterns for keyboard, focus and labelling; overlays trap and return focus. Every palette is checked for WCAG AA contrast in light and dark, and motion respects prefers-reduced-motion.',
-  },
-  {
-    icon: SlidersHorizontal,
-    title: 'One attribute switches the look',
-    body: 'Set data-material and data-palette on the root and every surface follows: quiet, glassmorphism, neobrutalism or soft, across ten palettes, light or dark. No component changes, no Tailwind config to extend.',
-  },
-] as const
+const ICONS = [Bot, Code2, Accessibility, SlidersHorizontal] as const
+const BLOCKS = computed(() =>
+  m.value.home.features.blocks.map((block, i) => ({ ...block, icon: ICONS[i]! })),
+)
 
 /** JavaScript of the same three components in another kit, from the bench. */
 const threeIn = (kit: string) =>
@@ -39,25 +23,35 @@ const threeIn = (kit: string) =>
 const ELEMENT = threeIn('element-plus')
 const PRIME = threeIn('primevue')
 
-const WEIGHTS = [
-  { value: kb(SIZE.button), label: 'a BaseButton' },
-  { value: kb(SIZE.trio), label: 'button + input + modal' },
-  { value: kb(ELEMENT), label: 'same three in Element Plus' },
-  { value: kb(PRIME), label: 'same three in PrimeVue' },
-] as const
+const WEIGHTS = computed(() => {
+  const f = m.value.home.features
+  return [
+    { value: kb(SIZE.button), label: f.weightButton },
+    { value: kb(SIZE.trio), label: f.weightTrio },
+    { value: kb(ELEMENT), label: f.weightElement },
+    { value: kb(PRIME), label: f.weightPrime },
+  ]
+})
 </script>
 
 <template>
   <section id="why" class="fs site-page" aria-labelledby="fs-title">
-    <h2 id="fs-title" class="fs-title">Sharp as a razor.<span> Light as a feather.</span></h2>
+    <h2 id="fs-title" class="fs-title">
+      {{ m.home.features.title }}<span>{{ m.home.features.titleEnd }}</span>
+    </h2>
     <p class="fs-lead">
-      {{ COMPONENT_COUNT }} components. A BaseButton costs {{ kb(SIZE.button) }} of JavaScript; a
-      button, input and modal together cost {{ kb(SIZE.trio) }}, and every component
-      {{ kb(SIZE.all) }} (minified, gzipped, Vue excluded). The core CSS is {{ kb(SIZE.css) }}, paid
-      once.
+      {{
+        m.home.features.lead(
+          COMPONENT_COUNT,
+          kb(SIZE.button),
+          kb(SIZE.trio),
+          kb(SIZE.all),
+          kb(SIZE.css),
+        )
+      }}
     </p>
 
-    <ul class="fs-weights surface" aria-label="Measured JavaScript cost, minified and gzipped">
+    <ul class="fs-weights surface" :aria-label="m.home.features.weightsLabel">
       <li v-for="w in WEIGHTS" :key="w.label">
         <b>{{ w.value }}</b>
         <span>{{ w.label }}</span>
@@ -72,11 +66,8 @@ const WEIGHTS = [
       </article>
       <article class="fs-card surface fs-wide">
         <span class="fs-icon" aria-hidden="true"><Feather class="size-5" /></span>
-        <h3>Light, measured</h3>
-        <p>
-          In our bench, the same three components take {{ kb(ELEMENT) }} in Element Plus and
-          {{ kb(PRIME) }} in PrimeVue, against {{ kb(SIZE.trio) }} here.
-        </p>
+        <h3>{{ m.home.features.lightTitle }}</h3>
+        <p>{{ m.home.features.lightBody(kb(ELEMENT), kb(PRIME), kb(SIZE.trio)) }}</p>
       </article>
     </div>
   </section>

@@ -2,6 +2,8 @@
 import { BaseButton, BaseCard, SectionHeading } from '../src/index'
 
 import CodeBlock from './CodeBlock.vue'
+import { m } from './i18n'
+import I18nText from './I18nText.vue'
 import { NEUTRAL } from './tones'
 
 /**
@@ -37,42 +39,41 @@ const SAMPLE = `<!-- one square card, everything else untouched -->
 <template>
   <section id="override" class="override landing-section">
     <div class="override-intro">
-      <SectionHeading :tone="NEUTRAL" label="One component" />
-      <h2 class="landing-title">Change one part without changing the rest.</h2>
+      <SectionHeading :tone="NEUTRAL" :label="m.sections.override.label" />
+      <h2 class="landing-title">{{ m.sections.override.title }}</h2>
       <p class="override-lead">
-        A palette or a material changes the page. To change a single component, set the token on
-        that element. It is not a class override — a class loses to the kit's own about half the
-        time, and silently, because Tailwind decides which of two equal utilities wins. A token set
-        on the element is inherited, so there is nothing to race.
+        {{ m.sections.override.lead }}
       </p>
     </div>
 
     <div class="override-row">
       <BaseCard class="override-demo">
-        <p class="override-caption">Default</p>
-        <BaseButton size="sm" variant="secondary">Button</BaseButton>
+        <p class="override-caption">{{ m.sections.override.default }}</p>
+        <BaseButton size="sm" variant="secondary">{{ m.sections.override.button }}</BaseButton>
       </BaseCard>
 
       <BaseCard class="override-demo [--radius-card:0px]">
         <p class="override-caption"><code>[--radius-card:0px]</code></p>
-        <BaseButton size="sm" variant="secondary">Button</BaseButton>
+        <BaseButton size="sm" variant="secondary">{{ m.sections.override.button }}</BaseButton>
       </BaseCard>
 
       <BaseCard class="override-demo [--spacing:0.35rem]">
         <p class="override-caption"><code>[--spacing:0.35rem]</code></p>
-        <BaseButton size="sm" variant="secondary">Button</BaseButton>
+        <BaseButton size="sm" variant="secondary">{{ m.sections.override.button }}</BaseButton>
       </BaseCard>
 
       <BaseCard class="override-demo rounded-[2px]">
-        <p class="override-caption override-caption-fails"><code>rounded-[2px]</code> — ignored</p>
-        <BaseButton size="sm" variant="secondary">Button</BaseButton>
+        <p class="override-caption override-caption-fails">
+          <I18nText :text="m.sections.override.ignored"
+            ><template #code><code>rounded-[2px]</code></template></I18nText
+          >
+        </p>
+        <BaseButton size="sm" variant="secondary">{{ m.sections.override.button }}</BaseButton>
       </BaseCard>
     </div>
 
     <p class="override-lead">
-      The fourth card is the thing most people try first, on the page so that it is not just a
-      claim: its corners are still 16px. Nothing is broken and nothing warns you — the rule is
-      there, and the kit's own simply comes later in the stylesheet.
+      {{ m.sections.override.note }}
     </p>
 
     <CodeBlock :code="SAMPLE" lang="vue" />

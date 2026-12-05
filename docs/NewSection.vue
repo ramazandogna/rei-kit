@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Calendar, Home, Mail, Search, Settings } from 'lucide-vue-next'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import {
@@ -20,22 +20,27 @@ import {
   TypeWriter,
 } from '../src/motion/index'
 import { BentoCell, BentoGrid, Dock } from '../src/web/index'
+import { lp, m } from './i18n'
 
 /**
  * What is new, built from the new parts: every cell is the component it is
  * about, and links to its page.
  */
-const SERIES = [{ name: 'Revenue', values: [12, 18, 15, 24, 30, 28, 36, 33, 44, 41, 52, 60] }]
-const LABELS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
+const SERIES = computed(() => [
+  { name: m.value.sections.new.revenue, values: [12, 18, 15, 24, 30, 28, 36, 33, 44, 41, 52, 60] },
+])
 
 const active = ref('home')
-const ITEMS = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'search', label: 'Search', icon: Search },
-  { id: 'mail', label: 'Mail', icon: Mail, badge: 3 },
-  { id: 'cal', label: 'Calendar', icon: Calendar },
-  { id: 'set', label: 'Settings', icon: Settings },
-]
+const ITEMS = computed(() => {
+  const d = m.value.sections.new.dock
+  return [
+    { id: 'home', label: d.home, icon: Home },
+    { id: 'search', label: d.search, icon: Search },
+    { id: 'mail', label: d.mail, icon: Mail, badge: 3 },
+    { id: 'cal', label: d.calendar, icon: Calendar },
+    { id: 'set', label: d.settings, icon: Settings },
+  ]
+})
 
 const draft = ref('')
 const box = ref<HTMLElement | null>(null)
@@ -47,15 +52,15 @@ const n4 = ref<HTMLElement | null>(null)
 
 <template>
   <section id="new" class="site-page site-section" aria-labelledby="new-h">
-    <p class="site-eyebrow">New in this release</p>
-    <h2 id="new-h" class="site-h2">Effects that dress with the theme.</h2>
+    <p class="site-eyebrow">{{ m.sections.new.eyebrow }}</p>
+    <h2 id="new-h" class="site-h2">{{ m.sections.new.title }}</h2>
 
     <BentoGrid :columns="4" as="ul" row-height="11rem" class="nb">
       <!-- A: SpotlightCard + NumberTicker + LineChart -->
       <BentoCell :col="2" :row="2" class="nb-bare">
         <SpotlightCard class="nb-fill" padding="lg">
           <div class="nb-a">
-            <p class="site-eyebrow">Revenue</p>
+            <p class="site-eyebrow">{{ m.sections.new.revenue }}</p>
             <p class="nb-big">
               <NumberTicker
                 :value="48200"
@@ -63,17 +68,19 @@ const n4 = ref<HTMLElement | null>(null)
               />
             </p>
             <LineChart
-              label="Revenue by month"
-              :labels="LABELS"
+              :label="m.sections.new.chartLabel"
+              :labels="m.sections.new.months"
               :series="SERIES"
               area
               :height="150"
               :legend="false"
             />
             <div class="nb-text">
-              <h3>Light that follows you</h3>
-              <p>SpotlightCard, with a chart that draws itself once.</p>
-              <RouterLink to="/c/SpotlightCard" class="nb-link">View →</RouterLink>
+              <h3>{{ m.sections.new.spotlightTitle }}</h3>
+              <p>{{ m.sections.new.spotlightText }}</p>
+              <RouterLink to="/c/SpotlightCard" class="nb-link">{{
+                m.sections.new.view
+              }}</RouterLink>
             </div>
           </div>
         </SpotlightCard>
@@ -82,26 +89,38 @@ const n4 = ref<HTMLElement | null>(null)
       <!-- B: Dock -->
       <BentoCell>
         <div class="nb-center">
-          <Dock label="Apps" :items="ITEMS" :active="active" size="sm" @select="active = $event" />
+          <Dock
+            :label="m.sections.new.dock.label"
+            :items="ITEMS"
+            :active="active"
+            size="sm"
+            @select="active = $event"
+          />
         </div>
         <div class="nb-text">
           <h3>Dock</h3>
-          <RouterLink to="/c/Dock" class="nb-link">View →</RouterLink>
+          <RouterLink to="/c/Dock" class="nb-link">{{ m.sections.new.view }}</RouterLink>
         </div>
       </BentoCell>
 
       <!-- C: Chat -->
       <BentoCell :row="2">
-        <ChatThread label="Conversation" class="nb-chat">
-          <ChatMessage from="user" name="You">Ship it?</ChatMessage>
+        <ChatThread :label="m.sections.new.chat.label" class="nb-chat">
+          <ChatMessage from="user" :name="m.sections.new.chat.you">{{
+            m.sections.new.chat.question
+          }}</ChatMessage>
           <ChatMessage from="assistant" name="Rei" streaming>
-            <TypeWriter text="Yes. Four materials, one attribute." :loop="false" :cursor="false" />
+            <TypeWriter :text="m.sections.new.chat.answer" :loop="false" :cursor="false" />
           </ChatMessage>
         </ChatThread>
-        <PromptInput v-model="draft" label="Message" placeholder="Ask…" />
+        <PromptInput
+          v-model="draft"
+          :label="m.sections.new.chat.message"
+          :placeholder="m.sections.new.chat.placeholder"
+        />
         <div class="nb-text">
-          <h3>Chat kit</h3>
-          <RouterLink to="/c/ChatThread" class="nb-link">View →</RouterLink>
+          <h3>{{ m.sections.new.chat.title }}</h3>
+          <RouterLink to="/c/ChatThread" class="nb-link">{{ m.sections.new.view }}</RouterLink>
         </div>
       </BentoCell>
 
@@ -113,7 +132,7 @@ const n4 = ref<HTMLElement | null>(null)
             <p class="nb-name">Aiko Tanaka</p>
             <div class="nb-text">
               <h3>TiltCard</h3>
-              <RouterLink to="/c/TiltCard" class="nb-link">View →</RouterLink>
+              <RouterLink to="/c/TiltCard" class="nb-link">{{ m.sections.new.view }}</RouterLink>
             </div>
           </div>
         </TiltCard>
@@ -125,15 +144,15 @@ const n4 = ref<HTMLElement | null>(null)
           <span ref="n1" class="nb-node surface site-mono">tokens.css</span>
           <span ref="n2" class="nb-node surface site-mono">material</span>
           <span ref="n3" class="nb-node surface site-mono">palette</span>
-          <span ref="n4" class="nb-node nb-node--end site-mono">Your app</span>
+          <span ref="n4" class="nb-node nb-node--end site-mono">{{ m.sections.new.beam.end }}</span>
           <AnimatedBeam :container="box" :from="n1" :to="n2" :duration="1.6" />
           <AnimatedBeam :container="box" :from="n2" :to="n3" :duration="1.6" :delay="0.8" />
           <AnimatedBeam :container="box" :from="n3" :to="n4" :duration="1.6" :delay="1.6" />
-          <p class="sr-only">tokens.css feeds the material, the palette, and then your app.</p>
+          <p class="sr-only">{{ m.sections.new.beam.description }}</p>
         </div>
         <div class="nb-text">
           <h3>AnimatedBeam</h3>
-          <RouterLink to="/c/AnimatedBeam" class="nb-link">View →</RouterLink>
+          <RouterLink to="/c/AnimatedBeam" class="nb-link">{{ m.sections.new.view }}</RouterLink>
         </div>
       </BentoCell>
 
@@ -145,15 +164,17 @@ const n4 = ref<HTMLElement | null>(null)
               <span class="site-mono">pnpm add rei-kit</span>
               <CopyButton
                 text="pnpm add rei-kit"
-                copy-label="Copy install command"
-                copied-label="Copied"
-                error-label="Could not copy"
+                :copy-label="m.sections.new.copy.copy"
+                :copied-label="m.sections.new.copy.copied"
+                :error-label="m.sections.new.copy.error"
               />
             </div>
             <div class="nb-text">
               <h3>BorderBeam</h3>
-              <RouterLink to="/c/BorderBeam" class="nb-link">View →</RouterLink>
-              <RouterLink to="/docs/install" class="nb-link">Read the docs →</RouterLink>
+              <RouterLink to="/c/BorderBeam" class="nb-link">{{ m.sections.new.view }}</RouterLink>
+              <RouterLink :to="lp('/docs/install')" class="nb-link">{{
+                m.sections.new.readDocs
+              }}</RouterLink>
             </div>
           </div>
         </BorderBeam>

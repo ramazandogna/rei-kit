@@ -9,6 +9,7 @@ import { BaseModal, BaseToolbar } from '../src/web/index'
 import AiPromptPanel from './AiPromptPanel.vue'
 import { entryByName } from './catalog'
 import CodeBlock from './CodeBlock.vue'
+import { m } from './i18n'
 import StageSandbox from './StageSandbox.vue'
 
 /**
@@ -29,8 +30,8 @@ const entry = computed(() => entryByName(name))
 /* The switcher starts on whatever the site is wearing. It only writes
    data-material on the stage body once you choose one. */
 function siteMaterial() {
-  const m = typeof document === 'undefined' ? '' : document.documentElement.dataset['material']
-  return (MATERIALS as readonly string[]).includes(m ?? '') ? (m as string) : 'quiet'
+  const id = typeof document === 'undefined' ? '' : document.documentElement.dataset['material']
+  return (MATERIALS as readonly string[]).includes(id ?? '') ? (id as string) : 'quiet'
 }
 const picked = ref<string | null>(null)
 const shownMaterial = computed(() => picked.value ?? siteMaterial())
@@ -123,20 +124,20 @@ function onKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <section class="stage-wrap" :aria-label="`Preview of ${name}`" @keydown="onKeydown">
+  <section class="stage-wrap" :aria-label="m.pages.stage.previewOf(name)" @keydown="onKeydown">
     <div class="stage" :class="{ 'is-quad-on': quadOn }">
-      <BaseToolbar label="Preview tools" class="stage-tools">
-        <div class="stage-mats" role="group" aria-label="Material for this preview">
+      <BaseToolbar :label="m.pages.stage.tools" class="stage-tools">
+        <div class="stage-mats" role="group" :aria-label="m.pages.stage.materialGroup">
           <button
-            v-for="m in MATERIALS"
-            :key="m"
+            v-for="id in MATERIALS"
+            :key="id"
             type="button"
             class="stage-mat focus-ring"
-            :aria-pressed="!quadOn && shownMaterial === m"
+            :aria-pressed="!quadOn && shownMaterial === id"
             :disabled="quadOn"
-            @click="picked = m"
+            @click="picked = id"
           >
-            {{ m }}
+            {{ id }}
           </button>
         </div>
         <span class="stage-actions">
@@ -148,7 +149,7 @@ function onKeydown(event: KeyboardEvent) {
             @click="toggleQuad"
           >
             <LayoutGrid class="size-4" aria-hidden="true" />
-            <span>Side by side</span>
+            <span>{{ m.pages.stage.sideBySide }}</span>
           </button>
           <button
             v-if="entry"
@@ -160,7 +161,7 @@ function onKeydown(event: KeyboardEvent) {
             @click="openDrawer('ai')"
           >
             <Sparkles class="size-4" aria-hidden="true" />
-            <span>AI</span>
+            <span>{{ m.pages.stage.ai }}</span>
           </button>
           <button
             ref="codeButton"
@@ -171,7 +172,7 @@ function onKeydown(event: KeyboardEvent) {
             @click="openDrawer('code')"
           >
             <Code class="size-4" aria-hidden="true" />
-            <span>Code</span>
+            <span>{{ m.pages.stage.code }}</span>
           </button>
         </span>
       </BaseToolbar>
@@ -187,32 +188,36 @@ function onKeydown(event: KeyboardEvent) {
           <div class="stage-one"><StageSandbox :example="example" /></div>
         </template>
         <template v-else>
-          <div v-for="m in MATERIALS" :key="m" class="stage-cell canvas" :data-material="m">
-            <span class="stage-chip site-mono">{{ m }}</span>
+          <div v-for="id in MATERIALS" :key="id" class="stage-cell canvas" :data-material="id">
+            <span class="stage-chip site-mono">{{ id }}</span>
             <StageSandbox :example="example" />
           </div>
         </template>
       </div>
     </div>
 
-    <BaseModal v-model="leaving" title="This preview stays here" close-label="Close">
+    <BaseModal
+      v-model="leaving"
+      :title="m.pages.stage.leaveTitle"
+      :close-label="m.pages.stage.close"
+    >
       <p class="text-ink-soft text-sm">
-        Links in a preview do not navigate, so you cannot leave the page from here.
+        {{ m.pages.stage.leaveBody }}
       </p>
       <template #actions>
-        <BaseButton @click="leaving = false">Close</BaseButton>
+        <BaseButton @click="leaving = false">{{ m.pages.stage.close }}</BaseButton>
       </template>
     </BaseModal>
 
     <div v-if="drawer" :id="`code-${name}`" ref="drawerEl" class="stage-drawer">
       <div class="drawer-bar">
         <h2 ref="heading" class="sr-only" tabindex="-1">
-          {{ tab === 'ai' ? 'AI prompt' : 'Code' }} for {{ name }}
+          {{ m.pages.stage.drawerHeading(tab, name) }}
         </h2>
         <div
           v-if="entry"
           role="tablist"
-          aria-label="Code or AI prompt"
+          :aria-label="m.pages.stage.tabsLabel"
           class="drawer-tabs"
           @keydown="onTabKey"
         >
@@ -228,13 +233,13 @@ function onKeydown(event: KeyboardEvent) {
             :tabindex="tab === t ? 0 : -1"
             @click="tab = t"
           >
-            {{ t === 'code' ? 'Code' : 'AI' }}
+            {{ t === 'code' ? m.pages.stage.code : m.pages.stage.ai }}
           </button>
         </div>
         <button
           type="button"
           class="drawer-close focus-ring"
-          :aria-label="`Close ${tab === 'ai' ? 'AI prompt' : 'code'}`"
+          :aria-label="m.pages.stage.closeDrawer(tab)"
           @click="closeDrawer"
         >
           <X class="size-4" aria-hidden="true" />

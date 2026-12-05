@@ -5,6 +5,8 @@ import { BarChart, BaseCard, BaseTable, DonutChart, SectionHeading } from '../sr
 import { BaseDisclosure } from '../src/web/index'
 import type { Column } from '../src/index'
 import bench from '../bench/results.json'
+import I18nText from './I18nText.vue'
+import { m } from './i18n'
 import { SIZE, kb as kilobytes } from './sizes'
 import { NEUTRAL } from './tones'
 
@@ -69,13 +71,16 @@ const chart = computed(() =>
 )
 
 /** What this kit's own stylesheet is made of, measured from `dist`. */
-const STYLESHEET = [
-  { key: 'components', label: 'Component styles', value: 20.0 },
-  { key: 'tokens', label: 'Tokens and utilities', value: 4.4 },
-  { key: 'palettes', label: 'Ten palettes, both modes', value: 2.1 },
-  { key: 'motion', label: 'Motion', value: 1.2 },
-  { key: 'materials', label: 'Four materials', value: 0.3 },
-]
+const STYLESHEET = computed(() => {
+  const l = m.value.home.evidence.stylesheet
+  return [
+    { key: 'components', label: l.components, value: 20.0 },
+    { key: 'tokens', label: l.tokens, value: 4.4 },
+    { key: 'palettes', label: l.palettes, value: 2.1 },
+    { key: 'motion', label: l.motion, value: 1.2 },
+    { key: 'materials', label: l.materials, value: 0.3 },
+  ]
+})
 
 const TONES = ['text-primary', 'text-accent', 'text-positive', 'text-warning', 'text-ink-soft']
 
@@ -89,12 +94,15 @@ const lead = computed(() => {
   return ((next.js + next.css) / (ours.js + ours.css)).toFixed(1)
 })
 
-const columns: readonly Column<Row>[] = [
-  { key: 'kit', label: 'Kit' },
-  { key: 'js', label: 'JavaScript', align: 'end', nowrap: true },
-  { key: 'css', label: 'CSS', align: 'end', nowrap: true },
-  { key: 'total', label: 'Total', align: 'end', nowrap: true },
-]
+const columns = computed<readonly Column<Row>[]>(() => {
+  const e = m.value.home.evidence
+  return [
+    { key: 'kit', label: e.colKit },
+    { key: 'js', label: e.colJs, align: 'end', nowrap: true },
+    { key: 'css', label: e.colCss, align: 'end', nowrap: true },
+    { key: 'total', label: e.colTotal, align: 'end', nowrap: true },
+  ]
+})
 
 /**
  * The checks worth naming, which is not all of them.
@@ -108,113 +116,84 @@ const columns: readonly Column<Row>[] = [
  * see and a reader can picture in one line. The full list is a wall, and a
  * wall is read as decoration.
  */
-const HEADLINE = [
-  {
-    file: 'direction-keys.spec.ts',
-    what: 'ArrowLeft, in Arabic, must move forward',
-    why: 'ten components were walking backwards through themselves, and it type-checked, rendered and passed axe',
-  },
-  {
-    file: 'examples-axe.spec.ts',
-    what: 'every example audited open, not just closed',
-    why: 'a menu, a dialog and a combobox list are exactly where the ARIA lives',
-  },
-  {
-    file: 'consumer.yml',
-    what: 'the real tarball, installed into three apps',
-    why: 'every one of their own test suites runs against it before a release goes out',
-  },
-]
+const HEADLINE = computed(() =>
+  m.value.home.evidence.headline.map((item, i) => ({
+    file: ['direction-keys.spec.ts', 'examples-axe.spec.ts', 'consumer.yml'][i]!,
+    ...item,
+  })),
+)
 
-const GUARDS = [
-  {
-    file: 'direction-styles.spec.ts',
-    what: 'One case per file, reading every stylesheet for a property that picks a side — a `padding-left` where `padding-inline-start` was meant — and for a one-sided gradient with no right-to-left counterpart. It found 61 on its first run.',
-  },
-  {
-    file: 'direction-keys.spec.ts',
-    what: 'One case per control, pressing ArrowLeft in a right-to-left document and asserting it went forward. Ten components were walking backwards through themselves. It type-checks, it renders, it passes axe, and only somebody reading Arabic sees it.',
-  },
-  {
-    file: 'examples-axe.spec.ts',
-    what: 'axe on every usage example, and again with each one opened. A menu, a dialog and a combobox list are exactly where the ARIA lives, and a closed-state audit says nothing about any of them.',
-  },
-  {
-    file: 'focus.spec.ts',
-    what: 'Reads every component for a focus ring. A missing one compiles, renders, and passes every other check in the project.',
-  },
-  {
-    file: 'appearance.spec.ts',
-    what: 'One case per component for a hex value, and one for a `text-white` on a filled role. Neither is a colour a palette can follow — and white on this kit’s own warning measures 2.3:1.',
-  },
-  {
-    file: 'public-api.spec.ts',
-    what: 'Names every runtime export of all six entries. A kit compiles perfectly well without an export nothing inside it happens to call.',
-  },
-  {
-    file: 'docs-catalogue.spec.ts',
-    what: 'Fails if a component has no usage sample, no description, or no behaviour test. The documentation cannot fall behind the package.',
-  },
-  {
-    file: 'consumer.yml',
-    what: 'Packs the real tarball, installs it into three separate apps and runs each one’s whole gate. The only check that imports the package the way an app does.',
-  },
+const GUARD_FILES = [
+  'direction-styles.spec.ts',
+  'direction-keys.spec.ts',
+  'examples-axe.spec.ts',
+  'focus.spec.ts',
+  'appearance.spec.ts',
+  'public-api.spec.ts',
+  'docs-catalogue.spec.ts',
+  'consumer.yml',
 ]
+const GUARDS = computed(() =>
+  m.value.home.evidence.guards.map((what, i) => ({ file: GUARD_FILES[i]!, what })),
+)
 </script>
 
 <template>
   <section id="evidence" class="landing-section">
-    <SectionHeading :tone="NEUTRAL" label="Evidence" />
-    <h2 class="landing-title mt-4">Smaller as you use more of it.</h2>
+    <SectionHeading :tone="NEUTRAL" :label="m.home.evidence.label" />
+    <h2 class="landing-title mt-4">{{ m.home.evidence.title }}</h2>
     <p class="text-ink-soft mt-3 max-w-[58ch] text-[0.9375rem] leading-relaxed">
-      Every kit is small in a demo. This one is a flat stylesheet and per-component JavaScript, so
-      the tenth component costs almost nothing — the opposite shape from a kit that ships its styles
-      inside its JavaScript. Here is what that looks like on a real screen: ten components, bundled
-      the way each kit's own documentation sets it up.
+      {{ m.home.evidence.lead }}
     </p>
 
     <BaseCard class="mt-8">
       <BarChart
         :series="chart"
-        label="Total bundle size at ten components, by kit"
+        :label="m.home.evidence.chartLabel"
         :value-label="(value) => `${value.toFixed(1)} KB`"
         :fill="(item) => (item.ours ? 'bg-positive' : 'bg-muted')"
       />
 
       <p class="text-ink-soft mt-5 max-w-[58ch] text-sm leading-relaxed">
-        A quarter smaller at three components;
-        <strong class="text-ink">{{ lead }}× smaller at ten</strong>. Seven more components cost
-        this kit about 5 KB and cost the others 60 to 125, because only the JavaScript grows here.
+        <I18nText :text="m.home.evidence.smaller">
+          <template #strong>
+            <strong class="text-ink">{{ m.home.evidence.smallerStrong(String(lead)) }}</strong>
+          </template>
+        </I18nText>
       </p>
       <p class="text-ink-soft mt-2 max-w-[58ch] text-sm leading-relaxed">
-        Drawn with the kit's own <code class="text-ink">BarChart</code>, from the file
-        <code class="text-ink">bench/run.mjs</code> writes. It is a table underneath, the scale
-        starts at zero, and a test fails if the numbers are not the published version's.
+        <I18nText :text="m.home.evidence.drawn">
+          <template #chart><code class="text-ink">BarChart</code></template>
+          <template #file><code class="text-ink">bench/run.mjs</code></template>
+        </I18nText>
       </p>
 
       <div class="mt-5">
-        <BaseDisclosure title="The numbers, both cases" :heading-level="4">
+        <BaseDisclosure :title="m.home.evidence.numbersTitle" :heading-level="4">
           <div v-for="suite in suites" :key="suite.id" class="mt-4 first:mt-1">
             <h5 class="text-ink text-sm font-semibold">{{ suite.label }}</h5>
             <div class="mt-2">
               <BaseTable
                 :columns="columns"
                 :rows="suite.rows"
-                :caption="`Bundle size by kit — ${suite.label}`"
+                :caption="m.home.evidence.caption(suite.label)"
                 caption-hidden
               />
             </div>
           </div>
 
           <p class="text-ink-soft mt-4 max-w-[58ch] text-sm leading-relaxed">
-            Three components is the case <em>least</em> favourable to a flat stylesheet, and it is
-            still the one this kit wins. Nothing has been measured past ten, and these are ten
-            components imported rather than an app using them. The ten-component row uses
-            <code class="text-ink">DataTable</code> and not the plainer
-            <code class="text-ink">BaseTable</code>, because the others bring a data grid and the
-            comparable part is the heavier one. Run it yourself:
-            <code class="text-ink">cd bench &amp;&amp; npm run bench</code>. Measured
-            {{ bench.measured }}.
+            <I18nText :text="m.home.evidence.caveat">
+              <template #least
+                ><em>{{ m.home.evidence.least }}</em></template
+              >
+              <template #dataTable><code class="text-ink">DataTable</code></template>
+              <template #baseTable><code class="text-ink">BaseTable</code></template>
+              <template #command
+                ><code class="text-ink">cd bench &amp;&amp; npm run bench</code></template
+              >
+              <template #date>{{ bench.measured }}</template>
+            </I18nText>
           </p>
         </BaseDisclosure>
       </div>
@@ -222,17 +201,16 @@ const GUARDS = [
 
     <BaseCard class="mt-6">
       <h3 id="evidence-css" class="text-ink text-lg font-semibold">
-        Where the flat {{ kilobytes(SIZE.preset) }} goes
+        {{ m.home.evidence.cssTitle(kilobytes(SIZE.preset)) }}
       </h3>
       <p class="text-ink-soft mt-2 max-w-[58ch] text-sm leading-relaxed">
-        Nearly all of it is one file: every component's styles, shipped whole. That is what an app
-        using three components carries — and what an app using ninety never pays again.
+        {{ m.home.evidence.cssBody }}
       </p>
 
       <div class="mt-5">
         <DonutChart
           :slices="STYLESHEET"
-          label="What the mobile.css preset is made of"
+          :label="m.home.evidence.donutLabel"
           :value-label="(value) => `${value.toFixed(1)} KB`"
           :fill="(_, index) => TONES[index % TONES.length]!"
         />
@@ -241,11 +219,10 @@ const GUARDS = [
 
     <BaseCard class="mt-6">
       <h3 id="evidence-a11y" class="text-ink text-lg font-semibold">
-        It does not claim to be accessible
+        {{ m.home.evidence.a11yTitle }}
       </h3>
       <p class="text-ink-soft mt-2 max-w-[58ch] text-sm leading-relaxed">
-        It has checks that go red instead, and each was verified by breaking the thing it guards.
-        Three of the 1,333, to show what kind of thing they are:
+        {{ m.home.evidence.a11yLead }}
       </p>
 
       <ul class="text-ink-soft mt-4 max-w-[58ch] space-y-2 text-sm leading-relaxed">
@@ -255,7 +232,7 @@ const GUARDS = [
       </ul>
 
       <div class="mt-5">
-        <BaseDisclosure title="The rest, and what is still not measured" :heading-level="4">
+        <BaseDisclosure :title="m.home.evidence.restTitle" :heading-level="4">
           <dl class="mt-1 grid gap-4 sm:grid-cols-2">
             <div v-for="guard in GUARDS" :key="guard.file" class="min-w-0">
               <dt class="text-ink font-mono text-xs font-semibold">{{ guard.file }}</dt>
@@ -264,11 +241,11 @@ const GUARDS = [
           </dl>
 
           <p class="text-ink-soft mt-5 max-w-[58ch] text-sm leading-relaxed">
-            <strong class="text-ink">What is still not measured.</strong> These run in jsdom, which
-            has no layout, so contrast and focus order are out of reach — the axe rules for both are
-            switched off rather than quietly passing, and the palettes are checked by measuring
-            their pairings instead. That needs a real browser, and until it exists this page says
-            so.
+            <I18nText :text="m.home.evidence.notMeasured">
+              <template #strong
+                ><strong class="text-ink">{{ m.home.evidence.notMeasuredTitle }}</strong></template
+              >
+            </I18nText>
           </p>
         </BaseDisclosure>
       </div>

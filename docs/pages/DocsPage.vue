@@ -9,13 +9,14 @@ import AxesSection from '../AxesSection.vue'
 import CodeBlock from '../CodeBlock.vue'
 import { CONVENTIONS } from '../conventions'
 import { DOC_PAGES } from '../docs'
-import { lp } from '../i18n'
+import { lp, m } from '../i18n'
 import EvidenceSection from '../EvidenceSection.vue'
 import GettingStarted from '../GettingStarted.vue'
 import InstallCommand from '../InstallCommand.vue'
 import MotionSection from '../MotionSection.vue'
 import OverrideSection from '../OverrideSection.vue'
 import { readableRange } from '../versions'
+import I18nText from '../I18nText.vue'
 import NotFound from './NotFound.vue'
 
 /**
@@ -30,13 +31,20 @@ const page = computed(() => DOC_PAGES[index.value])
 const prev = computed(() => DOC_PAGES[index.value - 1])
 const next = computed(() => DOC_PAGES[index.value + 1])
 
-const PLATFORM = [
-  `Vue ${readableRange(pkg.peerDependencies.vue)} (Composition API)`,
-  `Tailwind CSS ${readableRange(pkg.peerDependencies.tailwindcss)} (Vite plugin)`,
-  'TypeScript (types included) and JavaScript (same API)',
-  'SSR and prerendering',
-  'MIT licence',
-]
+const platform = computed(() =>
+  m.value.docsBody.install.platform(
+    readableRange(pkg.peerDependencies.vue),
+    readableRange(pkg.peerDependencies.tailwindcss),
+  ),
+)
+/** This page's words and the sidebar's, from the current dictionary. */
+const words = (s: string) => m.value.docsPages[s]
+const sections = computed(() =>
+  (page.value?.sections ?? []).map((s) => ({
+    ...s,
+    label: words(slug.value)?.sections[s.id] ?? s.label,
+  })),
+)
 
 const rtl = ref(false)
 function setDir(value: boolean) {
@@ -67,43 +75,50 @@ const dir = textDirection('ar') // 'rtl'`
   <NotFound v-if="!page" />
 
   <div v-else class="site-page docs">
-    <nav class="docs-nav" aria-label="Docs">
+    <nav class="docs-nav" :aria-label="m.docsBody.common.docsNav">
       <ul>
         <li v-for="p in DOC_PAGES" :key="p.slug">
           <RouterLink
             :to="lp(`/docs/${p.slug}`)"
             class="docs-link focus-ring"
             :aria-current="p.slug === slug ? 'page' : undefined"
-            >{{ p.title }}</RouterLink
+            >{{ words(p.slug)?.title ?? p.title }}</RouterLink
           >
         </li>
       </ul>
-      <PageContents :key="slug" class="docs-contents" :items="page.sections" label="On this page" />
+      <PageContents
+        :key="slug"
+        class="docs-contents"
+        :items="sections"
+        :label="m.docsBody.common.onThisPage"
+      />
     </nav>
 
     <article class="docs-body">
       <header>
-        <p class="site-eyebrow">Docs</p>
-        <h1 class="site-h1">{{ page.title }}</h1>
-        <p class="site-lead">{{ page.summary }}</p>
+        <p class="site-eyebrow">{{ m.docsBody.common.eyebrow }}</p>
+        <h1 class="site-h1">{{ words(slug)?.title ?? page.title }}</h1>
+        <p class="site-lead">{{ words(slug)?.summary ?? page.summary }}</p>
       </header>
 
       <template v-if="slug === 'install'">
         <!-- The command first: a reader who came for it should not have to
              scroll past the requirements and two other installs to find it. -->
         <section id="install-package" class="docs-sec">
-          <h2 class="site-h2">Install the package</h2>
+          <h2 class="site-h2">{{ m.docsBody.install.installTitle }}</h2>
           <InstallCommand kind="add" args="rei-kit" />
           <p class="docs-p">
-            Already on Vue 3.5 and Tailwind CSS 4? This line and
-            <a href="#step-styles">the two style imports</a> are all you need. Starting from an
-            empty folder, follow the steps below.
+            <I18nText :text="m.docsBody.install.installIntro">
+              <template #styles
+                ><a href="#step-styles">{{ m.docsBody.install.stylesLink }}</a></template
+              >
+            </I18nText>
           </p>
         </section>
         <section id="runs-on" class="docs-sec">
-          <h2 class="site-h2">Runs on</h2>
+          <h2 class="site-h2">{{ m.docsBody.install.runsOnTitle }}</h2>
           <ul class="docs-list">
-            <li v-for="p in PLATFORM" :key="p">{{ p }}</li>
+            <li v-for="p in platform" :key="p">{{ p }}</li>
           </ul>
         </section>
         <GettingStarted />
@@ -111,16 +126,20 @@ const dir = textDirection('ar') // 'rtl'`
 
       <template v-else-if="slug === 'conventions'">
         <section id="rules" class="docs-sec">
-          <h2 class="site-h2">The rules</h2>
+          <h2 class="site-h2">{{ m.docsBody.conventions.rulesTitle }}</h2>
           <p class="docs-p">
-            Every component follows the same few rules, so the API of one you have not used yet is
-            mostly the API of one you have.
+            {{ m.docsBody.conventions.rulesIntro }}
           </p>
           <dl class="docs-rules">
-            <div v-for="c in CONVENTIONS" :key="c.topic" class="docs-rule surface">
-              <dt class="docs-rule-topic">{{ c.topic }}</dt>
+            <div v-for="(c, ci) in CONVENTIONS" :key="c.topic" class="docs-rule surface">
+              <dt class="docs-rule-topic">
+                {{ m.docsBody.conventions.rules[ci]?.topic ?? c.topic }}
+              </dt>
               <dd class="docs-p">
-                <template v-for="(part, i) in c.rule.split('`')" :key="i">
+                <template
+                  v-for="(part, i) in (m.docsBody.conventions.rules[ci]?.rule ?? c.rule).split('`')"
+                  :key="i"
+                >
                   <code v-if="i % 2">{{ part }}</code
                   ><template v-else>{{ part }}</template>
                 </template>
@@ -141,25 +160,22 @@ const dir = textDirection('ar') // 'rtl'`
       <template v-else-if="slug === 'motion'">
         <MotionSection />
         <section id="reduced" class="docs-sec">
-          <h2 class="site-h2">Reduced motion</h2>
+          <h2 class="site-h2">{{ m.docsBody.motion.reducedTitle }}</h2>
           <p class="docs-p">
-            Everything that moves checks <code>prefers-reduced-motion</code>. Counters show their
-            final value, marquees stop, rotating text holds one word, and effects render a static
-            frame. No animation runs longer than five seconds unless you opt in with
-            <code>loop</code>.
+            <I18nText :text="m.docsBody.motion.reducedBody">
+              <template #query><code>prefers-reduced-motion</code></template>
+              <template #loop><code>loop</code></template>
+            </I18nText>
           </p>
         </section>
       </template>
 
       <template v-else-if="slug === 'accessibility'">
         <section id="what" class="docs-sec">
-          <h2 class="site-h2">What is covered</h2>
-          <p class="docs-p">WCAG AA palettes, APG keyboard patterns, tested.</p>
+          <h2 class="site-h2">{{ m.docsBody.accessibility.whatTitle }}</h2>
+          <p class="docs-p">{{ m.docsBody.accessibility.whatLead }}</p>
           <p class="docs-p">
-            Every palette pairing is measured in light and dark before it ships. Keyboard patterns
-            follow the WAI-ARIA Authoring Practices. This is a kit, not a promise about your
-            product: an app built on accessible parts can still be inaccessible, so test with a
-            keyboard and a screen reader.
+            {{ m.docsBody.accessibility.whatBody }}
           </p>
         </section>
       </template>
@@ -170,19 +186,21 @@ const dir = textDirection('ar') // 'rtl'`
 
       <template v-else-if="slug === 'rtl'">
         <section id="try" class="docs-sec">
-          <h2 class="site-h2">Try it</h2>
+          <h2 class="site-h2">{{ m.docsBody.rtl.tryTitle }}</h2>
           <BaseCard class="docs-card">
             <BaseSwitch
               :model-value="rtl"
-              label="Right to left"
+              :label="m.docsBody.rtl.switchLabel"
               @update:model-value="setDir($event)"
             />
-            <BaseInput label="Name" placeholder="Aiko" />
-            <BaseButton variant="secondary">Next</BaseButton>
+            <BaseInput
+              :label="m.docsBody.rtl.nameLabel"
+              :placeholder="m.docsBody.rtl.namePlaceholder"
+            />
+            <BaseButton variant="secondary">{{ m.docsBody.rtl.nextButton }}</BaseButton>
           </BaseCard>
           <p class="docs-p">
-            Components use logical properties, and keys that mean "next" are mirrored through the
-            kit's helpers.
+            {{ m.docsBody.rtl.body }}
           </p>
           <CodeBlock :code="RTL_CODE" lang="ts" />
         </section>
@@ -190,23 +208,26 @@ const dir = textDirection('ar') // 'rtl'`
 
       <template v-else-if="slug === 'check'">
         <section id="run" class="docs-sec">
-          <h2 class="site-h2">Run the check</h2>
+          <h2 class="site-h2">{{ m.docsBody.check.runTitle }}</h2>
           <p class="docs-p">
-            A component that renders unstyled almost always means a missing import or a missing
-            <code>@source</code> line. <code>checkStyling</code> reads your CSS and the kit's tokens
-            and names the problem.
+            <I18nText :text="m.docsBody.check.runBody">
+              <template #source><code>@source</code></template>
+              <template #fn><code>checkStyling</code></template>
+            </I18nText>
           </p>
           <CodeBlock :code="CHECK" lang="ts" file="setup.test.ts" />
         </section>
       </template>
 
-      <nav class="docs-pn" aria-label="Docs pages">
+      <nav class="docs-pn" :aria-label="m.docsBody.common.pagesNav">
         <RouterLink v-if="prev" :to="lp(`/docs/${prev.slug}`)" class="docs-pn-link surface"
-          ><small>Previous</small><b>{{ prev.title }}</b></RouterLink
+          ><small>{{ m.docsBody.common.previous }}</small
+          ><b>{{ words(prev.slug)?.title ?? prev.title }}</b></RouterLink
         >
         <span v-else />
         <RouterLink v-if="next" :to="lp(`/docs/${next.slug}`)" class="docs-pn-link surface is-next"
-          ><small>Next</small><b>{{ next.title }}</b></RouterLink
+          ><small>{{ m.docsBody.common.next }}</small
+          ><b>{{ words(next.slug)?.title ?? next.title }}</b></RouterLink
         >
       </nav>
     </article>

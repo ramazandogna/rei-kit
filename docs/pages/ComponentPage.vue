@@ -13,6 +13,7 @@ import { ENTRY_LABEL, REPO, entryByName, neighboursOf, plain, sourcePath } from 
 import examples from '../examples.generated.json'
 import PartPitch from '../PartPitch.vue'
 import PropTable from '../PropTable.vue'
+import { lp, m } from '../i18n'
 import { siblingsOf } from '../siblings'
 import SiteContents from '../SiteContents.vue'
 import StageFrame from '../StageFrame.vue'
@@ -37,12 +38,15 @@ const entry = computed(() => entryByName(name.value))
 const nb = computed(() => neighboursOf(name.value))
 const prev = computed(() => nb.value.prev)
 const next = computed(() => nb.value.next)
+/* A category's display name: the id is its English name as a slug. */
+const catName = (category: string) =>
+  m.value.pages.catalog.categories[category.toLowerCase().replaceAll(' ', '-')] ?? category
 const nextLabel = computed(() =>
   nb.value.wraps
-    ? 'Back to the start'
+    ? m.value.pages.component.backToStart
     : nb.value.nextCategory
-      ? `Next category · ${next.value?.category ?? ''}`
-      : 'Next',
+      ? m.value.pages.component.nextCategory(catName(next.value?.category ?? ''))
+      : m.value.pages.component.next,
 )
 const router = useRouter()
 
@@ -77,7 +81,12 @@ const PARTS = [
   ...NAV_PARTS,
   ...DESK_PARTS,
 ] as { label: string; pitch?: string }[]
-const pitch = computed(() => PARTS.find((p) => p.label === name.value)?.pitch)
+/* The motion parts' sentences live in the dictionary, keyed by part id. */
+const pitch = computed(() => {
+  const motion = MOTION_PARTS.find((p) => p.label === name.value)
+  if (motion) return m.value.sections.motion.parts[motion.id]?.pitch
+  return PARTS.find((p) => p.label === name.value)?.pitch
+})
 
 const importLine = computed(() =>
   entry.value ? `import { ${entry.value.name} } from '${entry.value.entry}'` : '',
@@ -85,17 +94,21 @@ const importLine = computed(() =>
 const a11y = computed(() => a11yFor(name.value))
 const siblings = computed(() => siblingsOf(name.value))
 const contents = computed<ContentsItem[]>(() => [
-  { id: 'preview', label: 'Preview' },
-  { id: 'h-api', label: 'API' },
-  { id: 'h-props', label: 'Props', level: 2 as const },
-  ...(entry.value?.slots.length ? [{ id: 'h-slots', label: 'Slots', level: 2 as const }] : []),
-  ...(entry.value?.emits.length ? [{ id: 'h-emits', label: 'Emits', level: 2 as const }] : []),
-  { id: 'h-a11y', label: 'Accessibility' },
-  ...(siblings.value ? [{ id: 'h-which', label: 'Which one?' }] : []),
+  { id: 'preview', label: m.value.pages.component.preview },
+  { id: 'h-api', label: m.value.pages.component.api },
+  { id: 'h-props', label: m.value.pages.component.props, level: 2 as const },
+  ...(entry.value?.slots.length
+    ? [{ id: 'h-slots', label: m.value.pages.component.slots, level: 2 as const }]
+    : []),
+  ...(entry.value?.emits.length
+    ? [{ id: 'h-emits', label: m.value.pages.component.emits, level: 2 as const }]
+    : []),
+  { id: 'h-a11y', label: m.value.pages.component.accessibility },
+  ...(siblings.value ? [{ id: 'h-which', label: m.value.pages.component.which }] : []),
 ])
 const crumbs = computed(() => [
-  { label: 'Components', to: '/components' },
-  { label: entry.value?.category ?? '' },
+  { label: m.value.pages.component.components, to: lp('/components') },
+  { label: catName(entry.value?.category ?? '') },
 ])
 
 watch(
@@ -117,7 +130,7 @@ watch(
 
   <article v-else class="cpage site-page">
     <header class="cpage-head">
-      <BaseBreadcrumb :items="crumbs" label="Breadcrumb" />
+      <BaseBreadcrumb :items="crumbs" :label="m.pages.component.breadcrumb" />
       <h1 class="site-h1 site-mono cpage-title">{{ entry.name }}</h1>
       <p class="site-lead">{{ plain(entry.summary) }}</p>
       <div class="cpage-meta">
@@ -125,9 +138,9 @@ watch(
           <code class="site-mono">{{ importLine }}</code>
           <CopyButton
             :text="importLine"
-            copy-label="Copy import"
-            copied-label="Copied"
-            error-label="Could not copy"
+            :copy-label="m.pages.component.copyImport"
+            :copied-label="m.pages.component.copied"
+            :error-label="m.pages.component.copyError"
           />
         </div>
         <BaseBadge tone="primary">{{ ENTRY_LABEL[entry.entry] ?? entry.entry }}</BaseBadge>
@@ -136,7 +149,7 @@ watch(
           :href="`${REPO}/blob/main/${sourcePath(entry)}`"
           target="_blank"
           rel="noopener"
-          >Source</a
+          >{{ m.pages.component.source }}</a
         >
       </div>
       <PartPitch v-if="pitch" class="cpage-pitch" :text="pitch" />
@@ -154,7 +167,7 @@ watch(
       :js="sample.js"
     />
 
-    <nav class="cpage-pair" aria-label="Previous and next component">
+    <nav class="cpage-pair" :aria-label="m.pages.component.pairLabel">
       <RouterLink v-if="prev" :to="`/c/${prev.name}`" class="pair-link surface focus-ring">
         <ArrowLeft class="size-4" aria-hidden="true" />
         <span class="site-mono">{{ prev.name }}</span>
@@ -177,25 +190,27 @@ watch(
     </nav>
 
     <section class="cpage-sec" aria-labelledby="h-api">
-      <h2 id="h-api" class="site-h3">API</h2>
-      <h3 id="h-props" class="sr-only">Props</h3>
+      <h2 id="h-api" class="site-h3">{{ m.pages.component.api }}</h2>
+      <h3 id="h-props" class="sr-only">{{ m.pages.component.props }}</h3>
       <PropTable :name="entry.name" open />
 
       <template v-if="entry.slots.length">
-        <h3 id="h-slots" class="cpage-sub">Slots</h3>
+        <h3 id="h-slots" class="cpage-sub">{{ m.pages.component.slots }}</h3>
         <PropTable :name="entry.name" section="slots" open />
       </template>
       <template v-if="entry.emits.length">
-        <h3 id="h-emits" class="cpage-sub">Emits</h3>
+        <h3 id="h-emits" class="cpage-sub">{{ m.pages.component.emits }}</h3>
         <PropTable :name="entry.name" section="emits" open />
       </template>
     </section>
 
     <section class="cpage-sec" aria-labelledby="h-a11y">
-      <h2 id="h-a11y" class="site-h3">Accessibility</h2>
+      <h2 id="h-a11y" class="site-h3">{{ m.pages.component.accessibility }}</h2>
       <table v-if="a11y.keyboard" class="cpage-keys">
         <caption class="sr-only">
-          Keyboard
+          {{
+            m.pages.component.keyboard
+          }}
         </caption>
         <tbody>
           <tr v-for="[keys, action] in a11y.keyboard" :key="action">
@@ -212,7 +227,7 @@ watch(
     </section>
 
     <section v-if="siblings" class="cpage-sec" aria-labelledby="h-which">
-      <h2 id="h-which" class="site-h3">Which one?</h2>
+      <h2 id="h-which" class="site-h3">{{ m.pages.component.which }}</h2>
       <BaseCard>
         <ul class="cpage-which">
           <li v-for="s in siblings" :key="s.name">
@@ -228,11 +243,12 @@ watch(
       </BaseCard>
     </section>
 
-    <nav class="cpage-pn" aria-label="More components">
+    <nav class="cpage-pn" :aria-label="m.pages.component.moreLabel">
       <RouterLink v-if="prev" :to="`/c/${prev.name}`" class="cpage-pn-link surface">
         <ArrowLeft class="size-4" aria-hidden="true" />
         <span
-          ><small>Previous</small><b class="site-mono">{{ prev.name }}</b></span
+          ><small>{{ m.pages.component.previous }}</small
+          ><b class="site-mono">{{ prev.name }}</b></span
         >
       </RouterLink>
       <span v-else />

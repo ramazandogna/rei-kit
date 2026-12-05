@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { PageContents } from '../src/web/index'
 import type { ContentsItem } from '../src/web/index'
+import { m } from './i18n'
 
 /**
  * The kit's `PageContents` as the site places it on long pages, the way the
@@ -26,6 +27,6 @@ const { items, shown = true } = defineProps<{
     :class="{ 'is-shown': shown }"
     :items="items"
     opens="start"
-    label="On this page"
+    :label="m.chrome.contents.label"
   />
 </template>

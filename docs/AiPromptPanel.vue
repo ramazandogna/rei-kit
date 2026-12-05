@@ -2,6 +2,7 @@
 import { computed, ref, useId } from 'vue'
 
 import { CopyButton } from '../src/index'
+import { m } from './i18n'
 import { buildPrompt, suggestedGoal } from './ai-prompt'
 import type { Entry } from './catalog'
 
@@ -16,7 +17,7 @@ const id = useId()
 
 <template>
   <div class="ai">
-    <label :for="`${id}-goal`" class="ai-label">What are you building?</label>
+    <label :for="`${id}-goal`" class="ai-label">{{ m.home.ai.goalLabel }}</label>
     <input
       :id="`${id}-goal`"
       v-model="goal"
@@ -24,7 +25,7 @@ const id = useId()
       class="ai-goal focus-ring"
       autocomplete="off"
     />
-    <label :for="`${id}-prompt`" class="ai-label">Prompt</label>
+    <label :for="`${id}-prompt`" class="ai-label">{{ m.home.ai.promptLabel }}</label>
     <textarea
       :id="`${id}-prompt`"
       class="ai-prompt site-mono focus-ring"
@@ -34,11 +35,16 @@ const id = useId()
       spellcheck="false"
     />
     <div class="ai-actions">
-      <CopyButton :text="prompt" copy-label="Copy prompt" copied-label="Copied" with-text />
+      <CopyButton
+        :text="prompt"
+        :copy-label="m.home.ai.copyPrompt"
+        :copied-label="m.home.ai.copied"
+        with-text
+      />
       <a :href="claudeUrl" target="_blank" rel="noopener" class="ai-open focus-ring">
-        Open in Claude<span class="sr-only"> (opens in a new tab)</span>
+        {{ m.home.ai.openInClaude }}<span class="sr-only">{{ m.home.ai.newTab }}</span>
       </a>
-      <p class="ai-note">Built in your browser. Nothing is sent anywhere until you click.</p>
+      <p class="ai-note">{{ m.home.ai.note }}</p>
     </div>
   </div>
 </template>

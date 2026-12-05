@@ -18,6 +18,7 @@ import {
   ScrollText,
   Sparkles,
 } from 'lucide-vue-next'
+import { computed } from 'vue'
 import type { Component } from 'vue'
 import { RouterLink } from 'vue-router'
 
@@ -26,6 +27,7 @@ import { TextShimmer } from '../src/motion/index'
 import AuthorCredit from './AuthorCredit.vue'
 import { DOC_PAGES } from './docs'
 import type { DocSlug } from './docs'
+import { lp, m } from './i18n'
 import { COMPONENT_COUNT } from './site'
 
 /**
@@ -56,57 +58,61 @@ interface FooterLink {
   note?: string
 }
 
-const COLUMNS: { title: string; links: FooterLink[] }[] = [
+const COLUMNS = computed<{ title: string; links: FooterLink[] }[]>(() => [
   {
-    title: 'Docs',
+    title: m.value.chrome.footer.docs,
     // Every docs page, read from the one list the sidebar and ⌘K use, so a
     // new page is reachable from the footer the day it is added.
     links: [
       ...DOC_PAGES.map((page) => ({
         label: page.title,
-        to: `/docs/${page.slug}`,
+        to: lp(`/docs/${page.slug}`),
         icon: DOC_ICONS[page.slug],
       })),
-      { label: 'Components', to: '/components', icon: LayoutGrid },
+      { label: m.value.chrome.footer.components, to: lp('/components'), icon: LayoutGrid },
     ],
   },
   {
-    title: 'Project',
+    title: m.value.chrome.footer.project,
     links: [
       { label: 'GitHub', to: 'https://github.com/ramazandogna/rei-kit', icon: Github },
       { label: 'npm', to: 'https://www.npmjs.com/package/rei-kit', icon: Package },
       {
-        label: 'Changelog',
+        label: m.value.chrome.footer.changelog,
         to: 'https://github.com/ramazandogna/rei-kit/blob/main/CHANGELOG.md',
         icon: ScrollText,
       },
-      { label: 'Report an issue', to: 'https://github.com/ramazandogna/rei-kit/issues', icon: Bug },
+      {
+        label: m.value.chrome.footer.reportIssue,
+        to: 'https://github.com/ramazandogna/rei-kit/issues',
+        icon: Bug,
+      },
     ],
   },
   {
-    title: 'Built with rei-kit',
+    title: m.value.chrome.footer.builtWith,
     links: [
       {
         label: 'Kakehashi',
-        note: 'A Japanese course',
+        note: m.value.chrome.footer.kakehashiNote,
         to: 'https://github.com/ramazandogna/kakehashi-nihongo',
         icon: Languages,
       },
       {
         label: 'Rakun Medya',
-        note: 'An agency website',
+        note: m.value.chrome.footer.rakunNote,
         to: 'https://rakunmedya.com/',
         icon: Building2,
       },
       {
         label: 'Around the Table',
-        note: 'Study game website',
+        note: m.value.chrome.footer.tableNote,
         to: 'https://ramazandogna.github.io/around-to-table_study/',
         icon: Dices,
       },
     ],
   },
-]
+])
 
 const external = (to: string) => to.startsWith('http')
 
@@ -124,13 +130,12 @@ function toTop() {
     <PageContainer>
       <div class="sf-grid">
         <div class="sf-brand">
-          <RouterLink to="/" class="sf-mark focus-ring" aria-label="rei-kit, home">
+          <RouterLink :to="lp('/')" class="sf-mark focus-ring" :aria-label="m.chrome.footer.home">
             <span class="sc-logo sf-logo" aria-hidden="true">零</span>
             <TextShimmer class="sf-word" :duration="3.5" aria-hidden="true">rei-kit</TextShimmer>
           </RouterLink>
           <p class="sf-tagline">
-            One kit, every look. {{ COMPONENT_COUNT }} components, {{ MATERIALS.length }} materials,
-            {{ PALETTES.length }} palettes — for Vue 3 and Tailwind CSS 4.
+            {{ m.chrome.footer.tagline(COMPONENT_COUNT, MATERIALS.length, PALETTES.length) }}
           </p>
         </div>
 
@@ -165,7 +170,7 @@ function toTop() {
         <AuthorCredit />
         <div class="sf-end">
           <button type="button" class="sf-top focus-ring" @click="toTop">
-            Back to top
+            {{ m.chrome.footer.backToTop }}
             <ArrowUp class="sf-top-icon" aria-hidden="true" />
           </button>
           <span class="sf-ver site-mono">v{{ VERSION }}</span>

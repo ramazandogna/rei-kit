@@ -13,9 +13,11 @@ import pkg from '../package.json'
 import CodeBlock from './CodeBlock.vue'
 import FirstScreen from './guide/FirstScreen.vue'
 import guides from './guide.generated.json'
+import { m } from './i18n'
 import InstallCommand from './InstallCommand.vue'
 import { codeLanguage } from './preferences'
 import { readableRange } from './versions'
+import I18nText from './I18nText.vue'
 import { NEUTRAL } from './tones'
 
 /**
@@ -28,31 +30,33 @@ import { NEUTRAL } from './tones'
  */
 const peers = pkg.peerDependencies
 
-const REQUIREMENTS = [
-  { name: 'Vue', version: readableRange(peers.vue), note: 'Composition API and <script setup>' },
-  {
-    name: 'Tailwind CSS',
-    version: readableRange(peers.tailwindcss),
-    note: 'Through its Vite plugin',
-  },
-  { name: 'Vite', version: '5.2+', note: 'Or any bundler Tailwind 4 supports' },
-  {
-    name: 'lucide-vue-next',
-    version: readableRange(peers['lucide-vue-next']),
-    note: 'Icons inside a few components',
-  },
-  {
-    name: 'Browsers',
-    version: 'Safari 16.4+, Chrome 111+, Firefox 128+',
-    note: 'What Tailwind 4 targets',
-  },
-]
+const REQUIREMENTS = computed(() => {
+  const t = m.value.sections.gettingStarted.requirements
+  return [
+    { name: 'Vue', version: readableRange(peers.vue), note: t.vue },
+    { name: 'Tailwind CSS', version: readableRange(peers.tailwindcss), note: t.tailwind },
+    { name: 'Vite', version: '5.2+', note: t.vite },
+    {
+      name: 'lucide-vue-next',
+      version: readableRange(peers['lucide-vue-next']),
+      note: t.icons,
+    },
+    {
+      name: t.browsers,
+      version: 'Safari 16.4+, Chrome 111+, Firefox 128+',
+      note: t.browsersNote,
+    },
+  ]
+})
 
-const OPTIONAL = [
-  { name: 'vue-router', note: 'Components that navigate: TabBar, NavLinks, BaseBreadcrumb' },
-  { name: 'vue-i18n', note: 'Only for the optional i18n runtime' },
-  { name: '@supabase/supabase-js', note: 'Only for rei-kit/supabase' },
-]
+const OPTIONAL = computed(() => {
+  const t = m.value.sections.gettingStarted.optional
+  return [
+    { name: 'vue-router', note: t.router },
+    { name: 'vue-i18n', note: t.i18n },
+    { name: '@supabase/supabase-js', note: t.supabase },
+  ]
+})
 
 /* Split, because the literal closing tag would end this block. */
 const SCRIPT_END = '</' + 'script>'
@@ -100,14 +104,14 @@ const SCREEN = guides.find((guide) => guide.name === 'FirstScreen')!
 const palette = usePalette()
 const material = useMaterial()
 
-const COLOUR_WAYS = [
-  { value: 'palette', label: 'A palette' },
-  { value: 'brand', label: 'Your brand' },
-] as const
-const MATERIAL_WAYS = [
-  { value: 'once', label: 'Decide once' },
-  { value: 'users', label: 'Let users choose' },
-] as const
+const COLOUR_WAYS = computed(() => [
+  { value: 'palette', label: m.value.sections.gettingStarted.colour.waysPalette },
+  { value: 'brand', label: m.value.sections.gettingStarted.colour.waysBrand },
+])
+const MATERIAL_WAYS = computed(() => [
+  { value: 'once', label: m.value.sections.gettingStarted.material.waysOnce },
+  { value: 'users', label: m.value.sections.gettingStarted.material.waysUsers },
+])
 
 const colourWay = ref<'palette' | 'brand'>('palette')
 const materialWay = ref<'once' | 'users'>('once')
@@ -160,20 +164,17 @@ const pie = (swatch: readonly string[]) =>
 <template>
   <section id="start" class="gs landing-section">
     <div class="gs-intro">
-      <SectionHeading :tone="NEUTRAL" label="Get started" />
-      <h2 class="landing-title">From an empty folder to your first screen.</h2>
+      <SectionHeading :tone="NEUTRAL" :label="m.sections.gettingStarted.label" />
+      <h2 class="landing-title">{{ m.sections.gettingStarted.title }}</h2>
       <p class="gs-lead">
-        rei-kit sits on top of two things you install first: a Vue app and Tailwind CSS. Six steps,
-        about three minutes. Every command follows the package manager you pick, and every sample
-        switches between TypeScript and JavaScript — the kit ships its own types, so TypeScript gets
-        autocomplete and checking, and JavaScript works the same without them.
+        {{ m.sections.gettingStarted.lead }}
       </p>
     </div>
 
     <!-- Requirements -->
     <div id="requirements" class="gs-req">
       <div class="surface rounded-card p-5">
-        <h3 class="gs-h3">What it runs on</h3>
+        <h3 class="gs-h3">{{ m.sections.gettingStarted.runsOn }}</h3>
         <dl class="mt-3 grid gap-2.5">
           <div v-for="r in REQUIREMENTS" :key="r.name" class="gs-row">
             <dt class="text-ink text-sm font-medium">{{ r.name }}</dt>
@@ -183,7 +184,7 @@ const pie = (swatch: readonly string[]) =>
         </dl>
       </div>
       <div class="surface rounded-card p-5">
-        <h3 class="gs-h3">Only if you use them</h3>
+        <h3 class="gs-h3">{{ m.sections.gettingStarted.onlyIfUsed }}</h3>
         <dl class="mt-3 grid gap-2.5">
           <div v-for="o in OPTIONAL" :key="o.name">
             <dt class="text-ink font-mono text-[0.8125rem]">{{ o.name }}</dt>
@@ -191,7 +192,7 @@ const pie = (swatch: readonly string[]) =>
           </div>
         </dl>
         <p class="text-ink-soft mt-4 text-xs leading-relaxed">
-          Works with server rendering and prerendering — nothing touches the browser on import.
+          {{ m.sections.gettingStarted.ssr }}
         </p>
       </div>
     </div>
@@ -200,11 +201,13 @@ const pie = (swatch: readonly string[]) =>
     <ol class="gs-steps">
       <li id="step-create" class="gs-step">
         <div class="gs-step-copy">
-          <h3 class="gs-h3">Create a Vue app</h3>
+          <h3 class="gs-h3">{{ m.sections.gettingStarted.create.title }}</h3>
           <p>
-            Skip this if you have one. The template follows your TS/JS choice below:
-            <code>{{ TEMPLATE }}</code
-            >.
+            <I18nText :text="m.sections.gettingStarted.create.text"
+              ><template #template
+                ><code>{{ TEMPLATE }}</code></template
+              ></I18nText
+            >
           </p>
         </div>
         <InstallCommand kind="create" :args="`my-app --template ${TEMPLATE}`" />
@@ -212,8 +215,8 @@ const pie = (swatch: readonly string[]) =>
 
       <li id="step-tailwind" class="gs-step">
         <div class="gs-step-copy">
-          <h3 class="gs-h3">Add Tailwind CSS 4</h3>
-          <p>The kit's styles are Tailwind utilities, so Tailwind builds them into your CSS.</p>
+          <h3 class="gs-h3">{{ m.sections.gettingStarted.tailwind.title }}</h3>
+          <p>{{ m.sections.gettingStarted.tailwind.text }}</p>
         </div>
         <div class="grid gap-3">
           <InstallCommand kind="add-dev" args="tailwindcss @tailwindcss/vite" />
@@ -226,30 +229,27 @@ const pie = (swatch: readonly string[]) =>
 
       <li id="step-kit" class="gs-step">
         <div class="gs-step-copy">
-          <h3 class="gs-h3">Add rei-kit</h3>
-          <p>With the icon set a few components draw with. No other runtime dependencies.</p>
+          <h3 class="gs-h3">{{ m.sections.gettingStarted.kit.title }}</h3>
+          <p>{{ m.sections.gettingStarted.kit.text }}</p>
         </div>
         <InstallCommand kind="add" args="rei-kit lucide-vue-next" />
       </li>
 
       <li id="step-styles" class="gs-step">
         <div class="gs-step-copy">
-          <h3 class="gs-h3">Import the styles</h3>
-          <p>
-            Replace what is in your stylesheet with these two lines. They bring every component's
-            styles, all four materials, all ten palettes and the motion utilities, and tell Tailwind
-            where the components are.
-          </p>
+          <h3 class="gs-h3">{{ m.sections.gettingStarted.styles.title }}</h3>
+          <p>{{ m.sections.gettingStarted.styles.text }}</p>
         </div>
         <CodeBlock :code="STYLES" file="src/style.css" lang="css" />
       </li>
 
       <li id="step-use" class="gs-step">
         <div class="gs-step-copy">
-          <h3 class="gs-h3">Use a component</h3>
+          <h3 class="gs-h3">{{ m.sections.gettingStarted.use.title }}</h3>
           <p>
-            Import what you need from <code>rei-kit</code>; anything you do not import is not in
-            your bundle. Every component below has a sample like this one.
+            <I18nText :text="m.sections.gettingStarted.use.text"
+              ><template #pkg><code>rei-kit</code></template></I18nText
+            >
           </p>
         </div>
         <CodeBlock :code="FIRST_TS" :js="FIRST_JS" file="src/App.vue" />
@@ -257,13 +257,11 @@ const pie = (swatch: readonly string[]) =>
 
       <li id="step-screen" class="gs-step">
         <div class="gs-step-copy">
-          <h3 class="gs-h3">Build a screen, not a component</h3>
+          <h3 class="gs-h3">{{ m.sections.gettingStarted.screen.title }}</h3>
           <p>
-            A form, because it is the most common screen and the one this kit saves the most work
-            on. The laborious part is not the inputs — it is the generated id, the label pointing at
-            it, the hint and the error sharing <code>aria-describedby</code>, and a summary that
-            takes focus when the submission is rejected so nobody is left on a button that appeared
-            to do nothing. All of that is already wired. Submit it empty.
+            <I18nText :text="m.sections.gettingStarted.screen.text"
+              ><template #attr><code>aria-describedby</code></template></I18nText
+            >
           </p>
         </div>
         <div class="gs-screen">
@@ -276,22 +274,16 @@ const pie = (swatch: readonly string[]) =>
     <!-- Make it yours -->
     <div id="make-it-yours" class="mk">
       <div class="gs-intro">
-        <h3 class="mk-title text-2xl">Make it yours — without touching a component.</h3>
-        <p class="gs-lead">
-          Two decisions, each a line of CSS or one attribute: the colours, and what the surfaces are
-          made of. Try them here — this page follows.
-        </p>
+        <h3 class="mk-title text-2xl">{{ m.sections.gettingStarted.makeTitle }}</h3>
+        <p class="gs-lead">{{ m.sections.gettingStarted.makeLead }}</p>
       </div>
 
       <!-- Colour -->
       <div class="mk-row">
         <div class="mk-panel surface">
-          <p class="mk-kicker">Colour</p>
-          <h4 class="mk-name">Pick a palette, or bring your brand</h4>
-          <p class="mk-text">
-            Ten palettes, each measured against WCAG AA in light and dark. Or set your own colours;
-            the text on each filled colour is picked for you.
-          </p>
+          <p class="mk-kicker">{{ m.sections.gettingStarted.colour.kicker }}</p>
+          <h4 class="mk-name">{{ m.sections.gettingStarted.colour.title }}</h4>
+          <p class="mk-text">{{ m.sections.gettingStarted.colour.text }}</p>
           <div class="gs-swatches">
             <button
               v-for="p in PALETTES"
@@ -323,27 +315,24 @@ const pie = (swatch: readonly string[]) =>
       <!-- Material -->
       <div class="mk-row">
         <div class="mk-panel surface">
-          <p class="mk-kicker">Material</p>
-          <h4 class="mk-name">Decide it once, or let your users choose</h4>
-          <p class="mk-text">
-            What every surface is made of. Hibi and Kakei put the choice in their settings; one line
-            of code does it.
-          </p>
+          <p class="mk-kicker">{{ m.sections.gettingStarted.material.kicker }}</p>
+          <h4 class="mk-name">{{ m.sections.gettingStarted.material.title }}</h4>
+          <p class="mk-text">{{ m.sections.gettingStarted.material.text }}</p>
           <div class="mk-materials">
             <button
-              v-for="m in MATERIALS"
-              :key="m"
+              v-for="mat in MATERIALS"
+              :key="mat"
               type="button"
               class="mk-material canvas focus-ring"
-              :data-material="m"
-              :aria-pressed="material === m"
-              @click="material = m"
+              :data-material="mat"
+              :aria-pressed="material === mat"
+              @click="material = mat"
             >
               <span class="mk-material-card surface">
                 <span class="mk-material-bar bg-primary" />
                 <span class="mk-material-line" />
               </span>
-              <span class="text-ink text-xs font-medium capitalize">{{ m }}</span>
+              <span class="text-ink text-xs font-medium capitalize">{{ mat }}</span>
             </button>
           </div>
         </div>

@@ -15,6 +15,8 @@ import {
   usePalette,
 } from '../src/index'
 import type { Material } from '../src/index'
+import I18nText from './I18nText.vue'
+import { m } from './i18n'
 
 /**
  * The three axes, each shown in isolation.
@@ -28,27 +30,11 @@ const material = useMaterial()
 const palette = usePalette()
 const on = ref(true)
 
-const MATERIAL_COPY: Record<Material, { title: string; body: string; tag: string }> = {
-  quiet: {
-    title: 'Quiet',
-    tag: 'minimalism',
-    body: 'Hairline edges, tinted fills, depth you barely notice. The default, and the one that gets out of the way.',
-  },
-  glass: {
-    title: 'Glass',
-    tag: 'glassmorphism',
-    body: 'Frosted surfaces lit along the rim, over a page with colour to see through — the spatial look. Falls back to solid for readers who ask for less transparency.',
-  },
-  brutal: {
-    title: 'Brutal',
-    tag: 'neo-brutalism',
-    body: 'Two-pixel ink borders, hard offset shadows, square corners. Buttons press into their own shadow.',
-  },
-  soft: {
-    title: 'Soft',
-    tag: 'claymorphism',
-    body: 'Rounded and raised, lit from above, with a little spring — neumorphism that keeps a real edge, so depth is never the only boundary.',
-  },
+const MATERIAL_TITLE: Record<Material, string> = {
+  quiet: 'Quiet',
+  glass: 'Glass',
+  brutal: 'Brutal',
+  soft: 'Soft',
 }
 
 const pie = (swatch: readonly string[]) =>
@@ -58,60 +44,64 @@ const pie = (swatch: readonly string[]) =>
 <template>
   <section id="axes" class="axes landing-section">
     <div class="axes-intro">
-      <SectionHeading :tone="NEUTRAL" label="Three axes" />
-      <h2 class="landing-title">Change how it looks without touching a component.</h2>
+      <SectionHeading :tone="NEUTRAL" :label="m.sections.axes.label" />
+      <h2 class="landing-title">{{ m.sections.axes.title }}</h2>
       <p class="axes-lead">
-        Three axes, each switched on its own: a <strong>palette</strong> redefines the eleven colour
-        roles, a <strong>material</strong> redefines what a surface is made of, and
-        <strong>mode</strong> is light or dark. Ten by four by two, from two attributes and a class.
-        Motion lives in tokens any of them can tune. Components read the tokens and never ask which
-        is active.
+        <I18nText :text="m.sections.axes.lead">
+          <template #palette
+            ><strong>{{ m.sections.axes.leadPalette }}</strong></template
+          >
+          <template #material
+            ><strong>{{ m.sections.axes.leadMaterial }}</strong></template
+          >
+          <template #mode
+            ><strong>{{ m.sections.axes.leadMode }}</strong></template
+          >
+        </I18nText>
       </p>
     </div>
 
     <!-- ─────────────────────────── Materials ─────────────────────────── -->
-    <h3 id="axes-materials" class="axes-sub">Materials</h3>
+    <h3 id="axes-materials" class="axes-sub">{{ m.sections.axes.materials }}</h3>
     <div class="axes-materials">
       <button
-        v-for="m in MATERIALS"
-        :key="m"
+        v-for="mat in MATERIALS"
+        :key="mat"
         type="button"
         class="tile canvas"
-        :class="{ 'is-active': material === m }"
-        :data-material="m"
-        :aria-pressed="material === m"
-        @click="material = m"
+        :class="{ 'is-active': material === mat }"
+        :data-material="mat"
+        :aria-pressed="material === mat"
+        @click="material = mat"
       >
         <span class="tile-card surface">
           <span class="tile-head">
-            <span class="text-ink text-base font-semibold">{{ MATERIAL_COPY[m].title }}</span>
-            <BaseBadge :tone="material === m ? 'primary' : 'neutral'">
-              {{ material === m ? 'active' : MATERIAL_COPY[m].tag }}
+            <span class="text-ink text-base font-semibold">{{ MATERIAL_TITLE[mat] }}</span>
+            <BaseBadge :tone="material === mat ? 'primary' : 'neutral'">
+              {{ material === mat ? m.sections.axes.active : m.sections.axes.copy[mat].tag }}
             </BaseBadge>
           </span>
           <span class="text-ink-soft block text-left text-xs leading-relaxed">
-            {{ MATERIAL_COPY[m].body }}
+            {{ m.sections.axes.copy[mat].body }}
           </span>
           <span class="tile-controls">
             <span
               class="bg-primary text-on-primary rounded-card px-3 py-1.5 text-xs font-medium shadow-(--shadow-control)"
             >
-              Primary
+              {{ m.sections.axes.primary }}
             </span>
-            <span class="control text-ink rounded-card px-3 py-1.5 text-xs font-medium"
-              >Secondary</span
-            >
+            <span class="control text-ink rounded-card px-3 py-1.5 text-xs font-medium">{{
+              m.sections.axes.secondary
+            }}</span>
           </span>
         </span>
       </button>
     </div>
 
     <!-- ─────────────────────────── Palettes ─────────────────────────── -->
-    <h3 id="axes-palettes" class="axes-sub">Palettes</h3>
+    <h3 id="axes-palettes" class="axes-sub">{{ m.sections.axes.palettes }}</h3>
     <p class="axes-note">
-      Seven well-known open palettes by their official values, and three of the kit's own. The
-      on-colour for every filled role is chosen by measurement, and every text pairing in both modes
-      clears WCAG AA — a palette that fails one does not ship.
+      {{ m.sections.axes.palettesNote }}
     </p>
     <div class="axes-palettes">
       <button
@@ -142,20 +132,24 @@ const pie = (swatch: readonly string[]) =>
     </div>
 
     <!-- ─────────────────────────── Live ─────────────────────────── -->
-    <h3 id="axes-live-h" class="axes-sub">All three, live</h3>
+    <h3 id="axes-live-h" class="axes-sub">{{ m.sections.axes.live }}</h3>
     <div class="axes-live">
       <div class="surface-raised rounded-card flex flex-col gap-4 p-5">
         <div class="grid grid-cols-2 gap-3">
-          <StatCard value="92%" label="On time" trend="up" />
-          <StatCard value="4" label="Overdue" trend="down" />
+          <StatCard value="92%" :label="m.sections.axes.onTime" trend="up" />
+          <StatCard value="4" :label="m.sections.axes.overdue" trend="down" />
         </div>
-        <ProgressBar :value="23" :max="28" label="Progress" />
-        <BaseSwitch v-model="on" label="Notifications" hint="The switch is the commit" />
+        <ProgressBar :value="23" :max="28" :label="m.sections.axes.progress" />
+        <BaseSwitch
+          v-model="on"
+          :label="m.sections.axes.notifications"
+          :hint="m.sections.axes.notificationsHint"
+        />
         <div class="flex flex-wrap gap-2">
-          <BaseButton size="sm">Primary</BaseButton>
-          <BaseButton size="sm" variant="secondary">Secondary</BaseButton>
-          <BaseButton size="sm" variant="accent">Accent</BaseButton>
-          <BaseButton size="sm" variant="danger">Delete</BaseButton>
+          <BaseButton size="sm">{{ m.sections.axes.primary }}</BaseButton>
+          <BaseButton size="sm" variant="secondary">{{ m.sections.axes.secondary }}</BaseButton>
+          <BaseButton size="sm" variant="accent">{{ m.sections.axes.accent }}</BaseButton>
+          <BaseButton size="sm" variant="danger">{{ m.sections.axes.delete }}</BaseButton>
         </div>
       </div>
 

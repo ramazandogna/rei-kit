@@ -2,6 +2,7 @@
 import { CopyButton } from '../src/index'
 import { computed } from 'vue'
 
+import { m } from './i18n'
 import { highlight } from './highlight'
 import type { CodeLang } from './highlight'
 import { codeLanguage } from './preferences'
@@ -50,7 +51,12 @@ const coloured = computed(() =>
     <div class="cb-bar">
       <span class="cb-lang">{{ file ?? lang }}</span>
       <div class="flex items-center gap-1">
-        <div v-if="js !== undefined" class="cb-switch" role="group" aria-label="Language">
+        <div
+          v-if="js !== undefined"
+          class="cb-switch"
+          role="group"
+          :aria-label="m.chrome.code.language"
+        >
           <button
             v-for="option in ['ts', 'js'] as const"
             :key="option"
@@ -65,14 +71,14 @@ const coloured = computed(() =>
         <CopyButton
           v-slot="{ copied }"
           :text="shown"
-          copy-label="Copy"
-          copied-label="Copied"
-          error-label="Could not copy"
+          :copy-label="m.chrome.code.copy"
+          :copied-label="m.chrome.code.copied"
+          :error-label="m.chrome.code.copyFailed"
           with-text
           variant="unstyled"
           class="cb-copy focus-ring"
         >
-          {{ copied ? 'Copied ✓' : 'Copy' }}
+          {{ copied ? m.chrome.code.copiedTick : m.chrome.code.copy }}
         </CopyButton>
       </div>
     </div>
@@ -87,7 +93,7 @@ const coloured = computed(() =>
       class="cb-pre"
       tabindex="0"
       role="region"
-      :aria-label="`${file ?? lang} sample`"
+      :aria-label="m.chrome.code.sample(file ?? lang)"
       :style="lines ? { height: `calc(${lines} * 1.6em + 1.75rem)` } : undefined"
     ><code v-html="coloured" /></pre>
   </div>

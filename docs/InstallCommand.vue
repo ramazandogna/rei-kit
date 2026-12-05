@@ -2,6 +2,7 @@
 import { CopyButton } from '../src/index'
 import { computed } from 'vue'
 
+import { m } from './i18n'
 import { PACKAGE_MANAGERS, command, packageManager } from './preferences'
 
 /**
@@ -19,7 +20,7 @@ const text = computed(() => command(kind, args, packageManager.value))
 
 <template>
   <div class="ic surface">
-    <div class="ic-tabs" role="group" aria-label="Package manager">
+    <div class="ic-tabs" role="group" :aria-label="m.chrome.code.packageManager">
       <button
         v-for="pm in PACKAGE_MANAGERS"
         :key="pm"
@@ -36,14 +37,14 @@ const text = computed(() => command(kind, args, packageManager.value))
       <CopyButton
         v-slot="{ copied }"
         :text="text"
-        copy-label="Copy"
-        copied-label="Copied"
-        error-label="Could not copy"
+        :copy-label="m.chrome.code.copy"
+        :copied-label="m.chrome.code.copied"
+        :error-label="m.chrome.code.copyFailed"
         with-text
         variant="unstyled"
         class="ic-copy focus-ring"
       >
-        {{ copied ? 'Copied ✓' : 'Copy' }}
+        {{ copied ? m.chrome.code.copiedTick : m.chrome.code.copy }}
       </CopyButton>
     </div>
   </div>

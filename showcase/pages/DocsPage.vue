@@ -7,6 +7,7 @@ import { PageContents } from '../../src/web/index'
 import pkg from '../../package.json'
 import AxesSection from '../AxesSection.vue'
 import CodeBlock from '../CodeBlock.vue'
+import { CONVENTIONS } from '../conventions'
 import { DOC_PAGES } from '../docs'
 import EvidenceSection from '../EvidenceSection.vue'
 import GettingStarted from '../GettingStarted.vue'
@@ -105,6 +106,30 @@ const dir = textDirection('ar') // 'rtl'`
           </ul>
         </section>
         <GettingStarted />
+      </template>
+
+      <template v-else-if="slug === 'conventions'">
+        <section id="rules" class="docs-sec">
+          <h2 class="site-h2">The rules</h2>
+          <p class="docs-p">
+            Every component follows the same few rules, so the API of one you have not used yet is
+            mostly the API of one you have.
+          </p>
+          <dl class="docs-rules">
+            <div v-for="c in CONVENTIONS" :key="c.topic" class="docs-rule surface">
+              <dt class="docs-rule-topic">{{ c.topic }}</dt>
+              <dd class="docs-p">
+                <template v-for="(part, i) in c.rule.split('`')" :key="i">
+                  <code v-if="i % 2">{{ part }}</code
+                  ><template v-else>{{ part }}</template>
+                </template>
+              </dd>
+              <dd>
+                <code class="docs-rule-example">{{ c.example }}</code>
+              </dd>
+            </div>
+          </dl>
+        </section>
       </template>
 
       <template v-else-if="slug === 'theming'">
@@ -240,6 +265,25 @@ const dir = textDirection('ar') // 'rtl'`
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+.docs-rules {
+  display: grid;
+  gap: 12px;
+}
+.docs-rule {
+  display: grid;
+  gap: 8px;
+  border-radius: var(--radius-card);
+  padding: 16px;
+}
+.docs-rule-topic {
+  font-weight: 600;
+}
+.docs-rule-example {
+  display: block;
+  overflow-x: auto;
+  font-size: var(--site-text-xs, 0.75rem);
+  color: var(--color-ink-soft);
 }
 .docs-list {
   list-style: disc;

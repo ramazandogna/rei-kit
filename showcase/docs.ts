@@ -24,6 +24,12 @@ export const DOC_PAGES = [
     ],
   },
   {
+    slug: 'conventions',
+    title: 'Conventions',
+    summary: 'Learn three components and predict the rest.',
+    sections: [{ id: 'rules', label: 'The rules' }],
+  },
+  {
     slug: 'theming',
     title: 'Theming',
     summary: 'Materials, palettes and mode, and how to override one part.',

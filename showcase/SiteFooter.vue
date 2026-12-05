@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import {
+  Accessibility,
   ArrowUp,
   ArrowUpRight,
   BookOpen,
   Building2,
   Bug,
   Dices,
+  Gauge,
   Github,
   Languages,
   LayoutGrid,
+  ListChecks,
   Package,
   Palette,
+  Ruler,
   ScrollText,
   Sparkles,
 } from 'lucide-vue-next'
@@ -20,6 +24,8 @@ import { RouterLink } from 'vue-router'
 import { MATERIALS, PALETTES, PageContainer, VERSION } from '../src/index'
 import { TextShimmer } from '../src/motion/index'
 import AuthorCredit from './AuthorCredit.vue'
+import { DOC_PAGES } from './docs'
+import type { DocSlug } from './docs'
 import { COMPONENT_COUNT } from './site'
 
 /**
@@ -31,6 +37,17 @@ import { COMPONENT_COUNT } from './site'
  * wordmark wears the kit's own `TextShimmer`: the colour sweeps, the letters
  * stay put, and it is plain ink for a reader who asked for less motion.
  */
+const DOC_ICONS: Record<DocSlug, Component> = {
+  install: BookOpen,
+  conventions: Ruler,
+  theming: Palette,
+  motion: Sparkles,
+  accessibility: Accessibility,
+  performance: Gauge,
+  rtl: Languages,
+  check: ListChecks,
+}
+
 interface FooterLink {
   label: string
   to: string
@@ -42,11 +59,15 @@ interface FooterLink {
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Docs',
+    // Every docs page, read from the one list the sidebar and ⌘K use, so a
+    // new page is reachable from the footer the day it is added.
     links: [
-      { label: 'Get started', to: '/docs/install', icon: BookOpen },
-      { label: 'Theming', to: '/docs/theming', icon: Palette },
-      { label: 'Motion', to: '/docs/motion', icon: Sparkles },
-      { label: 'Every component', to: '/components', icon: LayoutGrid },
+      ...DOC_PAGES.map((page) => ({
+        label: page.title,
+        to: `/docs/${page.slug}`,
+        icon: DOC_ICONS[page.slug],
+      })),
+      { label: 'Components', to: '/components', icon: LayoutGrid },
     ],
   },
   {

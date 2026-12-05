@@ -47,6 +47,8 @@ const { STATIC_META, NOT_FOUND_META, HOME_META } = await import(
    FAQPage JSON-LD say exactly what the hydrated page says. */
 const { FAQ } = await import(new URL('./showcase/home-content.ts', root).href)
 const { signHtml } = await import(new URL('./showcase/signature.ts', root).href)
+/* The rules every component follows, the same table the Conventions page shows. */
+const { CONVENTIONS } = await import(new URL('./showcase/conventions.ts', root).href)
 
 const catalogue = JSON.parse(
   readFileSync(fileURLToPath(new URL('./showcase/props.generated.json', root)), 'utf8'),
@@ -456,6 +458,10 @@ writeFileSync(
 ## Docs
 
 ${docsLinks}
+
+## Conventions
+
+${CONVENTIONS.map((c) => `- ${c.topic}: ${c.rule} Example: \`${c.example}\``).join('\n')}
 
 ## Components
 

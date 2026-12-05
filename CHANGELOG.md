@@ -36,6 +36,11 @@ Reviewing every preview on the redesigned site found these in the kit:
   styles are global since the redesign, so `.is-sm .rk-kbd-key` shrank a key
   inside any `.is-sm` of the app's own — or inside a small `ToggleGroup`.
   Seven components, same look.
+- **`BaseChip`** takes `variant="outline"`: the surface with a hairline
+  edge, for a row of filters where a tint on every chip reads as everything
+  already chosen. And a chosen chip now fills whatever its tone; the tone
+  rules came after the selected one, so a chosen `tone="primary"` chip kept
+  its tint.
 - Additive, for demos and tests: `OfflineBanner` `offline`, `InstallPrompt`
   `open` (and `install` / `dismiss` events), `InstallSettings` `state`.
 

@@ -900,6 +900,13 @@
         "type": "boolean",
         "description": "",
         "default": "false"
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "'soft' | 'outline'",
+        "description": "`soft` fills with a tint. `outline` is the page's surface with a hairline edge: the shape of a row of filters, where a tint on every chip reads as everything already chosen.",
+        "default": "'soft'"
       }
     ]
   },

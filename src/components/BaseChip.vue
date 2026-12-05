@@ -24,6 +24,7 @@ const {
   removeLabel = undefined,
   selected = undefined,
   disabled = false,
+  variant = 'soft',
 } = defineProps<{
   /** The text. Already translated. */
   label: string
@@ -34,6 +35,12 @@ const {
   /** Given, the whole chip is a toggle and this is its state. */
   selected?: boolean | undefined
   disabled?: boolean | undefined
+  /**
+   * `soft` fills with a tint. `outline` is the page's surface with a hairline
+   * edge: the shape of a row of filters, where a tint on every chip reads as
+   * everything already chosen.
+   */
+  variant?: 'soft' | 'outline' | undefined
 }>()
 
 const emit = defineEmits<{ remove: []; select: [] }>()
@@ -42,7 +49,10 @@ const emit = defineEmits<{ remove: []; select: [] }>()
 <template>
   <span
     class="rk-chip"
-    :class="[`tone-${tone}`, { 'is-selected': selected, 'is-disabled': disabled }]"
+    :class="[
+      `tone-${tone}`,
+      { 'is-outline': variant === 'outline', 'is-selected': selected, 'is-disabled': disabled },
+    ]"
   >
     <component
       :is="selected === undefined ? 'span' : 'button'"
@@ -83,6 +93,10 @@ const emit = defineEmits<{ remove: []; select: [] }>()
   font-weight: 500;
   background: var(--color-muted);
   color: var(--color-ink);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 .rk-chip-body {
@@ -96,11 +110,6 @@ const emit = defineEmits<{ remove: []; select: [] }>()
 
 .rk-chip-body.is-button {
   cursor: pointer;
-}
-
-.rk-chip.is-selected {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
 }
 
 .rk-chip.is-disabled {
@@ -157,5 +166,30 @@ const emit = defineEmits<{ remove: []; select: [] }>()
 .rk-chip-remove:hover {
   opacity: 1;
   background: color-mix(in oklab, currentColor 15%, transparent);
+}
+
+.rk-chip.is-outline {
+  border-color: var(--color-hair);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+}
+
+.rk-chip.is-outline:hover:not(.is-disabled, .is-selected) {
+  border-color: var(--color-primary);
+  color: var(--color-ink);
+}
+
+/* Last, so a chosen chip fills whatever its tone or variant. It came before
+   the tones, and a selected primary chip kept its tint and looked unchosen. */
+.rk-chip.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-chip {
+    transition: none;
+  }
 }
 </style>

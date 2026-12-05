@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
@@ -74,6 +75,22 @@ describe('BaseKbd', () => {
 })
 
 describe('BaseChip', () => {
+  it('takes the outline shape only when asked, and stays soft by default', () => {
+    expect(mount(BaseChip, { props: { label: 'All' } }).classes()).not.toContain('is-outline')
+    expect(mount(BaseChip, { props: { label: 'All', variant: 'outline' } }).classes()).toContain(
+      'is-outline',
+    )
+  })
+
+  it('fills when chosen whatever its tone, so a chosen chip never reads as unchosen', () => {
+    const source = readFileSync('src/components/BaseChip.vue', 'utf8')
+    const style = source.slice(source.indexOf('<style'))
+
+    expect(style.lastIndexOf('.rk-chip.is-selected {')).toBeGreaterThan(
+      style.lastIndexOf('.rk-chip.tone-'),
+    )
+  })
+
   it('is a plain label until it is given something to do', () => {
     const wrapper = mount(BaseChip, { props: { label: 'design' } })
 

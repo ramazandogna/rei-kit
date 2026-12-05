@@ -1,0 +1,228 @@
+/** 首页和文档中共用的内容块：三条轴、外观、动效、覆盖、新功能、快速开始。 */
+export default {
+  axes: {
+    label: '三条轴',
+    title: '不动任何组件，就能改变外观。',
+    lead: '三条轴，各自独立切换：{palette}重新定义十一个颜色角色，{material}重新定义表面由什么构成，{mode}则是浅色或深色。十乘四乘二，只需两个属性和一个类名。动效存在于 token 中，三者都能调节。组件只读取 token，从不过问当前启用的是哪一种。',
+    leadPalette: '调色板',
+    leadMaterial: '材质',
+    leadMode: '模式',
+    materials: '材质',
+    active: '当前',
+    primary: '主要',
+    secondary: '次要',
+    accent: '强调',
+    delete: '删除',
+    copy: {
+      quiet: {
+        tag: '极简主义',
+        body: '发丝般的边线，淡染的填充，几乎察觉不到的层次。这是默认材质，也最不抢戏。',
+      },
+      glass: {
+        tag: '玻璃拟态',
+        body: '边缘泛光的磨砂表面，叠在有色彩可透的页面上，是空间感的外观。当用户要求降低透明度时，会回退为实色。',
+      },
+      brutal: {
+        tag: '新粗野主义',
+        body: '两像素的墨色边框，硬朗的偏移阴影，方正的转角。按钮按下时会压进自己的阴影里。',
+      },
+      soft: {
+        tag: '黏土拟态',
+        body: '圆润而凸起，光从上方照来，带一点弹性，是保留真实边缘的拟物风格，因此层次不会是唯一的边界。',
+      },
+    },
+    palettes: '调色板',
+    palettesNote:
+      '七套知名的开源调色板，使用其官方色值，另有三套本套件自己的调色板。每个填充角色上的文字颜色由测量得出，两种模式下的每一组文字配色都通过 WCAG AA，不达标的调色板不会发布。',
+    live: '三者实时联动',
+    onTime: '按时',
+    overdue: '已逾期',
+    progress: '进度',
+    notifications: '通知',
+    notificationsHint: '开关即是提交',
+  },
+  looks: {
+    eyebrow: '三条轴',
+    title: '4 种材质 × 10 套调色板 × 浅色与深色。',
+    lead: '同一份标记。选一块预览，按 Enter 确认。',
+    matrixLabel: '外观矩阵',
+    groupLabel: '材质与调色板',
+  },
+  motion: {
+    label: '动效',
+    title: '该动的地方才动。',
+    lead: '{code}：计数器、变换的文字、依次出现的内容，以及一小批用来吸引视线的效果。每一个在服务端和在要求减少动效的系统上都直接呈现最终状态，对屏幕阅读器只读出最终值，悬停时会停下。全部加起来不到 2 KB。',
+    parts: {
+      'motion-ticker': {
+        title: 'NumberTicker：会翻动的计数器',
+        pitch: '每位数字各自翻转，像点钞机的数字。适合余额、分数，以及任何在用户注视下变化的数值。',
+      },
+      'motion-count': {
+        title: 'CountUp：逐步数上去的数字',
+        pitch: '途中经过每一个值，进入视口后才开始。适合落地页上的数字，支持小数。',
+      },
+      'motion-rotate': {
+        title: 'TextRotate：不断变换的一个词',
+        pitch: '在句子中间替换一个词。悬停时静止，对要求减少动效的读者则完全不动。',
+      },
+      'motion-text-shimmer': {
+        title: 'TextShimmer：颜色流动，文字不动',
+        pitch:
+          '调色板的主色与强调色形成一道光带，在字标上来回扫过。文字本身不动，因此每一帧都清晰可读；悬停时以及对要求减少动效的读者，它会静止。',
+      },
+      'motion-type': {
+        title: 'TypeWriter：自己打字的一行',
+        pitch: '打字、停顿、删除，再换到下一行。屏幕阅读器会读出完整的一行，绝不会读半个词。',
+      },
+      'motion-reveal': {
+        title: 'BaseReveal：渐入的内容',
+        pitch:
+          '滚动进入视口时淡入或上浮；给每一项递增的延迟即可形成错落效果。在未运行 JavaScript 的环境中绝不会被隐藏。',
+      },
+      'motion-marquee': {
+        title: 'BaseMarquee：没有尽头的一行',
+        pitch:
+          '标志、用户评价、滚动条。无需测量即可无缝衔接，悬停时暂停，对要求减少动效的读者则是一行普通的可滚动内容。',
+      },
+      'motion-shimmer': {
+        title: 'text-shimmer：捕捉光线的标题',
+        pitch: '给标题加一个类名。一道光带以调色板自己的颜色掠过；两个变量就能把它变成你的品牌色。',
+      },
+      'motion-attention': {
+        title: '注意力效果：float、pulse、glow、wiggle、pop',
+        pitch:
+          '五种小循环动画，用于屏幕上唯一需要被注意的东西。一次只用一个：什么都在动的页面，就没有任何东西显眼。',
+      },
+    },
+    balance: '余额',
+    earn: '收入',
+    spend: '支出',
+    downloads: '下载量',
+    uptime: '在线率',
+    buildIt: '开始构建',
+    typeLines: ['写一次。', '换个外观。', '上线。'],
+    scrollsIn: '依次滚动进入。',
+    replay: '重播',
+    shipFriday: '周五上线',
+    everyLook: '每一种外观。',
+    shimmerNote: '用在本页自己的标题和本节的标题上。',
+    wordmarkNote: '本站页脚中的字标。',
+    live: '在线',
+    useStatus: '处于开启状态的状态',
+    notifications: '通知',
+    useBell: '有事等待处理，点一下铃铛',
+    new: '新',
+    useArrived: '刚刚送达',
+    upgrade: '升级',
+    useAction: '唯一重要的操作',
+    useRest: '静止的插画',
+  },
+  override: {
+    label: '单个组件',
+    title: '只改一处，不动其余。',
+    lead: '调色板或材质改变的是整个页面。想只改变单个组件，就在该元素上设置 token。这不是类名覆盖：类名有大约一半的概率输给套件自己的样式，而且不会有任何提示，因为两个同等的工具类谁生效由 Tailwind 决定。设在元素上的 token 会被继承，所以没有什么需要竞争。',
+    default: '默认',
+    button: '按钮',
+    ignored: '{code}：被忽略',
+    note: '第四张卡片是大多数人最先尝试的做法，放在页面上，好让这不只是一句空话：它的圆角仍然是 16px。什么都没坏，也没有任何警告：规则确实存在，只是套件自己的规则在样式表中更靠后。',
+  },
+  new: {
+    eyebrow: '本版本新增',
+    title: '随主题换装的效果。',
+    revenue: '收入',
+    chartLabel: '按月统计的收入',
+    months: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+    spotlightTitle: '追随你的光',
+    spotlightText: 'SpotlightCard，搭配只绘制一次的图表。',
+    view: '查看 →',
+    readDocs: '阅读文档 →',
+    dock: {
+      label: '应用',
+      home: '首页',
+      search: '搜索',
+      mail: '邮件',
+      calendar: '日历',
+      settings: '设置',
+    },
+    chat: {
+      label: '对话',
+      you: '你',
+      question: '上线吗？',
+      answer: '上线。四种材质，一个属性。',
+      message: '消息',
+      placeholder: '提问…',
+      title: '聊天套件',
+    },
+    beam: {
+      end: '你的应用',
+      description: 'tokens.css 先供给材质，再供给调色板，最后到达你的应用。',
+    },
+    copy: {
+      copy: '复制安装命令',
+      copied: '已复制',
+      error: '复制失败',
+    },
+  },
+  gettingStarted: {
+    label: '快速开始',
+    title: '从空文件夹到第一个界面。',
+    lead: 'rei-kit 建立在两样需要先安装的东西之上：一个 Vue 应用和 Tailwind CSS。共六步，大约三分钟。所有命令都跟随你选的包管理器，所有示例都可在 TypeScript 与 JavaScript 之间切换：套件自带类型，TypeScript 可获得自动补全和检查，没有类型时 JavaScript 的用法完全相同。',
+    runsOn: '运行环境',
+    onlyIfUsed: '仅在用到时需要',
+    ssr: '支持服务端渲染和预渲染：导入时不会触碰浏览器。',
+    requirements: {
+      vue: '组合式 API 与 <script setup>',
+      tailwind: '通过其 Vite 插件',
+      vite: '或 Tailwind 4 支持的任意打包工具',
+      icons: '少数组件内部使用的图标',
+      browsers: '浏览器',
+      browsersNote: 'Tailwind 4 所支持的范围',
+    },
+    optional: {
+      router: '负责导航的组件：TabBar、NavLinks、BaseBreadcrumb',
+      i18n: '仅用于可选的 i18n 运行时',
+      supabase: '仅用于 rei-kit/supabase',
+    },
+    create: {
+      title: '创建 Vue 应用',
+      text: '已有应用可跳过。模板跟随下方所选的 TS/JS：{template}。',
+    },
+    tailwind: {
+      title: '添加 Tailwind CSS 4',
+      text: '本套件的样式是 Tailwind 工具类，由 Tailwind 把它们构建进你的 CSS。',
+    },
+    kit: {
+      title: '添加 rei-kit',
+      text: '同时安装少数组件绘制所用的图标集。没有其他运行时依赖。',
+    },
+    styles: {
+      title: '引入样式',
+      text: '把样式表中的内容替换为这两行。它们会带来所有组件的样式、全部四种材质、全部十套调色板和动效工具类，并告诉 Tailwind 组件在哪里。',
+    },
+    use: {
+      title: '使用组件',
+      text: '从 {pkg} 导入你需要的组件；没导入的不会进入你的包。下面的每个组件都有这样的示例。',
+    },
+    screen: {
+      title: '构建一个界面，而不只是组件',
+      text: '以表单为例，它是最常见的界面，也是本套件省力最多的地方。费力之处不在输入框，而在自动生成的 id、指向它的标签、共用 {attr} 的提示和错误，以及提交被拒绝时获得焦点的汇总，这样就不会让人停在一个看似毫无反应的按钮上。这些都已接好。直接提交空表单试试。',
+    },
+    makeTitle: '打造属于你的样子，无需改动任何组件。',
+    makeLead:
+      '两个决定，各只需一行 CSS 或一个属性：颜色，以及表面由什么构成。在这里试试，本页会跟着变化。',
+    colour: {
+      kicker: '颜色',
+      title: '选一套调色板，或带上你的品牌色',
+      text: '十套调色板，每套都在浅色和深色下测过 WCAG AA。也可以设置你自己的颜色；每个填充色上的文字颜色会替你选好。',
+      waysPalette: '调色板',
+      waysBrand: '你的品牌',
+    },
+    material: {
+      kicker: '材质',
+      title: '一次决定，或交给用户选择',
+      text: '每个表面由什么构成。Hibi 和 Kakei 把这个选择放进了设置；一行代码即可实现。',
+      waysOnce: '一次决定',
+      waysUsers: '让用户选择',
+    },
+  },
+}

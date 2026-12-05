@@ -575,3 +575,15 @@ html body {
     transition: none;
   }
 }
+
+/* Line breaks by language. Japanese and Chinese have no spaces, so the
+   browser breaks between any two characters and a headline can split a word
+   ("そ / れに"); `auto-phrase` breaks between phrases where the browser knows
+   them. Korean has spaces but breaks inside words by default. */
+:lang(ja) :is(h1, h2, h3, .site-h2),
+:lang(zh-Hans) :is(h1, h2, h3, .site-h2) {
+  word-break: auto-phrase;
+}
+:lang(ko) {
+  word-break: keep-all;
+}

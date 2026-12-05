@@ -54,26 +54,35 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') close()
 }
 
-watch(open, async (isOpen) => {
-  if (isOpen) {
-    setBackgroundInert(true)
-    lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    window.addEventListener('keydown', onKeydown)
-    await nextTick()
-    panel.value?.focus()
-  } else {
-    window.removeEventListener('keydown', onKeydown)
-    // Released before focus is handed back: an inert element cannot take
-    // focus, so the other order quietly dropped it on the body.
-    setBackgroundInert(false)
-    lastFocused?.focus()
-    lastFocused = null
-  }
-})
-
 /* The whole page but the sheet root goes inert while this is open. Held per
    sheet, so the unmount below can only release what this sheet took. */
 let releaseInert: (() => void) | null = null
+
+/* `immediate`, because a sheet can be mounted already open; without it that
+   one never held the page or took focus. */
+let turn = 0
+watch(
+  open,
+  async (isOpen) => {
+    if (typeof document === 'undefined') return
+    const mine = ++turn
+    if (isOpen) {
+      setBackgroundInert(true)
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      window.addEventListener('keydown', onKeydown)
+      await nextTick()
+      if (mine === turn) panel.value?.focus()
+    } else {
+      window.removeEventListener('keydown', onKeydown)
+      // Released before focus is handed back: an inert element cannot take
+      // focus, so the other order quietly dropped it on the body.
+      setBackgroundInert(false)
+      lastFocused?.focus()
+      lastFocused = null
+    }
+  },
+  { immediate: true },
+)
 
 function setBackgroundInert(isInert: boolean) {
   releaseInert?.()

@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="K extends string, M extends 'single' | 'multiple' = 'single'">
 import { ChevronRight } from 'lucide-vue-next'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import { useBoundValue } from '../composables/use-bound-value'
 import { horizontalStep } from '../utils/direction'
@@ -87,6 +87,11 @@ const rows = computed(() => {
 })
 
 const active = ref(0)
+/* Rows vanish from outside too (a parent collapsed through `expanded`, the
+   nodes replaced): an index past the end left every key doing nothing. */
+watch(rows, (list) => {
+  if (active.value >= list.length) active.value = Math.max(0, list.length - 1)
+})
 
 const chosen = computed(() => {
   const value = model.value as K | K[] | undefined

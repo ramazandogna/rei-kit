@@ -54,7 +54,10 @@ const chosen = computed(() =>
 )
 
 function add() {
-  model.value = [...model.value, ...markedAvailable.value]
+  // Only what is still on the left: a mark can outlive its option when the
+  // model changes from outside, and adding it again made a duplicate.
+  const left = new Set(available.value.map((option) => option.value))
+  model.value = [...model.value, ...markedAvailable.value.filter((value) => left.has(value))]
   markedAvailable.value = []
 }
 

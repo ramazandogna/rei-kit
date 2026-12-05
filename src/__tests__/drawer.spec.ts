@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 
@@ -28,6 +28,9 @@ const press = async (key: string, shiftKey = false) => {
   scrim().dispatchEvent(new KeyboardEvent('keydown', { key, shiftKey, bubbles: true }))
   await nextTick()
 }
+
+// Every dialog left mounted would keep holding the page lock.
+enableAutoUnmount(afterEach)
 
 afterEach(() => {
   document.body.innerHTML = ''

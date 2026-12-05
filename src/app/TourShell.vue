@@ -81,16 +81,29 @@ const isLast = computed(() => index >= total - 1)
 
 /* `immediate`, because a layout that mounts this only once the guide has been
    asked for would otherwise have the first `true` predate the watcher. */
+let restoreTo: HTMLElement | null = null
+let turn = 0
 watch(
   open,
   async (isOpen) => {
     if (typeof document === 'undefined') return
+    const mine = ++turn
 
     releaseInert?.()
     releaseInert = null
-    if (!isOpen) return
+    if (!isOpen) {
+      // After the release: an inert element cannot take focus.
+      restoreTo?.focus()
+      restoreTo = null
+      return
+    }
 
+    if (!restoreTo && document.activeElement instanceof HTMLElement) {
+      restoreTo = document.activeElement
+    }
     await nextTick()
+    // Closed again before it rendered: do not hold the page behind nothing.
+    if (mine !== turn) return
     if (dialog.value) releaseInert = inertOutside(dialog.value)
     dialog.value?.focus()
   },

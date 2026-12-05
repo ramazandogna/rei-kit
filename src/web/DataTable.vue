@@ -86,9 +86,12 @@ const keyOf = (row: Row, index: number) => (rowKey ? String(row[rowKey]) : Strin
 /* Numbers compared as numbers, everything else through the reader's
    collation: `'ö' < 'p'` is false as a code point and true in Turkish. */
 function compare(a: unknown, b: unknown) {
-  if (typeof a === 'number' && typeof b === 'number') return a - b
   if (a == null) return b == null ? 0 : -1
   if (b == null) return 1
+  // A Date's string starts with the weekday: compared as text, it sorted by it.
+  if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime()
+  if (typeof a === 'number' && typeof b === 'number') return a - b
+  if (typeof a === 'boolean' && typeof b === 'boolean') return Number(a) - Number(b)
 
   return String(a).localeCompare(String(b))
 }

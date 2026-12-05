@@ -114,7 +114,7 @@ const byKey = (key: string) => PALETTES.find((p) => p.name === key)!
     <div class="th-grid">
       <div class="th-controls">
         <div class="th-field">
-          <span class="th-label" id="th-m">Material</span>
+          <span id="th-m" class="th-label">Material</span>
           <SegmentedControl v-model="material" :options="materials" aria-labelledby="th-m" />
         </div>
         <div class="th-field">
@@ -135,7 +135,7 @@ const byKey = (key: string) => PALETTES.find((p) => p.name === key)!
           </div>
         </div>
         <div class="th-field">
-          <span class="th-label" id="th-mode">Mode</span>
+          <span id="th-mode" class="th-label">Mode</span>
           <SegmentedControl v-model="mode" :options="modes" aria-labelledby="th-mode" />
         </div>
         <BaseSwitch v-model="rtl" label="Right to left" />

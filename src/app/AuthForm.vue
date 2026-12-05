@@ -145,6 +145,7 @@ function submit() {
     <form novalidate class="flex flex-col gap-4" @submit.prevent="submit">
       <BaseInput
         v-model="values.email"
+        :disabled="busy"
         type="email"
         :label="labels.email"
         :error="errors['email']"
@@ -154,6 +155,7 @@ function submit() {
 
       <BaseInput
         v-model="values.password"
+        :disabled="busy"
         type="password"
         :label="labels.password"
         :error="errors['password']"
@@ -164,6 +166,7 @@ function submit() {
       <BaseInput
         v-if="mode === 'signUp'"
         v-model="values.confirmPassword"
+        :disabled="busy"
         type="password"
         :label="labels.confirmPassword"
         :error="errors['confirmPassword']"
@@ -173,6 +176,7 @@ function submit() {
       <BaseCheckbox
         v-if="wantsRemember"
         v-model="remember"
+        :disabled="busy"
         size="sm"
         :label="labels.rememberMe ?? ''"
       />

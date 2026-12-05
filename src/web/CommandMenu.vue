@@ -159,20 +159,32 @@ if (typeof window !== 'undefined') window.addEventListener('keydown', onWindowKe
 /* `immediate`, because a palette can be mounted already open — driven from a
    route, or in a test. Without it that one never takes focus and never holds
    the page: it looks open and behaves like a div. */
+let restoreTo: HTMLElement | null = null
+let turn = 0
 watch(
   open,
   async (isOpen) => {
     if (typeof document === 'undefined') return
+    const mine = ++turn
 
     if (!isOpen) {
       release?.()
       release = null
+      // After the release: an inert element cannot take focus. Without this a
+      // keyboard user who pressed Escape was left on <body>.
+      restoreTo?.focus()
+      restoreTo = null
       return
     }
 
     query.value = ''
     active.value = 0
+    if (!restoreTo && document.activeElement instanceof HTMLElement) {
+      restoreTo = document.activeElement
+    }
     await nextTick()
+    // Toggled shut before it rendered: do not hold the page behind nothing.
+    if (mine !== turn) return
     field.value?.focus()
     const panel = field.value?.closest('.rk-command-panel')
     if (panel) release = inertOutside(panel)
@@ -181,6 +193,11 @@ watch(
 )
 
 watch(query, () => (active.value = 0))
+/* The commands can change while the menu is open (loaded late, filtered by
+   the app): an index past the end left Enter doing nothing. */
+watch(flat, (items) => {
+  if (active.value >= items.length) active.value = Math.max(0, items.length - 1)
+})
 
 onBeforeUnmount(() => {
   release?.()
@@ -220,7 +237,7 @@ const indexOf = (item: CommandItem<Id>) => flat.value.indexOf(item)
           </div>
 
           <div :id="id" class="rk-command-list" role="listbox" :aria-label="label">
-            <template v-for="group in matches" :key="group.label ?? 'items'">
+            <template v-for="(group, g) in matches" :key="g">
               <p v-if="group.label" class="rk-command-group">{{ group.label }}</p>
 
               <div

@@ -66,7 +66,8 @@ defineSlots<{
 const list = useTemplateRef<HTMLElement>('list')
 const scales = ref<number[]>([])
 const focused = ref<string | null>(null)
-const at = ref(0)
+/** The control that last had focus; -1 until one has. */
+const at = ref(-1)
 
 const px = computed(() => (size === 'sm' ? 40 : 48))
 const isNav = computed(() => items.some((item) => item.href || item.to))
@@ -76,7 +77,11 @@ const current = computed(() => {
   const i = items.findIndex((item) => item.id === active)
   const j = items.findIndex((item) => !item.disabled)
 
-  return Math.max(0, Math.min(at.value, items.length - 1) || (i >= 0 ? i : j))
+  /* Explicit, not `at || fallback`: index 0 is a real position, and the
+     `||` sent the tab stop back to the active item whenever focus reached the
+     first one. */
+  if (at.value >= 0) return Math.min(at.value, items.length - 1)
+  return i >= 0 ? i : Math.max(0, j)
 })
 
 function scaleFor(index: number, item: DockItem): number {

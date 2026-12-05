@@ -21,7 +21,10 @@ import { addDays, todayKey } from '../utils/date'
 export function useSnooze(key: string, days = 7) {
   const read = (): string => {
     try {
-      return localStorage.getItem(key) ?? ''
+      const stored = localStorage.getItem(key) ?? ''
+      // Anything but a date key compares above every date, and would have
+      // snoozed the nudge for good.
+      return /^\d{4}-\d{2}-\d{2}$/.test(stored) ? stored : ''
     } catch {
       return ''
     }

@@ -119,6 +119,7 @@ const activeParent = computed(() => parentOf.value.get(active.value))
 let frame = 0
 let cancelFirst: (() => void) | undefined
 let locked = false
+let arming: ReturnType<typeof setTimeout> | undefined
 const USER_INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
 
 function pick(): string {
@@ -177,7 +178,8 @@ function jump(event: MouseEvent, id: string) {
   }
   locked = true
   // Registered after this click has finished, so the click itself does not release it.
-  setTimeout(() => {
+  clearTimeout(arming)
+  arming = setTimeout(() => {
     for (const type of USER_INPUT) window.addEventListener(type, release, { passive: true })
   })
   const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
@@ -195,7 +197,13 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelFirst?.()
   if (frame) cancelAnimationFrame(frame)
+  // Removed here, not through `open`: the watcher is already stopped by now,
+  // so closing would leave both listeners on the document for good.
   open.value = false
+  document.removeEventListener('pointerdown', onOutside)
+  document.removeEventListener('keydown', onEscape)
+  // A jump moments before the unmount would otherwise arm its listeners after it.
+  clearTimeout(arming)
   release()
   window.removeEventListener('scroll', schedule)
   window.removeEventListener('resize', schedule)

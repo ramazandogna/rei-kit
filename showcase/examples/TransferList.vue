@@ -13,8 +13,8 @@ const permissions = [
 
 <template>
   <TransferList
-    class="max-w-lg"
     v-model="granted"
+    class="max-w-lg"
     :options="permissions"
     available-label="Available"
     chosen-label="Granted"

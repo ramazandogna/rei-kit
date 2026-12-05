@@ -2,6 +2,7 @@ import { nextTick, onBeforeUnmount, watch } from 'vue'
 import type { Ref } from 'vue'
 
 import { inertOutside } from '../utils/inert'
+import { lockScroll } from '../utils/scroll-lock'
 import { focusableWithin } from '../utils/focusable'
 
 /**
@@ -64,31 +65,51 @@ export function useDialogShell(
     }
   }
 
-  watch(open, async (isOpen) => {
-    if (isOpen) {
+  let releaseScroll: (() => void) | null = null
+  /* Bumped on every change, so an open that resumes after its await knows a
+     later close (or a close and a reopen) has overtaken it. */
+  let turn = 0
+
+  function release() {
+    releaseScroll?.()
+    releaseScroll = null
+    // Before focus goes back: an inert element cannot take it.
+    releaseInert?.()
+    releaseInert = null
+  }
+
+  /* `immediate`, because a dialog can be mounted already open (behind a
+     `v-if`, from a route, in a test); without it that one never locked the
+     page or took focus, and looked open while behaving like a div. */
+  watch(
+    open,
+    async (isOpen) => {
+      if (typeof document === 'undefined') return
+      const mine = ++turn
+      if (!isOpen) {
+        release()
+        restoreTo?.focus()
+        restoreTo = null
+        return
+      }
+      if (releaseScroll) return
       restoreTo = document.activeElement as HTMLElement | null
-      document.body.style.overflow = 'hidden'
+      releaseScroll = lockScroll()
       await nextTick()
+      // Closed (or closed and reopened) before the panel rendered: holding
+      // the page now would leave it inert behind nothing, or inert twice.
+      if (mine !== turn) return
       if (panel.value) releaseInert = inertOutside(panel.value)
       // The panel itself when it holds nothing focusable, so focus is at
       // least inside rather than behind.
       ;(focusable()[0] ?? panel.value)?.focus()
-    } else {
-      document.body.style.overflow = ''
-      // Before focus goes back: an inert element cannot take it.
-      releaseInert?.()
-      releaseInert = null
-      restoreTo?.focus()
-      restoreTo = null
-    }
-  })
+    },
+    { immediate: true },
+  )
 
-  // Unmounted while open, the page would otherwise stay unscrollable with
-  // nothing on screen to explain why.
-  onBeforeUnmount(() => {
-    if (open.value) document.body.style.overflow = ''
-    releaseInert?.()
-  })
+  // Unmounted while open, the page would otherwise stay locked and inert
+  // with nothing on screen to explain why.
+  onBeforeUnmount(release)
 
   return { onKeydown, focusable }
 }

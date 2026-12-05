@@ -145,8 +145,8 @@ function morph(event: MouseEvent) {
           />
           <BaseChip
             v-for="g in all"
-            variant="outline"
             :key="g.id"
+            variant="outline"
             :label="`${g.category} ${g.items.length}`"
             :selected="active === g.category"
             @select="choose(g.category)"

@@ -53,7 +53,8 @@ const horizontal = computed(() => orientation === 'horizontal')
 
 function moveTo(point: number) {
   const box = root.value?.getBoundingClientRect()
-  if (!box) return
+  // A box with no size (hidden, not laid out yet) has no ratio to give: NaN.
+  if (!box || box.width === 0 || box.height === 0) return
 
   /* `split` is a percentage from the *start* of the line, and the start is
      the right-hand edge where the language runs that way. Without this the

@@ -220,8 +220,10 @@ const isProps = computed(() => section === 'props')
   border-radius: 9999px;
   font-size: 11px;
   font-weight: 600;
-  background: color-mix(in oklab, var(--color-negative, #c0392b) 14%, transparent);
-  color: var(--color-negative, #c0392b);
+  /* The kit's own rule: the role carries the ground and the edge, ink the words. */
+  border: 1px solid color-mix(in oklab, var(--color-negative) 45%, transparent);
+  background: color-mix(in oklab, var(--color-negative) 12%, transparent);
+  color: var(--color-ink);
 }
 .pt-type {
   display: flex;
@@ -243,7 +245,7 @@ const isProps = computed(() => section === 'props')
 .pt-default {
   display: inline-block;
   background: color-mix(in oklab, var(--color-ink) 7%, transparent);
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
   white-space: nowrap;
   max-width: 14rem;
   overflow: hidden;

@@ -7,11 +7,13 @@ const permissions = [
   { value: 'read', label: 'Read' },
   { value: 'write', label: 'Write' },
   { value: 'admin', label: 'Administer' },
+  { value: 'billing', label: 'Manage billing and invoices for the whole workspace' },
 ]
 </script>
 
 <template>
   <TransferList
+    class="max-w-lg"
     v-model="granted"
     :options="permissions"
     available-label="Available"

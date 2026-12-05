@@ -2,7 +2,15 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
-import { BaseBadge, BaseButton, BaseInput, EmptyState } from '../../src/index'
+import {
+  BaseBadge,
+  BaseButton,
+  BaseChip,
+  BaseInput,
+  EmptyState,
+  ScrollArea,
+  useDebouncedCallback,
+} from '../../src/index'
 import { CATEGORIES, ENTRIES, ENTRY_LABEL, plain } from '../catalog'
 import { ART_SPRITE, HINT, NEW, artFor } from '../catalog-art'
 
@@ -18,7 +26,15 @@ const catFromUrl = () => {
   const c = one(route.query['cat'])
   return [...CATEGORIES, 'More'].includes(c) ? c : null
 }
-const query = ref(one(route.query['q']))
+/* `typed` is the field; `query` is what the list and the URL follow. Applying
+   every keystroke re-filtered, rewrote the URL and reflowed the grid on each
+   letter, so a reader watched the page flicker while still typing. */
+const typed = ref(one(route.query['q']))
+const query = ref(typed.value)
+const { run: applyQuery } = useDebouncedCallback(() => {
+  query.value = typed.value
+}, 220)
+watch(typed, () => applyQuery())
 /* A category is a filter, not an anchor: on a phone, scrolling past seven
    groups to reach the one you tapped is the problem, and a `#id` link is a
    route change under hash routing. Both filters live in the URL (?cat=&q=)
@@ -47,7 +63,7 @@ watch(
     const c = catFromUrl()
     if (c !== active.value) active.value = c
     const q = one(route.query['q'])
-    if (q.trim() !== query.value.trim()) query.value = q
+    if (q.trim() !== query.value.trim()) query.value = typed.value = q
   },
 )
 
@@ -86,8 +102,9 @@ const all = computed(() =>
 const groups = computed(() =>
   active.value ? all.value.filter((g) => g.category === active.value) : all.value,
 )
-/* Re-keying the list on the filter replays the entrance cascade. */
-const filterKey = computed(() => `${active.value ?? '*'}|${query.value.trim().toLowerCase()}`)
+/* Re-keying the list replays the entrance cascade: on a new category, never
+   while somebody types. */
+const filterKey = computed(() => active.value ?? '*')
 const shown = computed(() => groups.value.reduce((n, g) => n + g.items.length, 0))
 
 /* The clicked card's name takes the view-transition name the component page's
@@ -111,7 +128,7 @@ function morph(event: MouseEvent) {
       </p>
       <div class="cat-filter">
         <BaseInput
-          v-model="query"
+          v-model="typed"
           type="search"
           label="Filter components"
           placeholder="combobox, date, table…"
@@ -120,26 +137,29 @@ function morph(event: MouseEvent) {
     </header>
 
     <div ref="top" class="cat-bar">
-      <div ref="chips" class="cat-chips" role="group" aria-label="Filter by category">
-        <button
-          type="button"
-          class="cat-chip focus-ring"
-          :aria-pressed="active === null"
-          @click="choose(null)"
-        >
-          All <span class="site-mono">{{ found.length }}</span>
-        </button>
-        <button
-          v-for="g in all"
-          :key="g.id"
-          type="button"
-          class="cat-chip focus-ring"
-          :aria-pressed="active === g.category"
-          @click="choose(g.category)"
-        >
-          {{ g.category }} <span class="site-mono">{{ g.items.length }}</span>
-        </button>
-      </div>
+      <!-- Kit parts, so the row follows the material and palette like the rest of
+           the page; the scroll area shows the edge fade from the real position. -->
+      <ScrollArea
+        axis="x"
+        scrollbar="hidden"
+        label="Categories"
+        class="[--scroll-fade-color:var(--color-canvas)]"
+      >
+        <div ref="chips" class="cat-chips" role="group" aria-label="Filter by category">
+          <BaseChip
+            :label="`All ${found.length}`"
+            :selected="active === null"
+            @select="choose(null)"
+          />
+          <BaseChip
+            v-for="g in all"
+            :key="g.id"
+            :label="`${g.category} ${g.items.length}`"
+            :selected="active === g.category"
+            @select="choose(g.category)"
+          />
+        </div>
+      </ScrollArea>
       <p class="sr-only" aria-live="polite">{{ shown }} components shown</p>
     </div>
 
@@ -158,7 +178,7 @@ function morph(event: MouseEvent) {
       :description="`Nothing is called or described as “${query}”.`"
     >
       <template #action>
-        <BaseButton variant="secondary" @click="((query = ''), (active = null))">
+        <BaseButton variant="secondary" @click="((typed = query = ''), (active = null))">
           Clear filter
         </BaseButton>
       </template>
@@ -245,47 +265,8 @@ function morph(event: MouseEvent) {
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-  padding-bottom: 2px;
-  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-}
-@media (min-width: 40rem) {
-  .cat-chips {
-    scrollbar-width: thin;
-  }
-}
-.cat-chip {
-  flex: none;
-  scroll-snap-align: start;
-}
-.cat-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  border: 1px solid var(--color-hair);
-  border-radius: 9999px;
-  padding: 4px 14px;
-  font-size: var(--site-text-xs);
-  color: var(--color-ink-soft);
-  background: var(--color-surface);
-  transition:
-    background-color var(--site-dur-1) var(--site-ease-out),
-    color var(--site-dur-1) var(--site-ease-out);
-}
-.cat-chip .site-mono {
-  opacity: 0.6;
-}
-.cat-chip[aria-pressed='true'] {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-.cat-chip:hover {
-  color: var(--color-ink);
-  border-color: var(--color-primary);
+  padding: 2px;
+  white-space: nowrap;
 }
 .cat-group {
   margin-top: 32px;

@@ -294,6 +294,7 @@ export type { TreeNode } from './BaseTree.vue'
  * @example
  * ```vue
  * <TransferList
+ *   class="max-w-lg"
  *   v-model="granted"
  *   :options="permissions"
  *   available-label="Available"

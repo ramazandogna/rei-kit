@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest'
  *
  * `public-api.spec.ts` names every runtime export of all six entries. It
  * cannot do the same for types — they are gone by the time a test runs — so
- * `showcase/type-surface.ts` re-exports every one of them and is type-checked
- * twice, by `type-check:showcase` and `type-check:strict`. Remove or rename
+ * `docs/type-surface.ts` re-exports every one of them and is type-checked
+ * twice, by `type-check:docs` and `type-check:strict`. Remove or rename
  * an exported type and those stop compiling.
  *
  * That leaves one hole, which is this file: a type *added* without being put
@@ -52,7 +52,7 @@ function exportedTypes(source: string): string[] {
 }
 
 describe('the type surface', () => {
-  const surface = read('showcase/type-surface.ts')
+  const surface = read('docs/type-surface.ts')
   const guarded = new Set(exportedTypes(surface))
 
   it('is not empty, which would make every case below pass', () => {
@@ -66,7 +66,7 @@ describe('the type surface', () => {
     it(`covers every type ${entry} exports`, () => {
       const missing = types.filter((name) => !guarded.has(name))
 
-      expect(missing, `add these to showcase/type-surface.ts: ${missing.join(', ')}`).toEqual([])
+      expect(missing, `add these to docs/type-surface.ts: ${missing.join(', ')}`).toEqual([])
     })
   }
 

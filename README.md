@@ -12,7 +12,7 @@ every component follows, and none of them knows your brand.
 
 **[Try every material and palette live →](https://rei-kit.vercel.app/)**
 
-[![The same card in four materials and four palettes](https://raw.githubusercontent.com/ramazandogna/rei-kit/main/showcase/public/og.png)](https://rei-kit.vercel.app/)
+[![The same card in four materials and four palettes](https://raw.githubusercontent.com/ramazandogna/rei-kit/main/docs/public/og.png)](https://rei-kit.vercel.app/)
 
 ```sh
 pnpm add rei-kit
@@ -120,7 +120,7 @@ go red, and several of them exist nowhere else:
 | **`focus.spec.ts`**              | Reads every component for a focus ring. A missing one compiles, renders and passes every other check.                                                                                                                                       |
 | **`public-api.spec.ts`**         | Names every runtime export of all six entries. A kit compiles fine without an export nothing inside it calls.                                                                                                                               |
 | **`type-surface.ts`**            | Re-exports every published type and is type-checked twice, because a test cannot see types — they are gone by the time one runs.                                                                                                            |
-| **`showcase-catalogue.spec.ts`** | Fails if a component has no usage sample, no description, or no behaviour test. The documentation cannot fall behind the package.                                                                                     |
+| **`docs-catalogue.spec.ts`** | Fails if a component has no usage sample, no description, or no behaviour test. The documentation cannot fall behind the package.                                                                                     |
 | **`appearance.spec.ts`**         | One case per component for a hex value, and one for a `text-white` on a filled role — neither is a colour a palette can follow, and white on the kit's own warning measures 2.3:1. Plus a frozen `shadow-card` where the runtime token was meant, and a `cubic-bezier` pasted in where a material's easing should reach. |
 | **`consumer.yml`**               | Packs the real tarball, installs it into all three apps and runs each one's whole gate. The only check that imports the package the way an app does.                                                                                         |
 | **`pnpm size`**                  | Six budgets. The build fails when one grows past its line, and raising it has to say why in the commit.                                                                                                                                     |
@@ -622,12 +622,12 @@ the app knows the answer:
 ## Seeing what is in it
 
 ```sh
-pnpm showcase
+pnpm docs
 ```
 
 **→ [rei-kit.vercel.app](https://rei-kit.vercel.app/)**
 — deployed by Vercel from `main` (`vercel.json`). The old GitHub Pages address
-redirects there, path included (`.github/workflows/showcase.yml`).
+redirects there, path included (`.github/workflows/pages-redirect.yml`).
 
 Every component, live, with its props. A page that wires the kit exactly the
 way this README says to, so a broken install shows up there before it ships. A

@@ -163,7 +163,7 @@ const over = rows.filter(({ size, budget }) => size / 1024 > budget)
    a diff to commit with the change that moved it. */
 const measured = Object.fromEntries(rows.map(({ name, size }) => [name, Number(kb(size))]))
 writeFileSync(
-  resolve(ROOT, 'showcase/sizes.generated.json'),
+  resolve(ROOT, 'docs/sizes.generated.json'),
   `${JSON.stringify(measured, null, 2)}\n`,
 )
 

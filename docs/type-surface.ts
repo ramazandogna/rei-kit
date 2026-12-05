@@ -8,7 +8,7 @@
  * runs, and `src/__tests__/` is excluded from every tsconfig on purpose, so
  * a type imported there would be checked by nothing at all.
  *
- * This file is checked — it is part of the showcase, which `type-check:showcase`
+ * This file is checked — it is part of the showcase, which `type-check:docs`
  * and `type-check:strict` both cover. Remove or rename an exported type and
  * the import below stops resolving, which fails the build.
  *

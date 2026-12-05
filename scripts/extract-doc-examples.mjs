@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
  * Carries each component's usage sample into the doc comment above its
  * export, where an editor can read it.
  *
- * `showcase/examples/<Name>.vue` already exists for all 105, is type-checked
+ * `docs/examples/<Name>.vue` already exists for all 105, is type-checked
  * with the showcase, and is validated against the component's real props by
  * `examples.spec.ts`. So an `@example` generated from it is documentation
  * proven to compile — which is the whole point, and the reason nothing here
@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path'
  * promise this would then be breaking.
  *
  * The summary above each export stays as it is; this only replaces the
- * `@example` section under it. `showcase-catalogue.spec.ts` runs this and
+ * `@example` section under it. `docs-catalogue.spec.ts` runs this and
  * fails if the committed entry files differ, the same way it does for the
  * prop catalogue.
  */
@@ -51,7 +51,7 @@ function neighbours() {
     agents.indexOf('## Tokens'),
   )
   const known = new Set(
-    JSON.parse(readFileSync(join(ROOT, 'showcase/props.generated.json'), 'utf8')).map((c) => c.name),
+    JSON.parse(readFileSync(join(ROOT, 'docs/props.generated.json'), 'utf8')).map((c) => c.name),
   )
 
   const map = new Map()
@@ -84,7 +84,7 @@ const ENTRIES = [
 function templateOf(name) {
   let source
   try {
-    source = readFileSync(join(ROOT, `showcase/examples/${name}.vue`), 'utf8')
+    source = readFileSync(join(ROOT, `docs/examples/${name}.vue`), 'utf8')
   } catch {
     return null
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { highlight } from '../../showcase/highlight'
+import { highlight } from '../../docs/highlight'
 
 /**
  * The showcase colours its code itself, and renders the result as HTML.

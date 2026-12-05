@@ -20,7 +20,7 @@ import { defineConfig, devices } from '@playwright/test'
  * command has to stay something you run before every commit.
  */
 export default defineConfig({
-  testDir: './browser',
+  testDir: './e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env['CI']),
   retries: 0,
@@ -35,10 +35,10 @@ export default defineConfig({
 
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 
-  /* Serves what is already built: `pnpm test:browser` does the building, so
+  /* Serves what is already built: `pnpm test:e2e` does the building, so
      a slow build cannot be mistaken for a server that never came up. */
   webServer: {
-    command: 'pnpm exec vite preview --config vite.showcase.config.ts --port 4173 --strictPort',
+    command: 'pnpm exec vite preview --config vite.docs.config.ts --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env['CI'],
     timeout: 60_000,

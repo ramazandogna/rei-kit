@@ -108,7 +108,7 @@ async function contrast(page: Page, scope?: string) {
      the prose around it are the site's own chrome. */
   if (scope) builder.include(scope)
   /* The showcase's own syntax highlighter, which is not part of the
-     package: a hundred-line parser in `showcase/highlight.ts` colouring
+     package: a hundred-line parser in `docs/highlight.ts` colouring
      code samples. Its colours fail too, and that is a fault on this site
      rather than in the kit, filed as its own thing so it cannot hide what
      the kit is doing. */

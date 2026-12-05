@@ -28,33 +28,33 @@ import { fileURLToPath, URL } from 'node:url'
  * a search needs is the words.
  */
 const root = new URL('../', import.meta.url)
-const out = fileURLToPath(new URL('./dist-showcase/', root))
+const out = fileURLToPath(new URL('./dist-docs/', root))
 /* Two different things, and conflating them wrote a canonical URL that was
    wrong in every local build: `base` is the path assets are served from and
    changes between a local build and Pages, while the canonical origin is a
    fact about where this site lives and must not. */
-const base = process.env['SHOWCASE_BASE'] ?? '/'
+const base = process.env['DOCS_BASE'] ?? '/'
 const site = process.env['SHOWCASE_SITE'] ?? 'https://rei-kit.vercel.app/'
 
 /* The route table the app itself uses for its head tags (plain TypeScript,
    which Node 22 imports natively), so the static file and the hydrated page
    carry the same title and description. */
 const { STATIC_META, NOT_FOUND_META, HOME_META } = await import(
-  new URL('./showcase/head-meta.ts', root).href
+  new URL('./docs/head-meta.ts', root).href
 )
 
 /* The FAQ and h1 the app's home renders, so the static copy and the
    FAQPage JSON-LD say exactly what the hydrated page says. */
-const { FAQ } = await import(new URL('./showcase/home-content.ts', root).href)
-const { signHtml } = await import(new URL('./showcase/signature.ts', root).href)
+const { FAQ } = await import(new URL('./docs/home-content.ts', root).href)
+const { signHtml } = await import(new URL('./docs/signature.ts', root).href)
 /* The rules every component follows, the same table the Conventions page shows. */
-const { CONVENTIONS } = await import(new URL('./showcase/conventions.ts', root).href)
+const { CONVENTIONS } = await import(new URL('./docs/conventions.ts', root).href)
 
 const catalogue = JSON.parse(
-  readFileSync(fileURLToPath(new URL('./showcase/props.generated.json', root)), 'utf8'),
+  readFileSync(fileURLToPath(new URL('./docs/props.generated.json', root)), 'utf8'),
 )
 const examples = JSON.parse(
-  readFileSync(fileURLToPath(new URL('./showcase/examples.generated.json', root)), 'utf8'),
+  readFileSync(fileURLToPath(new URL('./docs/examples.generated.json', root)), 'utf8'),
 )
 
 /* The summaries are written for an editor, where a backtick is code. There is
@@ -240,7 +240,7 @@ for (const component of catalogue) {
 const shell = `${out}index.html`
 /* Categories live in catalog.ts, which imports JSON and so cannot be loaded
    by Node directly; its GROUPS table is plain literals, read as text. */
-const catalogSource = readFileSync(fileURLToPath(new URL('./showcase/catalog.ts', root)), 'utf8')
+const catalogSource = readFileSync(fileURLToPath(new URL('./docs/catalog.ts', root)), 'utf8')
 const groupsBlock = catalogSource.slice(
   catalogSource.indexOf('const GROUPS'),
   catalogSource.indexOf('export const CATEGORIES'),
@@ -505,5 +505,5 @@ for (const file of pages) {
 }
 
 console.log(
-  `prerender-showcase: ${catalogue.length} component pages, a sitemap of ${urls.length} URLs, and the shell names them all`,
+  `prerender-docs: ${catalogue.length} component pages, a sitemap of ${urls.length} URLs, and the shell names them all`,
 )

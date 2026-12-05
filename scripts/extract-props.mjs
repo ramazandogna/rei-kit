@@ -257,7 +257,7 @@ for (const file of ['src/components', 'src/app', 'src/web', 'src/pwa', 'src/moti
 }
 
 components.sort((a, b) => a.name.localeCompare(b.name))
-writeFileSync(join(ROOT, 'showcase/props.generated.json'), JSON.stringify(components, null, 2))
+writeFileSync(join(ROOT, 'docs/props.generated.json'), JSON.stringify(components, null, 2))
 console.log(
   `extract-props: ${components.length} components, ${components.reduce((n, c) => n + c.props.length, 0)} props`,
 )

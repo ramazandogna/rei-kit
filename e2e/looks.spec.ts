@@ -26,8 +26,8 @@ import { expect, test } from '@playwright/test'
  * runner, so the baselines would fail on arrival for a reason that has
  * nothing to do with the change. Run it before a release:
  *
- *   pnpm test:browser                    # compare
- *   pnpm test:browser -u                 # accept the new look
+ *   pnpm test:e2e                    # compare
+ *   pnpm test:e2e -u                 # accept the new look
  */
 const SHOTS = [
   { id: 'action', path: '/c/BaseButton', what: 'a row of buttons' },

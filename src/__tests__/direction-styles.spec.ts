@@ -42,11 +42,11 @@ const files = [
         source: readFileSync(`src/${dir}/${name}`, 'utf8'),
       })),
   ),
-  ...readdirSync('showcase')
+  ...readdirSync('docs')
     .filter((name) => name.endsWith('.vue'))
     .map((name) => ({
-      name: `showcase/${name}`,
-      source: readFileSync(`showcase/${name}`, 'utf8'),
+      name: `docs/${name}`,
+      source: readFileSync(`docs/${name}`, 'utf8'),
     })),
   ...readdirSync('src/styles')
     .filter((name) => name.endsWith('.css') && !name.startsWith('_'))
@@ -210,7 +210,7 @@ describe('every side is a logical one', () => {
   it('is looking at the files it thinks it is', () => {
     // A scan that quietly found nothing to scan would pass for ever.
     expect(files.length).toBeGreaterThan(100)
-    expect(files.some(({ name }) => name === 'showcase/StageFrame.vue')).toBe(true)
+    expect(files.some(({ name }) => name === 'docs/StageFrame.vue')).toBe(true)
     expect(files.some(({ name }) => name === 'components/BaseSwitch.vue')).toBe(true)
   })
 

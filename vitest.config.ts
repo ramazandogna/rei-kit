@@ -9,10 +9,10 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
-      /* `browser/` is Playwright's, and its files import `@playwright/test`:
+      /* `e2e/` is Playwright's, and its files import `@playwright/test`:
          picked up here they fail on the import alone, which reads like a
          broken test rather than a suite that belongs to another runner. */
-      exclude: [...configDefaults.exclude, 'browser/**'],
+      exclude: [...configDefaults.exclude, 'e2e/**'],
       root: fileURLToPath(new URL('./', import.meta.url)),
       /*
        * The examples import `rei-kit` the way a reader would, and without
@@ -20,7 +20,7 @@ export default mergeConfig(
        * audits the last build rather than the working tree reports a fix as
        * still broken and, worse, a regression as fine until someone rebuilds.
        *
-       * `tsconfig.showcase.json` already maps these for the type-check; this
+       * `tsconfig.docs.json` already maps these for the type-check; this
        * is the same map for the runtime.
        */
       alias: [

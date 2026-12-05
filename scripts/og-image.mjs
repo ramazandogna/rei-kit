@@ -8,17 +8,17 @@ import { chromium } from '@playwright/test'
  * Painted with the kit's own compiled stylesheet rather than drawn in a
  * design tool, so the image cannot describe a look the package no longer
  * has: the four tiles below are the four materials, rendered by the same
- * CSS an app installs. Run after `showcase:build`, because that is what
+ * CSS an app installs. Run after `docs:build`, because that is what
  * produces the stylesheet it reads.
  *
  * Checked in, because a social card has to exist as a file at a URL — a
  * crawler will not run a build to see one.
  */
 const root = new URL('../', import.meta.url)
-const assets = fileURLToPath(new URL('./dist-showcase/assets/', root))
+const assets = fileURLToPath(new URL('./dist-docs/assets/', root))
 const css = readdirSync(assets).find((file) => file.endsWith('.css'))
 
-if (!css) throw new Error('No built stylesheet. Run `pnpm showcase:build` first.')
+if (!css) throw new Error('No built stylesheet. Run `pnpm docs:build` first.')
 
 const page = `<!doctype html>
 <html lang="en" data-palette="rei">
@@ -75,7 +75,7 @@ const page = `<!doctype html>
 </html>
 `
 
-const file = fileURLToPath(new URL('./dist-showcase/og-source.html', root))
+const file = fileURLToPath(new URL('./dist-docs/og-source.html', root))
 writeFileSync(file, page)
 
 const browser = await chromium.launch()
@@ -83,9 +83,9 @@ const tab = await browser.newPage({ viewport: { width: 1200, height: 630 }, devi
 await tab.goto(`file://${file}`)
 await tab.waitForTimeout(400)
 await tab.screenshot({
-  path: fileURLToPath(new URL('./showcase/public/og.png', root)),
+  path: fileURLToPath(new URL('./docs/public/og.png', root)),
   clip: { x: 0, y: 0, width: 1200, height: 630 },
 })
 await browser.close()
 
-console.log('og-image: showcase/public/og.png, 1200×630, painted with the published stylesheet')
+console.log('og-image: docs/public/og.png, 1200×630, painted with the published stylesheet')

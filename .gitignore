@@ -1,21 +1,22 @@
 node_modules
 dist
-dist-showcase
+dist-docs
 coverage
 *.local
+*.local.ts
 *.tsbuildinfo
 .eslintcache
 
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
 
 *.log
 
 .npmrc
 
-# Yerel analiz raporu — yayınlanmaz
 
 # Assistant workspace. Never part of the package or the history.
 .claude/
@@ -34,8 +35,7 @@ ROADMAP.md
 # Local agent rules, read together with the map in .team/map/
 CLAUDE.md
 
-# docs
-
+# The owner's finalisation roadmap, local only
 roadmap/
 
 # Daily working-session notes (Turkish, local only)

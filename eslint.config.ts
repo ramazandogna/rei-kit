@@ -16,7 +16,7 @@ export default defineConfigWithVueTs(
     files: ['**/*.{vue,ts,mts,tsx}'],
   },
 
-  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/dist-showcase/**', '**/coverage/**', '.team/**']),
+  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/dist-docs/**', '**/coverage/**', '.team/**']),
 
   ...pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,
@@ -28,7 +28,7 @@ export default defineConfigWithVueTs(
 
   {
     name: 'docs/highlighted-code',
-    files: ['showcase/CodeBlock.vue'],
+    files: ['docs/CodeBlock.vue'],
     rules: {
       /* The only HTML rendered here is `highlight.ts`'s own spans: every
          piece of the input is escaped before it is wrapped, and

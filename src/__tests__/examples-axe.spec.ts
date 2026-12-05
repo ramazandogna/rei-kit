@@ -32,7 +32,7 @@ import { describe, expect, it } from 'vitest'
  * `region` is off because an example is a fragment, not a page, so its
  * content is landmark-less by construction.
  */
-const EXAMPLES = `${process.cwd()}/showcase/examples`
+const EXAMPLES = `${process.cwd()}/docs/examples`
 
 const NAMES = readdirSync(EXAMPLES)
   .filter((file) => file.endsWith('.vue'))
@@ -108,7 +108,7 @@ describe('the examples, through axe', () => {
   it.each(NAMES)(
     '%s renders nothing axe objects to',
     async (name) => {
-      const mod = (await import(`../../showcase/examples/${name}.vue`)) as {
+      const mod = (await import(`../../docs/examples/${name}.vue`)) as {
         default: Parameters<typeof mount>[0]
       }
 
@@ -163,7 +163,7 @@ describe('the examples, through axe, with things open', () => {
   it.each(NAMES)(
     '%s opens onto nothing axe objects to',
     async (name) => {
-      const mod = (await import(`../../showcase/examples/${name}.vue`)) as {
+      const mod = (await import(`../../docs/examples/${name}.vue`)) as {
         default: Parameters<typeof mount>[0]
       }
 

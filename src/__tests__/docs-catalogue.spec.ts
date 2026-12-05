@@ -21,7 +21,7 @@ type Entry = { name: string; summary: string; props: { name: string }[] }
 // Regenerated here rather than read from disk alone, so a stale file fails the
 // test instead of passing it.
 execFileSync('node', ['scripts/extract-props.mjs'], { cwd: process.cwd() })
-const catalogue = JSON.parse(readFileSync('showcase/props.generated.json', 'utf8')) as Entry[]
+const catalogue = JSON.parse(readFileSync('docs/props.generated.json', 'utf8')) as Entry[]
 
 /* `AGENTS.md` is kept out of the published repository, so a clone has the
    package without it and these checks have nothing to read. They still run
@@ -91,7 +91,7 @@ describe('the showcase catalogue', () => {
        passed, and that is where the silent breakages live. */
     const dir = 'src/__tests__'
     const suites = readdirSync(dir)
-      .filter((file) => !['public-api.spec.ts', 'showcase-catalogue.spec.ts'].includes(file))
+      .filter((file) => !['public-api.spec.ts', 'docs-catalogue.spec.ts'].includes(file))
       .map((file) => readFileSync(`${dir}/${file}`, 'utf8'))
       .join('\n')
 
@@ -121,7 +121,7 @@ describe('the showcase catalogue', () => {
     const stated = [
       ['README.md', readFileSync('README.md', 'utf8')],
       ['package.json', readFileSync('package.json', 'utf8')],
-      ['showcase/index.html', readFileSync('showcase/index.html', 'utf8')],
+      ['docs/index.html', readFileSync('docs/index.html', 'utf8')],
       ...(agents ? [['AGENTS.md', agents]] : []),
     ].flatMap(([file, text]) =>
       [...text!.matchAll(/\b(\d+) (?=accessible|components across)|Components +\| (\d+) \(/g)].map(
@@ -159,12 +159,12 @@ describe('the showcase part lists', () => {
   /* Only the motion list still lays out a section of its own; the others
      feed the pitch on each component page, so only their labels are read. */
   const lists: { file: string; section?: string }[] = [
-    { file: 'showcase/basics-parts.ts' },
-    { file: 'showcase/form-parts.ts' },
-    { file: 'showcase/desk-parts.ts' },
-    { file: 'showcase/nav-parts.ts' },
-    { file: 'showcase/overlay-parts.ts' },
-    { file: 'showcase/motion-parts.ts', section: 'showcase/MotionSection.vue' },
+    { file: 'docs/basics-parts.ts' },
+    { file: 'docs/form-parts.ts' },
+    { file: 'docs/desk-parts.ts' },
+    { file: 'docs/nav-parts.ts' },
+    { file: 'docs/overlay-parts.ts' },
+    { file: 'docs/motion-parts.ts', section: 'docs/MotionSection.vue' },
   ]
 
   const named = new Set(catalogue.map((entry) => entry.name))
@@ -203,14 +203,14 @@ describe('the showcase part lists', () => {
  * nowhere — and a dead anchor does nothing at all, so nothing complains.
  */
 describe('the docs rail', () => {
-  const docs = readFileSync('showcase/docs.ts', 'utf8')
+  const docs = readFileSync('docs/docs.ts', 'utf8')
   const ids = [...docs.matchAll(/\{ id: '([^']+)'/g)].map((match) => match[1]!)
 
   const markup = [
-    'showcase/pages/DocsPage.vue',
-    ...readdirSync('showcase')
+    'docs/pages/DocsPage.vue',
+    ...readdirSync('docs')
       .filter((name) => name.endsWith('.vue'))
-      .map((name) => `showcase/${name}`),
+      .map((name) => `docs/${name}`),
   ]
     .map((file) => readFileSync(file, 'utf8'))
     .join('\n')
@@ -287,7 +287,7 @@ describe('the benchmark the evidence section reads', () => {
      the Status heading too; it is gone rather than guarded, since npm
      prints the real one beside the README anyway. */
   it('counts the test files README.md says it has', () => {
-    const files = globSync('{src,showcase,browser}/**/*.spec.ts').length
+    const files = globSync('{src,docs,e2e}/**/*.spec.ts').length
     const readme = readFileSync('README.md', 'utf8')
     const claimed = /([\d,]+) tests across (\d+) files/.exec(readme)
 
@@ -338,7 +338,7 @@ describe('the editor sees what the catalogue knows', () => {
   /**
    * The sample in the editor is the sample that is type-checked.
    *
-   * `showcase/examples/<Name>.vue` is a real file, compiled with the
+   * `docs/examples/<Name>.vue` is a real file, compiled with the
    * showcase and checked against the component's real props, so an
    * `@example` copied from it is documentation proven to compile. Copied is
    * the operative word: the copy goes stale the moment the sample changes,
@@ -354,7 +354,7 @@ describe('the editor sees what the catalogue knows', () => {
     const stale: string[] = []
 
     for (const [, name] of source.matchAll(/^export \{ default as (\w+) \}/gm)) {
-      const sample = readFileSync(`showcase/examples/${name}.vue`, 'utf8')
+      const sample = readFileSync(`docs/examples/${name}.vue`, 'utf8')
       const template = /<template>\n([\s\S]*?)\n<\/template>/.exec(sample)
       if (!template) continue
 
@@ -460,9 +460,9 @@ describe('every written component count is the real one', () => {
   const FILES = [
     'package.json',
     'README.md',
-    'showcase/index.html',
-    'showcase/head-meta.ts',
-    'scripts/prerender-showcase.mjs',
+    'docs/index.html',
+    'docs/head-meta.ts',
+    'scripts/prerender-docs.mjs',
     ...(agents === null ? [] : ['AGENTS.md']),
   ]
 

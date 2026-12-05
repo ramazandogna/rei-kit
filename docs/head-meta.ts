@@ -4,7 +4,7 @@ import { SIZE, kb } from './sizes.ts'
 /**
  * Title, description and breadcrumb for every route that is not a component
  * page. One table, read twice: by the router at runtime (`head.ts`) and by
- * `scripts/prerender-showcase.mjs`, which writes the same words into the
+ * `scripts/prerender-docs.mjs`, which writes the same words into the
  * static `index.html` each route is served from. Plain data and erasable
  * TypeScript only, so Node can import it without a build step.
  */

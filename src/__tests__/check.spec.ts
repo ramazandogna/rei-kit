@@ -206,7 +206,7 @@ describe('the showcase is a consumer too', () => {
      starts reporting the kit's own site is a rule that would report somebody
      else's workspace the same way, and this says so before they find out. */
   it('passes its own check', () => {
-    const problems = checkStyling({ css: readFileSync('showcase/main.css', 'utf8'), tokens })
+    const problems = checkStyling({ css: readFileSync('docs/main.css', 'utf8'), tokens })
 
     expect(problems.map((problem) => problem.message)).toEqual([])
   })

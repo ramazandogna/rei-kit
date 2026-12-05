@@ -21,8 +21,8 @@ type Example = { name: string; ts: string; js: string }
 execFileSync('node', ['scripts/extract-props.mjs'], { cwd: process.cwd() })
 execFileSync('node', ['scripts/extract-examples.mjs'], { cwd: process.cwd() })
 
-const catalogue = JSON.parse(readFileSync('showcase/props.generated.json', 'utf8')) as Entry[]
-const examples = JSON.parse(readFileSync('showcase/examples.generated.json', 'utf8')) as Example[]
+const catalogue = JSON.parse(readFileSync('docs/props.generated.json', 'utf8')) as Entry[]
+const examples = JSON.parse(readFileSync('docs/examples.generated.json', 'utf8')) as Example[]
 const byName = new Map(catalogue.map((entry) => [entry.name, entry]))
 
 /** Where each component's source is, to read what the catalogue does not hold. */
@@ -209,10 +209,10 @@ describe('the language of the samples', () => {
      its name. */
   const INTENDED = ['Türkçe', 'Türkiye', 'Ömer Seyfettin']
 
-  const files = readdirSync('showcase/examples').filter((file) => file.endsWith('.vue'))
+  const files = readdirSync('docs/examples').filter((file) => file.endsWith('.vue'))
 
   it.each(files)('%s has no stray diacritics', (file) => {
-    let text = readFileSync(`showcase/examples/${file}`, 'utf8')
+    let text = readFileSync(`docs/examples/${file}`, 'utf8')
     for (const allowed of INTENDED) text = text.split(allowed).join('')
 
     expect(text.match(/[çğıöşüÇĞİÖŞÜ]/g) ?? []).toEqual([])

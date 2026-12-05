@@ -34,7 +34,7 @@ jobs:
       # The showcase too: it passed a string where SectionHeading wanted a tone
       # object for months, and nothing that type-checked ever looked at it.
       - name: Showcase types
-        run: pnpm type-check:showcase
+        run: pnpm type-check:docs
       - name: Type-check under strictTemplates
         run: pnpm type-check:strict
       - name: Tests

@@ -92,7 +92,7 @@ ${SCRIPT_END}
 const FIRST_JS = FIRST_TS.replace('<script setup lang="ts">', '<script setup>')
 
 /* The screen beside the code is the component the code is: written as a real
-   file in `showcase/guide/`, type-checked with the rest of this site, and read
+   file in `docs/guide/`, type-checked with the rest of this site, and read
    back here rather than retyped. A guide sample that compiles only in prose is
    the one kind of documentation worse than none. */
 const SCREEN = guides.find((guide) => guide.name === 'FirstScreen')!

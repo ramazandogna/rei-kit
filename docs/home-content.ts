@@ -1,7 +1,7 @@
 /**
  * Words the home page says twice: once in the app (`FaqSection.vue`) and once
  * in the static HTML a crawler reads before hydration, written by
- * `scripts/prerender-showcase.mjs`, which also turns the FAQ into FAQPage
+ * `scripts/prerender-docs.mjs`, which also turns the FAQ into FAQPage
  * JSON-LD. One source, so the visible answers and the structured data cannot
  * drift. Plain data and erasable TypeScript only, so Node can import it.
  * Every claim here is backed by the README, the tests or bench/results.json.

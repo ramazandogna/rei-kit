@@ -1,7 +1,7 @@
 /**
  * The rules every component follows, so a reader who has used three of them
  * can guess the fourth. One table, read twice: by the Conventions docs page
- * and by `scripts/prerender-showcase.mjs`, which writes it into `llms.txt`
+ * and by `scripts/prerender-docs.mjs`, which writes it into `llms.txt`
  * for a model that reads the site instead of rendering it. Plain data and
  * erasable TypeScript only, so Node can import it without a build step.
  */

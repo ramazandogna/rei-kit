@@ -744,7 +744,7 @@ describe('BaseCheckbox, neither on nor off', () => {
  * says. What it did not say is that only `FormField` and `PasswordInput`
  * accepted one, so a form built from `BaseInput` and `BaseSelect` could not
  * be summarised at all. The proof it was a gap rather than a preference is
- * in this repository: `showcase/examples/ErrorSummary.vue` hand-wrote its
+ * in this repository: `docs/examples/ErrorSummary.vue` hand-wrote its
  * `<input>` inside a bare `FormField`, in a file that imports the kit's
  * own field.
  */

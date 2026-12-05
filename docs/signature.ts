@@ -2,8 +2,8 @@
  * The author's signature, in the two places a curious reader looks: the top
  * of the page source and the developer console.
  *
- * - Source: `scripts/prerender-showcase.mjs` puts `signatureComment()` right
- *   after the doctype of every HTML file it leaves in `dist-showcase/`, once
+ * - Source: `scripts/prerender-docs.mjs` puts `signatureComment()` right
+ *   after the doctype of every HTML file it leaves in `dist-docs/`, once
  *   the build has finished, so nothing minifies the monogram out of shape.
  * - Console: `main.ts` calls `printSignature()` once, in the browser.
  *

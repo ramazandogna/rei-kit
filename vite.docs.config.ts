@@ -24,7 +24,7 @@ const { version } = JSON.parse(
    props JSON for it put the whole catalogue in the entry chunk. */
 const componentCount = (
   JSON.parse(
-    readFileSync(new URL('./showcase/props.generated.json', import.meta.url), 'utf8'),
+    readFileSync(new URL('./docs/props.generated.json', import.meta.url), 'utf8'),
   ) as unknown[]
 ).length
 
@@ -33,7 +33,7 @@ export default defineConfig({
     __REI_KIT_VERSION__: JSON.stringify(version),
     __REI_KIT_COUNT__: JSON.stringify(componentCount),
   },
-  root: fileURLToPath(new URL('./showcase', import.meta.url)),
+  root: fileURLToPath(new URL('./docs', import.meta.url)),
   plugins: [vue(), tailwindcss()],
   /* The examples import from 'rei-kit' exactly as an app does, so what a
      reader copies is what runs. Here that name points at the working tree.
@@ -50,9 +50,9 @@ export default defineConfig({
   /* Served from a repository subpath on GitHub Pages, so every asset URL has to
      carry the repository name. Absent, the page loads and every stylesheet and
      script 404s -- a white screen with a green build behind it. */
-  base: process.env['SHOWCASE_BASE'] ?? '/',
+  base: process.env['DOCS_BASE'] ?? '/',
   build: {
-    outDir: fileURLToPath(new URL('./dist-showcase', import.meta.url)),
+    outDir: fileURLToPath(new URL('./dist-docs', import.meta.url)),
     emptyOutDir: true,
     /* Read by the prerender script to modulepreload each route's own chunk. */
     manifest: true,

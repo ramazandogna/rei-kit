@@ -1,4 +1,4 @@
-name: Showcase redirect
+name: Pages redirect
 
 # The documentation site is deployed by Vercel now, from main, at
 # https://rei-kit.vercel.app/ (see vercel.json). GitHub Pages only keeps the
@@ -12,11 +12,11 @@ on:
     branches: [main]
     paths:
       - .github/pages-redirect/**
-      - .github/workflows/showcase.yml
+      - .github/workflows/pages-redirect.yml
   workflow_dispatch:
 
 concurrency:
-  group: showcase
+  group: pages-redirect
   cancel-in-progress: true
 
 permissions:

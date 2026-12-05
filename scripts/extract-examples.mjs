@@ -2,7 +2,7 @@
  * Reads every usage example and writes it out twice: as written, in
  * TypeScript, and as the same file in plain JavaScript.
  *
- * The examples are real components in `showcase/examples/`, type-checked with
+ * The examples are real components in `docs/examples/`, type-checked with
  * the rest of the showcase, so a prop that is renamed breaks the example that
  * uses it before a reader copies it. The JavaScript version is derived rather
  * than written: Node's own type stripping removes the annotations, and the
@@ -14,7 +14,7 @@ import { stripTypeScriptTypes } from 'node:module'
 import { join } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
-const DIR = join(ROOT, 'showcase/examples')
+const DIR = join(ROOT, 'docs/examples')
 
 /* Stripping is still marked experimental, and says so on every call. The
    output is checked by a test, which is the stability that matters here. */
@@ -52,7 +52,7 @@ export function readExamples() {
 /**
  * The guide's samples, which are screens rather than single components.
  *
- * `showcase/guide/` holds real components too, for the same reason: the page
+ * `docs/guide/` holds real components too, for the same reason: the page
  * used to carry its first-screen sample as a template string, which nothing
  * compiled and nothing checked against the kit's real props. Writing the
  * guide's screen as a component means the code shown beside it is the code
@@ -60,7 +60,7 @@ export function readExamples() {
  * reader's paste.
  */
 export function readGuides() {
-  const dir = join(ROOT, 'showcase/guide')
+  const dir = join(ROOT, 'docs/guide')
 
   return readdirSync(dir)
     .filter((file) => file.endsWith('.vue'))
@@ -77,10 +77,10 @@ export function readGuides() {
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const examples = readExamples()
-  writeFileSync(join(ROOT, 'showcase/examples.generated.json'), JSON.stringify(examples, null, 2))
+  writeFileSync(join(ROOT, 'docs/examples.generated.json'), JSON.stringify(examples, null, 2))
 
   const guides = readGuides()
-  writeFileSync(join(ROOT, 'showcase/guide.generated.json'), JSON.stringify(guides, null, 2))
+  writeFileSync(join(ROOT, 'docs/guide.generated.json'), JSON.stringify(guides, null, 2))
 
   console.log(
     `extract-examples: ${examples.length} examples and ${guides.length} guide screens, in TypeScript and JavaScript`,

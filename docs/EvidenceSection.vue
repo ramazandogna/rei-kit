@@ -152,7 +152,7 @@ const GUARDS = [
     what: 'Names every runtime export of all six entries. A kit compiles perfectly well without an export nothing inside it happens to call.',
   },
   {
-    file: 'showcase-catalogue.spec.ts',
+    file: 'docs-catalogue.spec.ts',
     what: 'Fails if a component has no usage sample, no description, or no behaviour test. The documentation cannot fall behind the package.',
   },
   {

@@ -99,11 +99,12 @@ onMounted(() => {
   const el = root.value
   if (!el) return
   material.value = el.closest<HTMLElement>('[data-material]')?.dataset.material ?? ''
-  width.value = el.clientWidth || 600
+  /* The observer reports the first size once layout is done, before the
+     paint; reading it here instead would force that layout during mount. */
   if (typeof ResizeObserver !== 'undefined') {
     resize = new ResizeObserver(() => (width.value = el.clientWidth || width.value))
     resize.observe(el)
-  }
+  } else width.value = el.clientWidth || 600
   if (!drawn.value) {
     stop = watchVisibility(el, (visible) => {
       if (!visible) return

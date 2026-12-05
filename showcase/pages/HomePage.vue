@@ -43,7 +43,8 @@ function schedule() {
   if (!frame) frame = requestAnimationFrame(measure)
 }
 onMounted(() => {
-  measure()
+  // First read after the first paint: reading now forces the layout the mount dirtied.
+  frame = requestAnimationFrame(() => setTimeout(measure))
   window.addEventListener('scroll', schedule, { passive: true })
   window.addEventListener('resize', schedule)
 })

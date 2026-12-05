@@ -64,7 +64,9 @@ function revealChip() {
       ?.scrollIntoView({ block: 'nearest', inline: 'center' }),
   )
 }
-onMounted(revealChip)
+/* "All" is first in the row and always in view; scrolling to it on every
+   visit only forced a layout during the mount. */
+onMounted(() => active.value && revealChip())
 /* The header and the category row are one bar on this page: see `.cat-bar`. */
 onMounted(() => document.documentElement.classList.add('has-subbar'))
 onBeforeUnmount(() => document.documentElement.classList.remove('has-subbar'))

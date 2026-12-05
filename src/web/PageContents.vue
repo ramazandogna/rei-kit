@@ -2,6 +2,8 @@
 import { List, X } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 
+import { afterPaint } from '../utils/after-paint'
+
 /** One entry in the contents: a section on the page, by the `id` of its element. */
 export interface ContentsItem {
   /** The `id` of the section (or its heading) on the page. Without the `#`. */
@@ -115,6 +117,7 @@ const parentOf = computed(() => {
 const activeParent = computed(() => parentOf.value.get(active.value))
 
 let frame = 0
+let cancelFirst: (() => void) | undefined
 let locked = false
 const USER_INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
 
@@ -184,12 +187,13 @@ function jump(event: MouseEvent, id: string) {
 }
 
 onMounted(() => {
-  measure()
+  cancelFirst = afterPaint(measure)
   window.addEventListener('scroll', schedule, { passive: true })
   window.addEventListener('resize', schedule)
 })
 
 onBeforeUnmount(() => {
+  cancelFirst?.()
   if (frame) cancelAnimationFrame(frame)
   open.value = false
   release()

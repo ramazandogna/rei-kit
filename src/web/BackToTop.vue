@@ -2,6 +2,7 @@
 import { ArrowUp } from 'lucide-vue-next'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
+import { afterPaint } from '../utils/after-paint'
 import { focusTarget } from '../utils/focus-target'
 
 /**
@@ -45,6 +46,7 @@ const percent = ref(0)
 const shown = ref(threshold <= 0)
 
 let frame = 0
+let cancelFirst: (() => void) | undefined
 
 function measure() {
   frame = 0
@@ -61,12 +63,13 @@ function schedule() {
 }
 
 onMounted(() => {
-  measure()
+  cancelFirst = afterPaint(measure)
   window.addEventListener('scroll', schedule, { passive: true })
   window.addEventListener('resize', schedule)
 })
 
 onBeforeUnmount(() => {
+  cancelFirst?.()
   if (frame) cancelAnimationFrame(frame)
   window.removeEventListener('scroll', schedule)
   window.removeEventListener('resize', schedule)

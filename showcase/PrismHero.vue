@@ -158,7 +158,9 @@ onMounted(() => {
     layoutObserver.observe(hero.value)
     if (stage.value) layoutObserver.observe(stage.value)
   }
-  layoutBands()
+  // The observer's first report (after layout, before paint) lays the bands
+  // out; measuring here as well forced that layout during the mount.
+  if (!layoutObserver) layoutBands()
   if (!still) countUp()
   if (typeof IntersectionObserver === 'function' && stage.value) {
     seen = new IntersectionObserver(([entry]) => (onScreen = entry?.isIntersecting ?? true))

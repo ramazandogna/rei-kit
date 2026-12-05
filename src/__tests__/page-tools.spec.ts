@@ -6,7 +6,10 @@ import { TextShimmer } from '../motion'
 import { BackToTop, PageContents } from '../web'
 
 /* jsdom has no layout: the page's height and scroll position are set by
-   hand, and requestAnimationFrame runs the measurement at once. */
+   hand, and requestAnimationFrame runs the measurement at once. The first
+   measurement waits for the paint (a timer after the frame): `painted`. */
+const painted = () => new Promise((resolve) => setTimeout(resolve)).then(() => nextTick())
+
 function page({ height, y }: { height: number; y: number }) {
   Object.defineProperty(document.documentElement, 'scrollHeight', {
     configurable: true,
@@ -30,7 +33,7 @@ describe('BackToTop', () => {
   it('shows how far down the page is, as a number and as the ring', async () => {
     page({ height: 3000, y: 500 })
     const wrapper = mount(BackToTop, { props: { label: 'Back to top' } })
-    await nextTick()
+    await painted()
 
     expect(wrapper.text()).toContain('25%')
     expect(wrapper.attributes('style')).toContain('--rk-totop-progress: 25')
@@ -42,10 +45,25 @@ describe('BackToTop', () => {
     expect(wrapper.text()).toContain('100%')
   })
 
+  it('reads no layout while mounting, only after the first paint', async () => {
+    page({ height: 3000, y: 500 })
+    const height = vi.fn<() => number>(() => 3000)
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      get: height,
+    })
+    const wrapper = mount(BackToTop, { props: { label: 'Back to top' } })
+    expect(height).not.toHaveBeenCalled()
+
+    await painted()
+    expect(height).toHaveBeenCalled()
+    expect(wrapper.text()).toContain('25%')
+  })
+
   it('stays hidden until the page has scrolled past the threshold', async () => {
     page({ height: 3000, y: 100 })
     const wrapper = mount(BackToTop, { props: { label: 'Back to top', threshold: 240 } })
-    await nextTick()
+    await painted()
     expect(wrapper.classes()).not.toContain('is-shown')
 
     page({ height: 3000, y: 400 })
@@ -110,7 +128,7 @@ describe('PageContents', () => {
     page({ height: 5000, y: 600 })
     sections()
     const wrapper = mount(PageContents, { props: { items, label: 'On this page' } })
-    await nextTick()
+    await painted()
 
     // The reading line is 350px down; pc-b1 spans 200..600.
     expect(wrapper.find('[aria-current="location"]').attributes('href')).toBe('#pc-b1')

@@ -122,8 +122,8 @@ watchEffect(() => {
   // The contents too: a list that grows changes what there is to scroll
   // without the box itself changing size at all.
   for (const child of element.children) observer.observe(child)
-
-  measure()
+  // No measure here: the observer reports every target once layout is done,
+  // and reading sizes now would force that layout during the mount.
 })
 
 onScopeDispose(() => observer?.disconnect())

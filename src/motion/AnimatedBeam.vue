@@ -136,7 +136,8 @@ function observe() {
 }
 
 onMounted(() => {
-  measure()
+  // With an observer, its first report (after layout) does the first measure.
+  if (typeof ResizeObserver === 'undefined') measure()
   observe()
   window.addEventListener('resize', schedule)
   const el = svg.value

@@ -5,7 +5,7 @@ minor adds, a patch fixes, and neither changes what a component renders for
 the same input. A breaking change waits for a major and arrives with its
 reason here.
 
-## Unreleased
+## 4.7.0 — 2026-12-05
 
 **Fixes found by using the parts the way an app does, and a fifth radius role.**
 

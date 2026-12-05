@@ -67,7 +67,7 @@ without.
 
 ---
 
-## Unreleased
+## 4.7.0
 
 **Fixes for dialogs, focus and lists, and pills that follow the theme.**
 

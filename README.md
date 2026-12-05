@@ -72,7 +72,7 @@ your design. Every claim below is a number or a file you can open.
 |                       | rei-kit                                                       | A typical Vue kit                                   |
 | --------------------- | ------------------------------------------------------------- | --------------------------------------------------- |
 | **Restyling**         | Three attributes: material, palette, mode                     | One theme object, everything changes together       |
-| **Size at ten parts** | **36.8 KB**, flat stylesheet                                  | 104 to 195 KB, styles inside the JavaScript         |
+| **Size at ten parts** | **37.3 KB**, flat stylesheet                                  | 104 to 195 KB, styles inside the JavaScript         |
 | **Your brand**        | Eleven role tokens; no hex value inside any component, tested | Override variables per component                    |
 | **Accessibility**     | axe on every example, opened and closed; RTL keys tested      | Usually claimed, rarely tested past the first state |
 | **Your language**     | No built-in strings: every visible text is a prop             | English defaults that ship silently                 |
@@ -151,7 +151,7 @@ import · published from CI with npm provenance.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/size-dark.svg">
-    <img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/size-light.svg" alt="Line chart of total bundle size at three and at ten components. rei-kit goes from 31.8 KB to 36.8 KB, nearly flat; element-plus, naive-ui, primevue, vuetify and ant-design-vue climb to between 104 and 195 KB." width="880">
+    <img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/size-light.svg" alt="Line chart of total bundle size at three and at ten components. rei-kit goes from 32.3 KB to 37.3 KB, nearly flat; element-plus, naive-ui, primevue, vuetify and ant-design-vue climb to between 104 and 195 KB." width="880">
   </picture>
 </p>
 
@@ -164,7 +164,7 @@ app, and the case _least_ favourable to this kit:
 
 | Kit                  |         JS |         CSS |       Total |
 | -------------------- | ---------: | ----------: | ----------: |
-| **rei-kit 4.6.0**    | **3.6 KB** | **28.2 KB** | **31.8 KB** |
+| **rei-kit 4.7.0**    | **3.7 KB** | **28.6 KB** | **32.3 KB** |
 | element-plus 2.14.6  |    27.3 KB |      6.0 KB |     33.3 KB |
 | naive-ui 2.45.3      |    51.2 KB |           — |     51.2 KB |
 | primevue 5.0.1       |    53.6 KB |           — |     53.6 KB |
@@ -176,7 +176,7 @@ a data table, a tooltip and a card. A screen rather than a demo:
 
 | Kit                  |         JS |         CSS |       Total |
 | -------------------- | ---------: | ----------: | ----------: |
-| **rei-kit 4.6.0**    | **8.6 KB** | **28.2 KB** | **36.8 KB** |
+| **rei-kit 4.7.0**    | **8.7 KB** | **28.6 KB** | **37.3 KB** |
 | element-plus 2.14.6  |    90.1 KB |     14.0 KB |    104.1 KB |
 | naive-ui 2.45.3      |   132.4 KB |           — |    132.4 KB |
 | primevue 5.0.1       |   135.8 KB |           — |    135.8 KB |
@@ -191,7 +191,7 @@ components; **2.8× smaller at ten**.
 
 That is the trade, stated rather than left to be inferred: rei-kit's CSS
 column is the entire `mobile.css` preset — all 123 components, four materials,
-ten palettes — and it is the same 28.2 KB whether an app imports three
+ten palettes — and it is the same 28.6 KB whether an app imports three
 components or every one of them. An app using very little of the kit carries
 stylesheet it does not need; an app using a screenful stops paying anything
 much for the next one. Which is why the three-component table above is the one

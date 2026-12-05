@@ -6,9 +6,9 @@
       "label": "Button + Input + Modal",
       "rows": [
         {
-          "name": "rei-kit 4.6.0",
-          "js": 3713,
-          "css": 28859
+          "name": "rei-kit 4.7.0",
+          "js": 3807,
+          "css": 29263
         },
         {
           "name": "element-plus 2.14.6",
@@ -42,9 +42,9 @@
       "label": "Ten components",
       "rows": [
         {
-          "name": "rei-kit 4.6.0",
-          "js": 8842,
-          "css": 28859
+          "name": "rei-kit 4.7.0",
+          "js": 8956,
+          "css": 29263
         },
         {
           "name": "element-plus 2.14.6",

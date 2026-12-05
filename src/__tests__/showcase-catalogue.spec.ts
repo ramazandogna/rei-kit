@@ -451,3 +451,28 @@ describe('the editor sees what the catalogue knows', () => {
     expect(silent).toEqual([])
   })
 })
+
+describe('every written component count is the real one', () => {
+  /* The site reads its count from the catalogue at build time, but the
+     words a search engine or npm shows first — meta descriptions, JSON-LD,
+     the package description, the README — are typed by hand. They said 106
+     long after the kit had grown past it. */
+  const FILES = [
+    'package.json',
+    'README.md',
+    'showcase/index.html',
+    'showcase/head-meta.ts',
+    'scripts/prerender-showcase.mjs',
+    ...(agents === null ? [] : ['AGENTS.md']),
+  ]
+
+  it.each(FILES)('%s states the real component count', (file) => {
+    const text = readFileSync(file, 'utf8')
+    const said = [...text.matchAll(/\b(\d{2,4}) (?:accessible )?(?:Vue 3|components)\b/g)].map(
+      (m) => Number(m[1]),
+    )
+
+    expect(said.length).toBeGreaterThan(0)
+    expect(said.filter((n) => n !== catalogue.length)).toEqual([])
+  })
+})

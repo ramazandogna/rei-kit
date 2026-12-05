@@ -10,6 +10,7 @@ export const DOC_PAGES = [
     title: 'Install',
     summary: 'From an empty folder to your first themed screen.',
     sections: [
+      { id: 'install-package', label: 'Install the package' },
       { id: 'runs-on', label: 'Runs on' },
       { id: 'start', label: 'Get started' },
       { id: 'requirements', label: 'What it runs on', level: 2 },

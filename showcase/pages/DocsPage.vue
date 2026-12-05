@@ -10,6 +10,7 @@ import CodeBlock from '../CodeBlock.vue'
 import { DOC_PAGES } from '../docs'
 import EvidenceSection from '../EvidenceSection.vue'
 import GettingStarted from '../GettingStarted.vue'
+import InstallCommand from '../InstallCommand.vue'
 import MotionSection from '../MotionSection.vue'
 import OverrideSection from '../OverrideSection.vue'
 import { readableRange } from '../versions'
@@ -86,6 +87,17 @@ const dir = textDirection('ar') // 'rtl'`
       </header>
 
       <template v-if="slug === 'install'">
+        <!-- The command first: a reader who came for it should not have to
+             scroll past the requirements and two other installs to find it. -->
+        <section id="install-package" class="docs-sec">
+          <h2 class="site-h2">Install the package</h2>
+          <InstallCommand kind="add" args="rei-kit" />
+          <p class="docs-p">
+            Already on Vue 3.5 and Tailwind CSS 4? This line and
+            <a href="#step-styles">the two style imports</a> are all you need. Starting from an
+            empty folder, follow the steps below.
+          </p>
+        </section>
         <section id="runs-on" class="docs-sec">
           <h2 class="site-h2">Runs on</h2>
           <ul class="docs-list">
@@ -223,6 +235,11 @@ const dir = textDirection('ar') // 'rtl'`
   color: var(--color-ink-soft);
   max-width: 68ch;
   line-height: 1.6;
+}
+.docs-p a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .docs-list {
   list-style: disc;

@@ -10,9 +10,8 @@ import { REPO } from './site'
  * One row, 56px. Logo and version, three links, the palette button and
  * GitHub. Under 768px the links move into a sheet; under 640px the bottom tab bar carries them.
  */
-defineEmits<{ find: [] }>()
+defineEmits<{ find: []; 'find-intent': [] }>()
 
-const MAJOR = VERSION.split('.')[0]
 const LINKS = [
   { to: '/components', label: 'Components' },
   { to: '/themes', label: 'Themes' },
@@ -29,7 +28,8 @@ function onScroll() {
 
 onMounted(() => {
   mac.value = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
-  onScroll()
+  // Read after the first paint: reading scroll right after the mount forces a layout.
+  requestAnimationFrame(() => setTimeout(onScroll))
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
@@ -41,7 +41,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <RouterLink to="/" class="sh-brand focus-ring">
         <span class="sc-logo" aria-hidden="true">零</span>
         <span class="sh-name">rei-kit</span>
-        <span class="sh-ver site-mono" :title="`v${VERSION}`">V{{ MAJOR }}</span>
+        <span class="sh-ver site-mono">v{{ VERSION }}</span>
       </RouterLink>
 
       <nav class="sh-nav" aria-label="Site">
@@ -58,7 +58,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
       <span class="sh-spacer" />
 
-      <button type="button" class="sh-find focus-ring" @click="$emit('find')">
+      <button
+        type="button"
+        class="sh-find focus-ring"
+        @pointerenter.once="$emit('find-intent')"
+        @focus.once="$emit('find-intent')"
+        @click="$emit('find')"
+      >
         <Search class="size-4" aria-hidden="true" />
         <span class="sh-find-text">Search</span>
         <BaseKbd class="sh-find-kbd" :keys="[mac ? '⌘' : 'Ctrl', 'K']" joiner="+" />
@@ -151,7 +157,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 }
 .sh-ver {
   border: 1px solid var(--color-hair);
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 1px 7px;
   font-size: var(--site-text-xs);
   color: var(--color-ink-soft);

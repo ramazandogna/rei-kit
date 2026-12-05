@@ -88,7 +88,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 ]
 
 const external = (to: string) => to.startsWith('http')
-const MAJOR = VERSION.split('.')[0]
 
 /* The footer's own way back up: the floating `BackToTop` is hidden on small
    screens, this one is always here at the end of the page. */
@@ -148,7 +147,7 @@ function toTop() {
             Back to top
             <ArrowUp class="sf-top-icon" aria-hidden="true" />
           </button>
-          <span class="sf-ver site-mono" :title="`v${VERSION}`">v{{ MAJOR }}</span>
+          <span class="sf-ver site-mono">v{{ VERSION }}</span>
         </div>
       </div>
     </PageContainer>
@@ -348,7 +347,7 @@ function toTop() {
 
 .sf-ver {
   border: 1px solid var(--color-hair);
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 0.125rem 0.625rem;
   font-size: 0.75rem;
   color: var(--color-ink-soft);

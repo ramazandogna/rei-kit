@@ -132,6 +132,22 @@ describe('LineChart', () => {
     ).toBe(false)
   })
 
+  it('flips the axis when min is above max, so the smaller value sits higher', () => {
+    const wrapper = mount(LineChart, {
+      props: { ...props, series: [props.series[0]!], min: 10, max: 0 },
+    })
+    const ticks = wrapper.findAll('.lc-tick').map((t) => t.text())
+    const ys = [
+      ...wrapper
+        .find('.lc-line')
+        .attributes('d')!
+        .matchAll(/,([\d.]+)/g),
+    ].map((m) => Number(m[1]))
+
+    expect(ticks.slice(0, 5)).toEqual(['10', '7.5', '5', '2.5', '0'])
+    expect(ys[0]).toBeLessThan(ys.at(-1)!)
+  })
+
   it('draws an area only when asked', () => {
     expect(mount(LineChart, { props }).find('.lc-area').exists()).toBe(false)
     expect(mount(LineChart, { props: { ...props, area: true } }).findAll('.lc-area')).toHaveLength(

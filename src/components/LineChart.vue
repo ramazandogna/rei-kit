@@ -62,7 +62,9 @@ const {
   /** `smooth` is a monotone cubic, so it never overshoots a value. Defaults to `smooth`, `linear` in brutal. */
   curve?: 'linear' | 'smooth' | undefined
   height?: number | undefined
+  /** The value at the bottom edge. Above `max`, the axis flips: for a measure where less is better. */
   min?: number | undefined
+  /** The value at the top edge. */
   max?: number | undefined
   grid?: boolean | undefined
   /** Defaults to on for more than one series. */

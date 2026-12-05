@@ -156,9 +156,14 @@ describe('the showcase catalogue', () => {
  * Both failures are silent in a browser. A dead anchor simply does nothing.
  */
 describe('the showcase part lists', () => {
-  const lists = [
-    { file: 'showcase/basics-parts.ts', section: 'showcase/BasicsSection.vue' },
-    { file: 'showcase/form-parts.ts', section: 'showcase/FormSection.vue' },
+  /* Only the motion list still lays out a section of its own; the others
+     feed the pitch on each component page, so only their labels are read. */
+  const lists: { file: string; section?: string }[] = [
+    { file: 'showcase/basics-parts.ts' },
+    { file: 'showcase/form-parts.ts' },
+    { file: 'showcase/desk-parts.ts' },
+    { file: 'showcase/nav-parts.ts' },
+    { file: 'showcase/overlay-parts.ts' },
     { file: 'showcase/motion-parts.ts', section: 'showcase/MotionSection.vue' },
   ]
 
@@ -166,11 +171,11 @@ describe('the showcase part lists', () => {
 
   for (const { file, section } of lists) {
     const source = readFileSync(file, 'utf8')
-    const markup = readFileSync(section, 'utf8')
     const ids = [...source.matchAll(/^\s*id: '([^']+)'/gm)].map((match) => match[1]!)
     const labels = [...source.matchAll(/^\s*label: '([^']+)'/gm)].map((match) => match[1]!)
 
-    it(`${file} declares parts the section actually renders`, () => {
+    it.skipIf(!section)(`${file} declares parts the section actually renders`, () => {
+      const markup = readFileSync(section!, 'utf8')
       expect(ids.length).toBeGreaterThan(0)
 
       for (const id of ids) {
@@ -191,31 +196,29 @@ describe('the showcase part lists', () => {
 })
 
 /**
- * Every menu entry has to point at something that exists.
+ * Every entry in a docs page's right rail has to point at something that exists.
  *
- * The side menu carries a hand-written list of section ids alongside the
- * generated part lists. A typo there, or a section renamed on one side only,
- * is a link that scrolls nowhere — and a dead anchor does nothing at all, so
- * nothing complains. This is the same guard the part lists get, extended to
- * the ids nobody generates.
+ * `docs.ts` writes the ids by hand next to the page that renders them. A typo
+ * there, or a section renamed on one side only, is a link that scrolls
+ * nowhere — and a dead anchor does nothing at all, so nothing complains.
  */
-describe('the showcase menu', () => {
-  const nav = readFileSync('showcase/sections.ts', 'utf8')
+describe('the docs rail', () => {
+  const docs = readFileSync('showcase/docs.ts', 'utf8')
+  const ids = [...docs.matchAll(/\{ id: '([^']+)'/g)].map((match) => match[1]!)
 
-  /** The ids written out in `SECTIONS`, not the ones spread in from a list. */
-  const ids = [...nav.matchAll(/\{ id: '([^']+)'/g)].map((match) => match[1]!)
-
-  const markup = readdirSync('showcase')
-    .filter((name) => name.endsWith('.vue'))
-    .map((name) => readFileSync(`showcase/${name}`, 'utf8'))
+  const markup = [
+    'showcase/pages/DocsPage.vue',
+    ...readdirSync('showcase')
+      .filter((name) => name.endsWith('.vue'))
+      .map((name) => `showcase/${name}`),
+  ]
+    .map((file) => readFileSync(file, 'utf8'))
     .join('\n')
 
-  it('lists sections the page actually has', () => {
-    expect(ids.length).toBeGreaterThan(20)
+  it('lists sections the pages actually have', () => {
+    expect(ids.length).toBeGreaterThan(5)
 
-    const missing = ids.filter(
-      (id) => !markup.includes(`id="${id}"`) && !markup.includes(`"${id}"`),
-    )
+    const missing = ids.filter((id) => !markup.includes(`id="${id}"`))
 
     expect(missing, `no element carries: ${missing.join(', ')}`).toEqual([])
   })

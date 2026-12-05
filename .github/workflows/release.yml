@@ -1,17 +1,73 @@
 name: Release
 
-# A v* tag is the release. Nothing publishes from a branch push, so main can
-# move without shipping.
+# A v* tag is the release; nothing publishes from a branch. Validation and
+# publishing are separate jobs, and the publish job runs only when every
+# check before it passed:
+#
+#   gate     ci.yml, the same required checks a pull request passes
+#   checks   the tag is the package version, the CHANGELOG has its section,
+#            and the version bump is at least what the API change demands
+#   publish  build, pack, lint the tarball, publish that tarball, cut the
+#            GitHub Release — with an OIDC token minted for this run only
 on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  gate:
+    uses: ./.github/workflows/ci.yml
+
+  checks:
+    name: Version, changelog and API
     runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The previous tag's api/surface.json is what this one is compared to.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: The tag is the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$TAG" = "v$version" || { echo "::error::$TAG does not match package.json $version"; exit 1; }
+
+      - name: The CHANGELOG has this version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: grep -q "^## ${TAG#v} " CHANGELOG.md || { echo "::error::No CHANGELOG section for $TAG"; exit 1; }
+
+      # A breaking change needs a major, an addition at least a minor.
+      - name: The version bump covers the API change
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          pnpm build-only
+          previous=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)
+          if [ -z "$previous" ]; then echo "No earlier tag"; exit 0; fi
+          node scripts/api.mjs --release "$previous"
+
+  publish:
+    needs: [gate, checks]
+    runs-on: ubuntu-latest
+    # A protected environment: required reviewers or a tag rule can be set on
+    # it in the repository settings without touching this file.
+    environment: npm
     permissions:
-      # write, not read: the last step cuts the GitHub Release for this tag.
+      # write: the last step cuts the GitHub Release.
       contents: write
+      # The whole npm credential: trusted publishing, no stored token.
       id-token: write
 
     steps:
@@ -23,29 +79,25 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
-      # Trusted publishing is an npm CLI feature and needs a recent one; the
-      # version bundled with Node may predate OIDC support.
+      # Trusted publishing is an npm CLI feature and needs a recent one.
       - name: Use an npm that speaks OIDC
         run: npm install -g npm@latest
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm build
 
-      # The same gate as CI: a tag must not ship what a pull request would
-      # have rejected.
-      - run: pnpm check
+      # The file that is checked is the file that is uploaded.
+      - name: Pack and check the artifact
+        run: |
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          pnpm exec publint --strict
+          pnpm consumer "$(ls "$RUNNER_TEMP"/rei-kit-*.tgz)"
 
-      # The one command in this project that is not pnpm.
-      #
-      # pnpm 10's publish has --otp and nothing else: no --provenance, no OIDC.
-      # Trusted publishing is an npm CLI feature, and it is what removes the
-      # token entirely — id-token: write above is the whole credential, minted
-      # per run and useless anywhere else. Everything up to here still runs on
-      # pnpm; only the upload speaks npm.
-      - run: npm publish --access public --provenance
+      # npm, not pnpm: pnpm 10's publish has no --provenance and no OIDC.
+      - name: Publish
+        run: npm publish "$(ls "$RUNNER_TEMP"/rei-kit-*.tgz)" --access public --provenance
 
-      # A tag on its own leaves the Releases section empty, which is where anyone
-      # looking at the project goes to see what shipped. The notes are the
-      # matching CHANGELOG section, so they are written once and cannot drift.
+      # The notes are the matching CHANGELOG section, written once.
       - name: Cut the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,9 +108,4 @@ jobs:
             inside && /^## /         { exit }
             inside                   { print }
           ' CHANGELOG.md > notes.md
-
-          # A tag whose version has no CHANGELOG heading is a mistake, not a
-          # release with empty notes.
-          test -s notes.md || { echo "No CHANGELOG section for $TAG"; exit 1; }
-
           gh release create "$TAG" --title "$TAG" --notes-file notes.md --verify-tag

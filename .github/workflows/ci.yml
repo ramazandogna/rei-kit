@@ -1,13 +1,23 @@
 name: CI
 
+# The quality gate. Both jobs are required checks on `main` (see
+# CONTRIBUTING.md, "CI and releases"), and release.yml calls this same file
+# before it publishes, so a tag cannot ship what a pull request would reject.
+#
+# Nothing here reaches outside this repository: no other repository, no
+# secret. A red check is a fact about this change.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -41,5 +51,35 @@ jobs:
         run: pnpm test:ci
       - name: Build
         run: pnpm build-only
+      # Exports, types, props, emits, slots and tokens against api/surface.json.
+      # A difference fails until it is recorded; a breaking one cannot be
+      # recorded without a major version.
+      - name: Public API
+        run: pnpm api
       - name: Size budget
         run: pnpm size
+
+  package:
+    name: Packed tarball installs and builds an app
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build-only
+
+      # package.json, the exports map and the files list, as npm will read them.
+      - name: Package lint
+        run: pnpm exec publint --strict
+
+      # The tarball, installed into fixtures/consumer outside the repository:
+      # every entry imported, the templates type-checked against the shipped
+      # declarations, a production build, and the stylesheet wiring checked.
+      - name: Install into an app and build it
+        run: pnpm consumer

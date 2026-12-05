@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import 'rei-kit/mobile.css';
+
+/* A rebrand, the way the install guide shows it. */
+@theme {
+  --color-primary: #6b4de6;
+}

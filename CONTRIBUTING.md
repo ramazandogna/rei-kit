@@ -23,7 +23,9 @@ pnpm check       # everything CI runs; run it before every commit
 | `pnpm docs:build` | The site, built and prerendered into `dist-docs/` (what Vercel runs) |
 | `pnpm dev`        | Rebuild the package on change, for a linked app                      |
 | `pnpm build`      | Type-check, then build the package into `dist/`                      |
-| `pnpm check`      | Format, lint, three type-checks, unit tests, build and size budgets  |
+| `pnpm check`      | Format, lint, three type-checks, tests, build, public API and sizes  |
+| `pnpm api:update` | Record an intended change to the public API in `api/surface.json`    |
+| `pnpm consumer`   | Pack the tarball, install it into `fixtures/consumer` and build it   |
 | `pnpm test:unit`  | Vitest in watch mode                                                 |
 | `pnpm test:e2e`   | Build the site, then run the Playwright specs in `e2e/` against it   |
 | `pnpm lint`       | oxlint, then ESLint, both with `--fix`                               |
@@ -115,32 +117,62 @@ the full number.
 | minor   | Something is added: a component, a prop, a variant, a token. A visible change an app may want to know about also goes here, with a note |
 | patch   | A fix that changes nothing an app relies on                                                                                             |
 
-`src/__tests__/public-api.spec.ts` fails when an export disappears, which is the
-moment to ask whether the release is a major.
+This is enforced, not remembered. `api/surface.json` records the public
+surface of the built package: the exports map, every runtime and type export
+of every entry, each component's props, emits and slots, and every token in
+`tokens.css`. `pnpm api` (part of `check` and CI) fails on any difference
+until it is recorded with `pnpm api:update`, so an API change is always a
+visible diff in review. A breaking one (anything removed, a prop made
+required) cannot be recorded until `package.json` is on a new major, and the
+release workflow refuses a tag whose bump is smaller than the change since
+the previous tag.
 
 ## Releasing
 
-A `v*` tag is a release: `.github/workflows/release.yml` runs `pnpm check`,
-publishes to npm with provenance and cuts the GitHub Release from the matching
-`CHANGELOG.md` section. Nothing publishes from a branch.
+1. Write the release in `CHANGELOG.md` under `## <version> — <date>`: what
+   changed and why, then `### Upgrading`: what an app has to do to take it
+   ("Nothing." is an answer).
+2. If a component's size could have moved, re-run the benchmark; the site and
+   the README chart read it, and a test fails when it names another version:
+   `pnpm build && cd bench && npm run bench && cd ..`
+3. `pnpm version <major|minor|patch>`, then `git push --follow-tags`.
 
-1. Write the release in `CHANGELOG.md` under `## <version> (<date>)`: what changed
-   and why.
-2. Write it in `PATCHNOTES.md`: what an app gains and what it has to do to take it.
-3. If a component's size could have moved, re-run the benchmark, because the
-   site reads it and a test fails when it names another version:
-   `cd bench && npm run bench && cd ..`
-4. `pnpm version <major|minor|patch>`, then `git push --follow-tags`.
+## CI and releases
+
+| Workflow             | Runs on                 | Role                                                                                                                                                                                            |
+| -------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`             | pull requests, `main`   | **The gate.** Job one: format, lint, three type-checks, tests, build, public API, size. Job two: `publint`, then the packed tarball installed into `fixtures/consumer`, type-checked and built. |
+| `release.yml`        | a `v*` tag              | Calls `ci.yml`, checks the tag equals the version, the CHANGELOG section exists and the bump covers the API change; only then builds, packs, checks and publishes that tarball.                 |
+| `consumer.yml`       | `main`, weekly, by hand | **Advisory.** The real apps built on the kit, run against the tarball. Never required; an unreachable repository or a lapsed token is a warning, not a failure.                                 |
+| `pages-redirect.yml` | its own files changing  | Keeps the old GitHub Pages address redirecting to the site.                                                                                                                                     |
+
+**Operating rules.**
+
+- The two `ci.yml` jobs are required checks on `main`
+  (`.github/rulesets/main.json`): a pull request whose checks fail cannot be
+  merged. Only `v*` tags release, and only maintainers can push one
+  (`.github/rulesets/release-tags.json`). Apply or update both with
+  `gh api -X POST repos/ramazandogna/rei-kit/rulesets --input <file>`.
+- The gate depends on nothing outside this repository: no other repository,
+  no secret. Consumer-level coverage on every pull request comes from
+  `fixtures/consumer`, which installs the tarball the way an app does.
+- Publishing uses npm trusted publishing (OIDC, `id-token: write` on the
+  publish job only) with provenance; there is no npm token to leak or
+  expire. The publish job runs in the `npm` environment, where reviewers can
+  be required in the repository settings.
+- A failed check anywhere before `publish` means nothing is published.
 
 ## Not breaking the apps that use it
 
+- **The public API record** (`api/surface.json`, `pnpm api`) catches a
+  removed export, prop, emit, slot or token and ties it to a major version.
 - **The public API test** lists every export by name, so removing one fails
   loudly.
 - **The SSR test** (`src/__tests__/ssr.spec.ts`) renders every component in the
   Node environment, where there is no `document`.
-- **The consumer check** (`.github/workflows/consumer.yml`) packs the tarball npm
-  would serve, installs it into the apps built on the kit and runs each app's
-  full gate, so the package is tested the way an app imports it.
+- **The consumer fixture** (`fixtures/consumer`, `pnpm consumer`) installs the
+  tarball npm would serve, imports every entry and stylesheet, type-checks
+  its templates against the shipped declarations and builds for production.
 
 ## Taking part
 

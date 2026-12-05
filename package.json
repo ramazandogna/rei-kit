@@ -111,7 +111,7 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "check": "run-s check:format check:lint type-check type-check:docs type-check:strict test:ci build-only size",
+    "check": "run-s check:format check:lint type-check type-check:docs type-check:strict test:ci build-only api size",
     "check:format": "prettier --check src/ docs/",
     "check:lint": "run-s check:lint:*",
     "check:lint:oxlint": "oxlint .",
@@ -124,7 +124,10 @@
     "type-check:docs": "vue-tsc -p tsconfig.docs.json --noEmit",
     "type-check:strict": "vue-tsc -p tsconfig.strict.json --noEmit",
     "test:e2e": "pnpm docs:build && playwright test",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "api": "node scripts/api.mjs",
+    "api:update": "node scripts/api.mjs --update",
+    "consumer": "node scripts/consumer.mjs"
   },
   "peerDependencies": {
     "@supabase/supabase-js": "^2.0.0",
@@ -169,6 +172,7 @@
     "oxlint": "^1.74.0",
     "prettier": "^3.9.5",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "publint": "^0.3.25",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "vite": "^8.1.5",

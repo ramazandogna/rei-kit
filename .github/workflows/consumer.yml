@@ -1,22 +1,23 @@
-name: Consumer check
+name: External consumers
 
-# The guard that matters. The kit's own tests pass happily while a renamed prop
-# or a dropped export breaks every app using it — nothing here imports the way
-# a consumer does. This builds the package exactly as it would be published,
-# installs it into each consuming app, and runs that app's full gate.
+# Advisory, not a gate. The apps built on the kit, installed against this
+# commit's tarball and run through their own checks — the real-world signal
+# fixtures/consumer stands in for on every pull request.
 #
-# All three, not one. The kit had been checked against Hibi alone, which meant
-# the only *prerendered* consumer (Kakehashi, whose `build-only` is `vite-ssg
-# build`) and the only consumers that import `tokens.css` were never exercised.
-# A change to the stylesheet contract could ship green.
-#
-# It runs before anything is published, so a break is a red pull request rather
-# than a broken release.
+# It is deliberately not a required check and does not run on pull requests:
+# it depends on other repositories and, for the private one, a token that
+# expires. Whether this kit is releasable is decided by ci.yml alone. A leg
+# that cannot reach its repository says so as a warning and is skipped, so a
+# lapsed token is never mistaken for a regression.
 on:
   push:
     branches: [main]
-  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   pack:
@@ -25,9 +26,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-
       - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -36,28 +35,21 @@ jobs:
       - name: Build and pack
         run: |
           pnpm install --frozen-lockfile
-          pnpm build
-          # A tarball, not a link: this is byte-for-byte what npm would serve,
-          # so the check also covers the files list and the exports map.
+          pnpm build-only
           pnpm pack --pack-destination "$RUNNER_TEMP"
 
-      # Packed once and shared, rather than rebuilt per consumer: three
-      # identical builds would also be three chances to test three tarballs.
-      - name: Upload the tarball
-        uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v5
         with:
           name: kit-tarball
           path: ${{ runner.temp }}/rei-kit-*.tgz
           retention-days: 1
 
   consumer:
-    name: ${{ matrix.app }} builds against this
+    name: ${{ matrix.app }} against this commit
     needs: pack
     runs-on: ubuntu-latest
 
     strategy:
-      # One app breaking must not hide the state of the other two: the whole
-      # point of the matrix is to see which consumers a change reaches.
       fail-fast: false
       matrix:
         include:
@@ -65,63 +57,63 @@ jobs:
             repo: ramazandogna/hibi
           - app: kakei
             repo: ramazandogna/kakei
-          # The repository is not named after the app. Deriving it from the
-          # name would check out a repository that does not exist, and the
-          # failure looks like a missing consumer rather than a typo.
+          # Not named after the app; the only private one.
           - app: kakehashi
             repo: ramazandogna/kakehashi-nihongo
-            # The only private one, and so the only leg that needs the PAT.
             private: true
 
     steps:
-      - name: Download the tarball
+      # The token goes only to the leg that needs it: when it lapsed, passing
+      # it everywhere failed the public checkouts too.
+      - name: Can ${{ matrix.app }} be reached?
+        id: access
+        env:
+          GH_TOKEN: ${{ matrix.private && secrets.CONSUMER_REPO_TOKEN || github.token }}
+        run: |
+          if [ -n "$GH_TOKEN" ] && gh api "repos/${{ matrix.repo }}" --silent; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=${{ matrix.app }} skipped::${{ matrix.repo }} is not reachable (missing or expired CONSUMER_REPO_TOKEN?). Not a rei-kit regression."
+          fi
+
+      - if: steps.access.outputs.ok == 'true'
         uses: actions/download-artifact@v5
         with:
           name: kit-tarball
           path: ${{ runner.temp }}
 
-      # The default GITHUB_TOKEN is scoped to this repository alone, so it can
-      # read the public consumers and not a private one. CONSUMER_REPO_TOKEN is
-      # a fine-grained PAT with read access to the private one.
-      #
-      # It is passed only to the leg that needs it. It used to be passed to
-      # all three, under a comment claiming the public ones would still
-      # report — and they did not: the day the PAT expired, every leg failed
-      # at checkout, including the two repositories anyone can clone without
-      # a token at all. A credential that is wrong is worse than absent, so
-      # it is now only where being absent is the problem.
-      - name: Check out ${{ matrix.app }}
+      - if: steps.access.outputs.ok == 'true'
         uses: actions/checkout@v7
         with:
           repository: ${{ matrix.repo }}
           token: ${{ matrix.private && secrets.CONSUMER_REPO_TOKEN || github.token }}
           path: consumer
 
-      - uses: pnpm/action-setup@v6
+      - if: steps.access.outputs.ok == 'true'
+        uses: pnpm/action-setup@v6
         with:
           package_json_file: consumer/package.json
 
-      - uses: actions/setup-node@v7
+      - if: steps.access.outputs.ok == 'true'
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
-      - name: Install ${{ matrix.app }} against the packed kit
+      - if: steps.access.outputs.ok == 'true'
+        name: Install ${{ matrix.app }} against the packed kit
         working-directory: consumer
         run: |
           pnpm install --no-frozen-lockfile
           pnpm add "file:$(ls "$RUNNER_TEMP"/rei-kit-*.tgz)"
 
-      # Each app's own `check`: format, lint, types, tests, production build.
-      # Kakehashi's build is `vite-ssg build`, so this is also the real
-      # prerender — the one thing `ssr.spec.ts` cannot stand in for, because
-      # jsdom supplies the very `document` a server lacks.
-      - name: ${{ matrix.app }}'s own gate
+      - if: steps.access.outputs.ok == 'true'
+        name: ${{ matrix.app }}'s own gate
         working-directory: consumer
         run: pnpm check
         env:
           VITE_SUPABASE_URL: https://example.supabase.co
-          # Deliberately not JWT-shaped and without an `sb_` prefix: Kakei
-          # refuses a secret key at build time, and a placeholder that classifies
-          # as anything but "unknown" would be testing the wrong thing.
+          # Not JWT-shaped and without an `sb_` prefix: Kakei refuses a secret
+          # key at build time.
           VITE_SUPABASE_ANON_KEY: ci-placeholder
           VITE_SITE_URL: https://example.com

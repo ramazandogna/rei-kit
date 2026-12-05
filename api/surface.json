@@ -1,0 +1,4144 @@
+{
+  "version": "4.7.0",
+  "surface": {
+    "exports": [
+      ".",
+      "./app",
+      "./check",
+      "./materials.css",
+      "./materials/brutal.css",
+      "./materials/glass.css",
+      "./materials/soft.css",
+      "./mobile.css",
+      "./motion",
+      "./motion.css",
+      "./package.json",
+      "./palettes.css",
+      "./pwa",
+      "./shell/mobile.css",
+      "./shell/web.css",
+      "./styles.css",
+      "./supabase",
+      "./tokens.css",
+      "./web",
+      "./web.css"
+    ],
+    "runtime": {
+      ".": {
+        "ActivityGrid": "object",
+        "addDays": "function",
+        "announce": "function",
+        "AnnounceHost": "object",
+        "AppError": "function",
+        "applyMaterial": "function",
+        "applyPalette": "function",
+        "applyTheme": "function",
+        "AvatarStack": "object",
+        "BarChart": "object",
+        "BaseAlert": "object",
+        "BaseAvatar": "object",
+        "BaseBadge": "object",
+        "BaseButton": "object",
+        "BaseCalendar": "object",
+        "BaseCard": "object",
+        "BaseCheckbox": "object",
+        "BaseCheckboxGroup": "object",
+        "BaseChip": "object",
+        "BaseCombobox": "object",
+        "BaseDatePicker": "object",
+        "BaseInput": "object",
+        "BaseKbd": "object",
+        "BaseLink": "object",
+        "BaseListbox": "object",
+        "BaseMenu": "object",
+        "BasePopconfirm": "object",
+        "BasePopover": "object",
+        "BaseRadioGroup": "object",
+        "BaseRating": "object",
+        "BaseSelect": "object",
+        "BaseSeparator": "object",
+        "BaseSheet": "object",
+        "BaseSkeleton": "object",
+        "BaseSlider": "object",
+        "BaseSpinner": "object",
+        "BaseStepper": "object",
+        "BaseSwitch": "object",
+        "BaseTable": "object",
+        "BaseTextarea": "object",
+        "BaseTimeline": "object",
+        "ChatMessage": "object",
+        "ChatThread": "object",
+        "CircularProgress": "object",
+        "CodeBlock": "object",
+        "ColorPicker": "object",
+        "CopyButton": "object",
+        "createI18nRuntime": "function",
+        "DescriptionList": "object",
+        "DonutChart": "object",
+        "downloadJson": "function",
+        "eachDayOfYear": "function",
+        "elementDirection": "function",
+        "EmptyState": "object",
+        "ensureSheetRoot": "function",
+        "ErrorBoundary": "object",
+        "ErrorSummary": "object",
+        "FileDrop": "object",
+        "formatDate": "function",
+        "formatNumber": "function",
+        "FormField": "object",
+        "fromDateKey": "function",
+        "GoogleButton": "object",
+        "horizontalStep": "function",
+        "isApplePortable": "function",
+        "isInstalled": "function",
+        "isMaterial": "function",
+        "isPaletteName": "function",
+        "isThemePreference": "function",
+        "lastNDays": "function",
+        "leadingBlanks": "function",
+        "LineChart": "object",
+        "LocaleLinks": "object",
+        "MATERIALS": "object",
+        "needsIosInstall": "function",
+        "NumberInput": "object",
+        "PageContainer": "object",
+        "PageHeader": "object",
+        "PALETTES": "object",
+        "PasswordInput": "object",
+        "PinInput": "object",
+        "PriceCard": "object",
+        "PricingCard": "object",
+        "ProgressBar": "object",
+        "PromptInput": "object",
+        "readStoredTheme": "function",
+        "registerErrorMapper": "function",
+        "relativeDayLabel": "function",
+        "safeRedirect": "function",
+        "ScrollArea": "object",
+        "SectionHeading": "object",
+        "SegmentedControl": "object",
+        "setFormatLocale": "function",
+        "setMaterialStorageKey": "function",
+        "setPaletteStorageKey": "function",
+        "setThemeStorageKey": "function",
+        "SettingsGroup": "object",
+        "SettingsRow": "object",
+        "SHEET_ROOT_ID": "string",
+        "SkeletonList": "object",
+        "SliderField": "object",
+        "Sparkline": "object",
+        "startOfWeek": "function",
+        "StatCard": "object",
+        "TabBar": "object",
+        "TagsInput": "object",
+        "tapFeedback": "function",
+        "textDirection": "function",
+        "TimePicker": "object",
+        "toAppError": "function",
+        "ToastHost": "object",
+        "toDateKey": "function",
+        "todayKey": "function",
+        "ToggleGroup": "object",
+        "ToneDot": "object",
+        "toRedirectPath": "function",
+        "useAnnounce": "function",
+        "useDebouncedCallback": "function",
+        "useDragScroll": "function",
+        "useMaterial": "function",
+        "useMediaQuery": "function",
+        "useOnline": "function",
+        "usePalette": "function",
+        "useTheme": "function",
+        "useToast": "function",
+        "useToday": "function",
+        "useVisualViewport": "function",
+        "VERSION": "string",
+        "VirtualList": "object"
+      },
+      "./app": {
+        "AuthForm": "object",
+        "AuthShell": "object",
+        "createAuthGuard": "function",
+        "createQueryDefaults": "function",
+        "createRouteAnnouncer": "function",
+        "createTabTransition": "function",
+        "createTitleGuard": "function",
+        "createWriteReport": "function",
+        "FabButton": "object",
+        "fieldErrors": "function",
+        "LocaleSheet": "object",
+        "OfflineBanner": "object",
+        "TabShell": "object",
+        "TourShell": "object",
+        "useThemeSync": "function"
+      },
+      "./web": {
+        "BackToTop": "object",
+        "BaseAccordion": "object",
+        "BaseBreadcrumb": "object",
+        "BaseContextMenu": "object",
+        "BaseDisclosure": "object",
+        "BaseDrawer": "object",
+        "BaseHoverCard": "object",
+        "BaseModal": "object",
+        "BasePagination": "object",
+        "BaseSplitter": "object",
+        "BaseTabs": "object",
+        "BaseToolbar": "object",
+        "BaseTooltip": "object",
+        "BaseTree": "object",
+        "BentoCell": "object",
+        "BentoGrid": "object",
+        "CommandMenu": "object",
+        "DataTable": "object",
+        "Dock": "object",
+        "MegaMenu": "object",
+        "NavLinks": "object",
+        "PageContents": "object",
+        "ResponsiveDialog": "object",
+        "SkipLink": "object",
+        "TransferList": "object"
+      },
+      "./pwa": {
+        "InstallPrompt": "object",
+        "InstallSettings": "object",
+        "UpdatePrompt": "object",
+        "useInstall": "function",
+        "useSnooze": "function",
+        "watchInstallability": "function"
+      },
+      "./motion": {
+        "AnimatedBeam": "object",
+        "BaseMarquee": "object",
+        "BaseReveal": "object",
+        "BorderBeam": "object",
+        "CountUp": "object",
+        "HeroBackdrop": "object",
+        "NumberTicker": "object",
+        "SpotlightCard": "object",
+        "TextRotate": "object",
+        "TextShimmer": "object",
+        "TiltCard": "object",
+        "TypeWriter": "object"
+      },
+      "./check": {
+        "checkStyling": "function"
+      },
+      "./supabase": {
+        "AUTH_ERROR_CODES": "object",
+        "createSupabaseClient": "function",
+        "setRememberMe": "function",
+        "toAuthMessageKey": "function"
+      }
+    },
+    "types": {
+      ".": [
+        "ActivityGrid",
+        "AnnounceHost",
+        "AnnounceOptions",
+        "AppError",
+        "AppErrorKind",
+        "AvatarStack",
+        "BarChart",
+        "BaseAlert",
+        "BaseAvatar",
+        "BaseBadge",
+        "BaseButton",
+        "BaseCalendar",
+        "BaseCard",
+        "BaseCheckbox",
+        "BaseCheckboxGroup",
+        "BaseChip",
+        "BaseCombobox",
+        "BaseDatePicker",
+        "BaseInput",
+        "BaseKbd",
+        "BaseLink",
+        "BaseListbox",
+        "BaseMenu",
+        "BasePopconfirm",
+        "BasePopover",
+        "BaseRadioGroup",
+        "BaseRating",
+        "BaseSelect",
+        "BaseSeparator",
+        "BaseSheet",
+        "BaseSkeleton",
+        "BaseSlider",
+        "BaseSpinner",
+        "BaseStepper",
+        "BaseSwitch",
+        "BaseTable",
+        "BaseTextarea",
+        "BaseTimeline",
+        "ChatMessage",
+        "ChatThread",
+        "CheckboxOption",
+        "CircularProgress",
+        "CodeBlock",
+        "ColorPicker",
+        "ColorSwatch",
+        "Column",
+        "ComboboxOption",
+        "CopyButton",
+        "DatePreset",
+        "DateRange",
+        "DayLabels",
+        "DescriptionItem",
+        "DescriptionList",
+        "DonutChart",
+        "EmptyState",
+        "ErrorBoundary",
+        "ErrorMapper",
+        "ErrorSummary",
+        "FileDrop",
+        "FormField",
+        "GoogleButton",
+        "I18nRuntimeOptions",
+        "LineChart",
+        "ListboxOption",
+        "LocaleLinks",
+        "LocalePreference",
+        "MATERIALS",
+        "Material",
+        "NumberInput",
+        "PALETTES",
+        "PageContainer",
+        "PageHeader",
+        "Palette",
+        "PaletteName",
+        "PaletteRoles",
+        "PasswordInput",
+        "PinInput",
+        "PopoverTriggerProps",
+        "PriceCard",
+        "PricingCard",
+        "ProgressBar",
+        "PromptInput",
+        "QueryValue",
+        "SHEET_ROOT_ID",
+        "ScrollArea",
+        "SectionHeading",
+        "SegmentedControl",
+        "SettingsGroup",
+        "SettingsRow",
+        "SkeletonList",
+        "SliderField",
+        "Sparkline",
+        "StatCard",
+        "StepperStep",
+        "TabBar",
+        "TabItem",
+        "TagsInput",
+        "TextDirection",
+        "ThemePreference",
+        "TimePicker",
+        "TimelineEvent",
+        "Toast",
+        "ToastAction",
+        "ToastHost",
+        "ToastOptions",
+        "ToastTone",
+        "ToggleGroup",
+        "Tone",
+        "ToneDot",
+        "VERSION",
+        "VirtualList",
+        "VisualViewportRect",
+        "WeekStart",
+        "addDays",
+        "announce",
+        "applyMaterial",
+        "applyPalette",
+        "applyTheme",
+        "createI18nRuntime",
+        "downloadJson",
+        "eachDayOfYear",
+        "elementDirection",
+        "ensureSheetRoot",
+        "formatDate",
+        "formatNumber",
+        "fromDateKey",
+        "horizontalStep",
+        "isApplePortable",
+        "isInstalled",
+        "isMaterial",
+        "isPaletteName",
+        "isThemePreference",
+        "lastNDays",
+        "leadingBlanks",
+        "needsIosInstall",
+        "readStoredTheme",
+        "registerErrorMapper",
+        "relativeDayLabel",
+        "safeRedirect",
+        "setFormatLocale",
+        "setMaterialStorageKey",
+        "setPaletteStorageKey",
+        "setThemeStorageKey",
+        "startOfWeek",
+        "tapFeedback",
+        "textDirection",
+        "toAppError",
+        "toDateKey",
+        "toRedirectPath",
+        "todayKey",
+        "useAnnounce",
+        "useDebouncedCallback",
+        "useDragScroll",
+        "useMaterial",
+        "useMediaQuery",
+        "useOnline",
+        "usePalette",
+        "useTheme",
+        "useToast",
+        "useToday",
+        "useVisualViewport"
+      ],
+      "./app": [
+        "AuthForm",
+        "AuthFormLabels",
+        "AuthFormValues",
+        "AuthGuardOptions",
+        "AuthShell",
+        "FabButton",
+        "LocaleSheet",
+        "OfflineBanner",
+        "QueryDefaultsOverrides",
+        "SafeParsable",
+        "SlideDirection",
+        "TabShell",
+        "TourShell",
+        "WriteReport",
+        "WriteReportMessages",
+        "createAuthGuard",
+        "createQueryDefaults",
+        "createRouteAnnouncer",
+        "createTabTransition",
+        "createTitleGuard",
+        "createWriteReport",
+        "fieldErrors",
+        "useThemeSync"
+      ],
+      "./web": [
+        "AccordionItem",
+        "BackToTop",
+        "BaseAccordion",
+        "BaseBreadcrumb",
+        "BaseContextMenu",
+        "BaseDisclosure",
+        "BaseDrawer",
+        "BaseHoverCard",
+        "BaseModal",
+        "BasePagination",
+        "BaseSplitter",
+        "BaseTabs",
+        "BaseToolbar",
+        "BaseTooltip",
+        "BaseTree",
+        "BentoCell",
+        "BentoGrid",
+        "CommandGroup",
+        "CommandItem",
+        "CommandMenu",
+        "ContentsItem",
+        "Crumb",
+        "DataColumn",
+        "DataTable",
+        "Dock",
+        "DockItem",
+        "MegaMenu",
+        "MegaMenuColumn",
+        "MegaMenuItem",
+        "MegaMenuLink",
+        "NavLinkItem",
+        "NavLinks",
+        "PageContents",
+        "ResponsiveDialog",
+        "SkipLink",
+        "TabPanel",
+        "TableSort",
+        "TransferList",
+        "TreeNode"
+      ],
+      "./pwa": [
+        "InstallPrompt",
+        "InstallSettings",
+        "UpdatePrompt",
+        "useInstall",
+        "useSnooze",
+        "watchInstallability"
+      ],
+      "./motion": [
+        "AnimatedBeam",
+        "BaseMarquee",
+        "BaseReveal",
+        "BorderBeam",
+        "CountUp",
+        "HeroBackdrop",
+        "NumberTicker",
+        "SpotlightCard",
+        "TextRotate",
+        "TextShimmer",
+        "TiltCard",
+        "TypeWriter"
+      ],
+      "./check": [
+        "StylingInput",
+        "StylingProblem",
+        "checkStyling"
+      ],
+      "./supabase": [
+        "AUTH_ERROR_CODES",
+        "AuthErrorCode",
+        "AuthMessageKeyOptions",
+        "createSupabaseClient",
+        "setRememberMe",
+        "toAuthMessageKey"
+      ]
+    },
+    "components": {
+      "ActivityGrid": {
+        "props": {
+          "dayLabel": {
+            "required": true,
+            "type": "(key: string) => string"
+          },
+          "days": {
+            "required": true,
+            "type": "readonly string[]"
+          },
+          "isSelectable": {
+            "required": false,
+            "type": "((key: string) => boolean)"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "levelFor": {
+            "required": true,
+            "type": "(key: string) => string"
+          },
+          "startAtEnd": {
+            "required": false,
+            "type": "boolean"
+          },
+          "weekStartsOn": {
+            "required": false,
+            "type": "WeekStart"
+          }
+        },
+        "emits": [
+          "select"
+        ],
+        "slots": []
+      },
+      "AnimatedBeam": {
+        "props": {
+          "container": {
+            "required": false,
+            "type": "Target"
+          },
+          "curvature": {
+            "required": false,
+            "type": "number"
+          },
+          "delay": {
+            "required": false,
+            "type": "number"
+          },
+          "duration": {
+            "required": false,
+            "type": "number"
+          },
+          "from": {
+            "required": false,
+            "type": "Target"
+          },
+          "fromOffset": {
+            "required": false,
+            "type": "{ x: number; y: number }"
+          },
+          "loop": {
+            "required": false,
+            "type": "boolean"
+          },
+          "paused": {
+            "required": false,
+            "type": "boolean"
+          },
+          "reverse": {
+            "required": false,
+            "type": "boolean"
+          },
+          "to": {
+            "required": false,
+            "type": "Target"
+          },
+          "tone": {
+            "required": false,
+            "type": "'primary' | 'accent' | 'positive' | 'warning' | 'negative' | 'ink'"
+          },
+          "toOffset": {
+            "required": false,
+            "type": "{ x: number; y: number }"
+          },
+          "width": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "AnnounceHost": {
+        "props": {},
+        "emits": [],
+        "slots": []
+      },
+      "AuthForm": {
+        "props": {
+          "busy": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "labels": {
+            "required": true,
+            "type": "AuthFormLabels"
+          },
+          "mode": {
+            "required": true,
+            "type": "'signIn' | 'signUp'"
+          },
+          "validate": {
+            "required": false,
+            "type": "((values: AuthFormValues) => Record<string, string> | null)"
+          }
+        },
+        "emits": [
+          "google",
+          "submit",
+          "update:remember"
+        ],
+        "slots": [
+          "foot",
+          "header",
+          "oauth"
+        ]
+      },
+      "AuthShell": {
+        "props": {},
+        "emits": [],
+        "slots": [
+          "brand",
+          "default",
+          "foot"
+        ]
+      },
+      "AvatarStack": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "people": {
+            "required": true,
+            "type": "readonly { name: string; src?: string | undefined }[]"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BackToTop": {
+        "props": {
+          "for": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "threshold": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BarChart": {
+        "props": {
+          "animate": {
+            "required": false,
+            "type": "boolean"
+          },
+          "fill": {
+            "required": false,
+            "type": "((item: T, index: number) => string)"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "series": {
+            "required": true,
+            "type": "readonly T[]"
+          },
+          "valueLabel": {
+            "required": true,
+            "type": "(value: number, item: T) => string"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "value"
+        ]
+      },
+      "BaseAccordion": {
+        "props": {
+          "headingLevel": {
+            "required": false,
+            "type": "2 | 3 | 4"
+          },
+          "items": {
+            "required": true,
+            "type": "readonly AccordionItem<K>[]"
+          },
+          "multiple": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default",
+          "title"
+        ]
+      },
+      "BaseAlert": {
+        "props": {
+          "assertive": {
+            "required": false,
+            "type": "boolean"
+          },
+          "tone": {
+            "required": false,
+            "type": "'info' | 'success' | 'warning' | 'danger'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseAvatar": {
+        "props": {
+          "fallback": {
+            "required": false,
+            "type": "'figure' | 'initials'"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "name": {
+            "required": false,
+            "type": "string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          },
+          "src": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseBadge": {
+        "props": {
+          "tone": {
+            "required": false,
+            "type": "'neutral' | 'primary' | 'success' | 'warning' | 'danger'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseBreadcrumb": {
+        "props": {
+          "items": {
+            "required": true,
+            "type": "readonly Crumb[]"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseButton": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "'button' | 'a' | 'router-link'"
+          },
+          "block": {
+            "required": false,
+            "type": "boolean"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "href": {
+            "required": false,
+            "type": "string"
+          },
+          "icon": {
+            "required": false,
+            "type": "boolean"
+          },
+          "loading": {
+            "required": false,
+            "type": "boolean"
+          },
+          "pill": {
+            "required": false,
+            "type": "boolean"
+          },
+          "pressed": {
+            "required": false,
+            "type": "boolean"
+          },
+          "size": {
+            "required": false,
+            "type": "'xs' | 'sm' | 'md' | 'lg'"
+          },
+          "to": {
+            "required": false,
+            "type": "string | Record<string, unknown>"
+          },
+          "type": {
+            "required": false,
+            "type": "'button' | 'submit'"
+          },
+          "variant": {
+            "required": false,
+            "type": "'primary' | 'secondary' | 'ghost' | 'quiet' | 'destructive' | 'row' | 'danger' | 'positive' | 'warning' | 'accent' | 'link' | 'unstyled'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseCalendar": {
+        "props": {
+          "isDisabled": {
+            "required": false,
+            "type": "((key: string) => boolean)"
+          },
+          "max": {
+            "required": false,
+            "type": "string"
+          },
+          "min": {
+            "required": false,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "M"
+          },
+          "nextLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "previousLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "today": {
+            "required": false,
+            "type": "string"
+          },
+          "weekStartsOn": {
+            "required": false,
+            "type": "WeekStart"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseCard": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "interactive": {
+            "required": false,
+            "type": "boolean"
+          },
+          "padding": {
+            "required": false,
+            "type": "'none' | 'sm' | 'md' | 'lg'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseCheckbox": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "indeterminate": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseCheckboxGroup": {
+        "props": {
+          "columns": {
+            "required": false,
+            "type": "1 | 2"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "legend": {
+            "required": true,
+            "type": "string"
+          },
+          "legendHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly CheckboxOption<V>[]"
+          },
+          "selectAllLabel": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseChip": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "icon": {
+            "required": false,
+            "type": "Component"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "removeLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "selected": {
+            "required": false,
+            "type": "boolean"
+          },
+          "tone": {
+            "required": false,
+            "type": "'neutral' | 'primary' | 'success' | 'warning' | 'danger'"
+          },
+          "variant": {
+            "required": false,
+            "type": "'soft' | 'outline'"
+          }
+        },
+        "emits": [
+          "remove",
+          "select"
+        ],
+        "slots": []
+      },
+      "BaseCombobox": {
+        "props": {
+          "debounce": {
+            "required": false,
+            "type": "number"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "emptyLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "filter": {
+            "required": false,
+            "type": "'local' | 'none'"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "loading": {
+            "required": false,
+            "type": "boolean"
+          },
+          "loadingLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "M"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "Value"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly ComboboxOption<V>[]"
+          },
+          "placeholder": {
+            "required": false,
+            "type": "string"
+          },
+          "removeLabel": {
+            "required": false,
+            "type": "((label: string) => string)"
+          },
+          "rowHeight": {
+            "required": false,
+            "type": "number"
+          },
+          "virtualizeAfter": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "search",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseContextMenu": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default",
+          "items"
+        ]
+      },
+      "BaseDatePicker": {
+        "props": {
+          "clearLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "format": {
+            "required": false,
+            "type": "Intl.DateTimeFormatOptions"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "isDisabled": {
+            "required": false,
+            "type": "((key: string) => boolean)"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "max": {
+            "required": false,
+            "type": "string"
+          },
+          "min": {
+            "required": false,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "M"
+          },
+          "nextLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "placeholder": {
+            "required": false,
+            "type": "string"
+          },
+          "presets": {
+            "required": false,
+            "type": "readonly DatePreset[]"
+          },
+          "previousLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "today": {
+            "required": false,
+            "type": "string"
+          },
+          "weekStartsOn": {
+            "required": false,
+            "type": "WeekStart"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseDisclosure": {
+        "props": {
+          "headingLevel": {
+            "required": false,
+            "type": "2 | 3 | 4"
+          },
+          "title": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "default",
+          "title"
+        ]
+      },
+      "BaseDrawer": {
+        "props": {
+          "closeLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "dismissible": {
+            "required": false,
+            "type": "boolean"
+          },
+          "side": {
+            "required": false,
+            "type": "'start' | 'end' | 'top' | 'bottom'"
+          },
+          "size": {
+            "required": false,
+            "type": "string"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseHoverCard": {
+        "props": {
+          "closeDelay": {
+            "required": false,
+            "type": "number"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "openDelay": {
+            "required": false,
+            "type": "number"
+          },
+          "placement": {
+            "required": false,
+            "type": "'top' | 'bottom'"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "card",
+          "default"
+        ]
+      },
+      "BaseInput": {
+        "props": {
+          "controlClass": {
+            "required": false,
+            "type": "string"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "T"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "type": {
+            "required": false,
+            "type": "'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url' | 'date' | 'time' | 'datetime-local'"
+          },
+          "variant": {
+            "required": false,
+            "type": "'default' | 'unstyled'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "prefix",
+          "suffix"
+        ]
+      },
+      "BaseKbd": {
+        "props": {
+          "joiner": {
+            "required": false,
+            "type": "string"
+          },
+          "keys": {
+            "required": true,
+            "type": "string | readonly string[]"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseLink": {
+        "props": {
+          "external": {
+            "required": false,
+            "type": "boolean"
+          },
+          "href": {
+            "required": false,
+            "type": "string"
+          },
+          "to": {
+            "required": false,
+            "type": "string | Record<string, unknown>"
+          },
+          "tone": {
+            "required": false,
+            "type": "'primary' | 'ink'"
+          },
+          "underline": {
+            "required": false,
+            "type": "'always' | 'hover' | 'none'"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "BaseListbox": {
+        "props": {
+          "height": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "M"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "Value"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly ListboxOption<V>[]"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseMarquee": {
+        "props": {
+          "duration": {
+            "required": false,
+            "type": "number"
+          },
+          "fade": {
+            "required": false,
+            "type": "boolean"
+          },
+          "gap": {
+            "required": false,
+            "type": "string"
+          },
+          "paused": {
+            "required": false,
+            "type": "boolean"
+          },
+          "reverse": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "BaseMenu": {
+        "props": {
+          "align": {
+            "required": false,
+            "type": "'start' | 'end'"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "default",
+          "trigger"
+        ]
+      },
+      "BaseModal": {
+        "props": {
+          "closeLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "dismissible": {
+            "required": false,
+            "type": "boolean"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          },
+          "tone": {
+            "required": false,
+            "type": "'default' | 'alert'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "actions",
+          "default"
+        ]
+      },
+      "BasePagination": {
+        "props": {
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "nextLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "page": {
+            "required": true,
+            "type": "number"
+          },
+          "pages": {
+            "required": true,
+            "type": "number"
+          },
+          "previousLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "siblings": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "change"
+        ],
+        "slots": []
+      },
+      "BasePopconfirm": {
+        "props": {
+          "cancelLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "confirmLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "message": {
+            "required": true,
+            "type": "string"
+          },
+          "title": {
+            "required": false,
+            "type": "string"
+          },
+          "tone": {
+            "required": false,
+            "type": "'danger' | 'primary'"
+          }
+        },
+        "emits": [
+          "cancel",
+          "confirm",
+          "update:modelValue"
+        ],
+        "slots": [
+          "trigger"
+        ]
+      },
+      "BasePopover": {
+        "props": {
+          "align": {
+            "required": false,
+            "type": "'start' | 'center' | 'end'"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "side": {
+            "required": false,
+            "type": "'bottom' | 'top'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "default",
+          "trigger"
+        ]
+      },
+      "BaseRadioGroup": {
+        "props": {
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "legend": {
+            "required": true,
+            "type": "string"
+          },
+          "legendHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "string"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly { value: string; label: string; disabled?: boolean | undefined }[]"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseRating": {
+        "props": {
+          "allowClear": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "readonly": {
+            "required": false,
+            "type": "boolean"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          },
+          "valueLabel": {
+            "required": true,
+            "type": "(value: number, max: number) => string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseReveal": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "delay": {
+            "required": false,
+            "type": "number"
+          },
+          "effect": {
+            "required": false,
+            "type": "'fade' | 'rise' | 'scale'"
+          },
+          "once": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "BaseSelect": {
+        "props": {
+          "controlClass": {
+            "required": false,
+            "type": "string"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly { value: T; label: string; disabled?: boolean | undefined }[]"
+          },
+          "placeholder": {
+            "required": false,
+            "type": "string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "variant": {
+            "required": false,
+            "type": "'default' | 'unstyled'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseSeparator": {
+        "props": {
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "orientation": {
+            "required": false,
+            "type": "'horizontal' | 'vertical'"
+          },
+          "spacing": {
+            "required": false,
+            "type": "'none' | 'sm' | 'md'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseSheet": {
+        "props": {
+          "closeLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "subtitle": {
+            "required": false,
+            "type": "string"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseSkeleton": {
+        "props": {
+          "height": {
+            "required": false,
+            "type": "string"
+          },
+          "shape": {
+            "required": false,
+            "type": "'block' | 'text' | 'circle'"
+          },
+          "width": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseSlider": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "format": {
+            "required": false,
+            "type": "((value: number) => string)"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "min": {
+            "required": false,
+            "type": "number"
+          },
+          "showValue": {
+            "required": false,
+            "type": "boolean"
+          },
+          "step": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseSpinner": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BaseSplitter": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "min": {
+            "required": false,
+            "type": "number"
+          },
+          "orientation": {
+            "required": false,
+            "type": "'horizontal' | 'vertical'"
+          },
+          "step": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "end",
+          "start"
+        ]
+      },
+      "BaseStepper": {
+        "props": {
+          "interactive": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "orientation": {
+            "required": false,
+            "type": "'horizontal' | 'vertical'"
+          },
+          "stateLabels": {
+            "required": false,
+            "type": "{ complete: string; error: string }"
+          },
+          "steps": {
+            "required": true,
+            "type": "readonly StepperStep<K>[]"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseSwitch": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseTable": {
+        "props": {
+          "caption": {
+            "required": true,
+            "type": "string"
+          },
+          "captionHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "columns": {
+            "required": true,
+            "type": "readonly Column<Row>[]"
+          },
+          "rowKey": {
+            "required": false,
+            "type": "(string & keyof Row)"
+          },
+          "rows": {
+            "required": true,
+            "type": "readonly Row[]"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "[key]",
+          "empty"
+        ]
+      },
+      "BaseTabs": {
+        "props": {
+          "items": {
+            "required": true,
+            "type": "readonly TabPanel<K>[]"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "default"
+        ]
+      },
+      "BaseTextarea": {
+        "props": {
+          "controlClass": {
+            "required": false,
+            "type": "string"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "string"
+          },
+          "rows": {
+            "required": false,
+            "type": "number"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "variant": {
+            "required": false,
+            "type": "'default' | 'unstyled'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BaseTimeline": {
+        "props": {
+          "events": {
+            "required": true,
+            "type": "readonly T[]"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "[key]",
+          "default",
+          "marker"
+        ]
+      },
+      "BaseToolbar": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "orientation": {
+            "required": false,
+            "type": "'horizontal' | 'vertical'"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "BaseTooltip": {
+        "props": {
+          "follow": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "offset": {
+            "required": false,
+            "type": "number"
+          },
+          "placement": {
+            "required": false,
+            "type": "'top' | 'bottom'"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "BaseTree": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "M"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "Value"
+          },
+          "nodes": {
+            "required": true,
+            "type": "readonly TreeNode<K>[]"
+          }
+        },
+        "emits": [
+          "update:expanded",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "BentoCell": {
+        "props": {
+          "col": {
+            "required": false,
+            "type": "1 | 2 | 3 | 4"
+          },
+          "description": {
+            "required": false,
+            "type": "string"
+          },
+          "interactive": {
+            "required": false,
+            "type": "boolean"
+          },
+          "row": {
+            "required": false,
+            "type": "1 | 2 | 3"
+          },
+          "title": {
+            "required": false,
+            "type": "string"
+          },
+          "titleLevel": {
+            "required": false,
+            "type": "2 | 3 | 4 | 5 | 6"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BentoGrid": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "'div' | 'ul'"
+          },
+          "columns": {
+            "required": false,
+            "type": "2 | 3 | 4"
+          },
+          "gap": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          },
+          "rowHeight": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "BorderBeam": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "duration": {
+            "required": false,
+            "type": "number"
+          },
+          "from": {
+            "required": false,
+            "type": "'primary' | 'accent' | 'positive' | 'warning' | 'negative' | 'ink'"
+          },
+          "loop": {
+            "required": false,
+            "type": "boolean"
+          },
+          "paused": {
+            "required": false,
+            "type": "boolean"
+          },
+          "radius": {
+            "required": false,
+            "type": "'control' | 'card' | 'shell'"
+          },
+          "reverse": {
+            "required": false,
+            "type": "boolean"
+          },
+          "to": {
+            "required": false,
+            "type": "'primary' | 'accent' | 'positive' | 'warning' | 'negative' | 'ink'"
+          },
+          "width": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "ChatMessage": {
+        "props": {
+          "avatar": {
+            "required": false,
+            "type": "string"
+          },
+          "errorLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "from": {
+            "required": true,
+            "type": "'user' | 'assistant' | 'system'"
+          },
+          "name": {
+            "required": false,
+            "type": "string"
+          },
+          "status": {
+            "required": false,
+            "type": "'sending' | 'sent' | 'error'"
+          },
+          "streaming": {
+            "required": false,
+            "type": "boolean"
+          },
+          "time": {
+            "required": false,
+            "type": "string | Date"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "actions",
+          "default",
+          "meta"
+        ]
+      },
+      "ChatThread": {
+        "props": {
+          "busy": {
+            "required": false,
+            "type": "boolean"
+          },
+          "emptyLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "jumpLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "typingLabel": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default",
+          "empty",
+          "typing"
+        ]
+      },
+      "CircularProgress": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "showValue": {
+            "required": false,
+            "type": "boolean"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          },
+          "tone": {
+            "required": false,
+            "type": "'primary' | 'accent' | 'positive' | 'warning' | 'negative'"
+          },
+          "value": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "CodeBlock": {
+        "props": {
+          "code": {
+            "required": true,
+            "type": "string"
+          },
+          "copiedLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "copyLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "language": {
+            "required": false,
+            "type": "string"
+          },
+          "wrap": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "ColorPicker": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hexLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "modelValue": {
+            "required": true,
+            "type": "string"
+          },
+          "swatches": {
+            "required": false,
+            "type": "readonly ColorSwatch[]"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "CommandMenu": {
+        "props": {
+          "emptyLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "groups": {
+            "required": true,
+            "type": "readonly CommandGroup<Id>[]"
+          },
+          "hotkey": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "placeholder": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "select",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "CopyButton": {
+        "props": {
+          "copiedLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "copyLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "errorLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "text": {
+            "required": true,
+            "type": "string"
+          },
+          "variant": {
+            "required": false,
+            "type": "'default' | 'unstyled'"
+          },
+          "withText": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [
+          "copied",
+          "failed"
+        ],
+        "slots": [
+          "default"
+        ]
+      },
+      "CountUp": {
+        "props": {
+          "duration": {
+            "required": false,
+            "type": "number"
+          },
+          "format": {
+            "required": false,
+            "type": "Intl.NumberFormatOptions"
+          },
+          "from": {
+            "required": false,
+            "type": "number"
+          },
+          "locale": {
+            "required": false,
+            "type": "string"
+          },
+          "value": {
+            "required": true,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "DataTable": {
+        "props": {
+          "caption": {
+            "required": true,
+            "type": "string"
+          },
+          "captionHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "columns": {
+            "required": true,
+            "type": "readonly DataColumn<Row>[]"
+          },
+          "loading": {
+            "required": false,
+            "type": "boolean"
+          },
+          "loadingRows": {
+            "required": false,
+            "type": "number"
+          },
+          "manualSort": {
+            "required": false,
+            "type": "boolean"
+          },
+          "rowKey": {
+            "required": false,
+            "type": "(string & keyof Row)"
+          },
+          "rowLabel": {
+            "required": false,
+            "type": "((row: Row) => string)"
+          },
+          "rows": {
+            "required": true,
+            "type": "readonly Row[]"
+          },
+          "selectAllLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "stickyHeader": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [
+          "update:selected"
+        ],
+        "slots": [
+          "[key]",
+          "empty"
+        ]
+      },
+      "DescriptionList": {
+        "props": {
+          "items": {
+            "required": true,
+            "type": "readonly DescriptionItem[]"
+          },
+          "layout": {
+            "required": false,
+            "type": "'stacked' | 'inline'"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "[key]"
+        ]
+      },
+      "Dock": {
+        "props": {
+          "active": {
+            "required": false,
+            "type": "string"
+          },
+          "distance": {
+            "required": false,
+            "type": "number"
+          },
+          "items": {
+            "required": true,
+            "type": "readonly DockItem[]"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "magnify": {
+            "required": false,
+            "type": "number"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          }
+        },
+        "emits": [
+          "select"
+        ],
+        "slots": [
+          "item"
+        ]
+      },
+      "DonutChart": {
+        "props": {
+          "fill": {
+            "required": true,
+            "type": "(item: T, index: number) => string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "slices": {
+            "required": true,
+            "type": "readonly T[]"
+          },
+          "thickness": {
+            "required": false,
+            "type": "number"
+          },
+          "valueLabel": {
+            "required": true,
+            "type": "(value: number, item: T) => string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "EmptyState": {
+        "props": {
+          "description": {
+            "required": false,
+            "type": "string"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "ErrorBoundary": {
+        "props": {
+          "resetKey": {
+            "required": false,
+            "type": "string | number"
+          }
+        },
+        "emits": [
+          "error"
+        ],
+        "slots": []
+      },
+      "ErrorSummary": {
+        "props": {
+          "errors": {
+            "required": true,
+            "type": "Readonly<Record<string, string>>"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "((field: string) => string)"
+          },
+          "fields": {
+            "required": false,
+            "type": "readonly string[]"
+          },
+          "labelFor": {
+            "required": true,
+            "type": "(field: string) => string"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "FabButton": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "click"
+        ],
+        "slots": [
+          "default"
+        ]
+      },
+      "FileDrop": {
+        "props": {
+          "accept": {
+            "required": false,
+            "type": "string"
+          },
+          "browseLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "maxSize": {
+            "required": false,
+            "type": "number"
+          },
+          "multiple": {
+            "required": false,
+            "type": "boolean"
+          },
+          "removeLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "tooLargeLabel": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "rejected",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "FormField": {
+        "props": {
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "GoogleButton": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "click"
+        ],
+        "slots": []
+      },
+      "HeroBackdrop": {
+        "props": {
+          "animate": {
+            "required": false,
+            "type": "boolean"
+          },
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "fade": {
+            "required": false,
+            "type": "'none' | 'bottom' | 'radial'"
+          },
+          "intensity": {
+            "required": false,
+            "type": "'subtle' | 'bold'"
+          },
+          "loop": {
+            "required": false,
+            "type": "boolean"
+          },
+          "variant": {
+            "required": false,
+            "type": "'auto' | 'dots' | 'grid' | 'aurora' | 'blobs' | 'noise'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "InstallPrompt": {
+        "props": {
+          "action": {
+            "required": true,
+            "type": "string"
+          },
+          "body": {
+            "required": true,
+            "type": "string"
+          },
+          "iosBody": {
+            "required": false,
+            "type": "string"
+          },
+          "iosTitle": {
+            "required": false,
+            "type": "string"
+          },
+          "later": {
+            "required": true,
+            "type": "string"
+          },
+          "open": {
+            "required": false,
+            "type": "boolean"
+          },
+          "snoozeDays": {
+            "required": false,
+            "type": "number"
+          },
+          "storageKey": {
+            "required": true,
+            "type": "string"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "dismiss",
+          "install"
+        ],
+        "slots": []
+      },
+      "InstallSettings": {
+        "props": {
+          "action": {
+            "required": true,
+            "type": "string"
+          },
+          "body": {
+            "required": true,
+            "type": "string"
+          },
+          "installedLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "iosBody": {
+            "required": true,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "state": {
+            "required": false,
+            "type": "'available' | 'ios' | 'installed'"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "LineChart": {
+        "props": {
+          "animate": {
+            "required": false,
+            "type": "boolean"
+          },
+          "area": {
+            "required": false,
+            "type": "boolean"
+          },
+          "curve": {
+            "required": false,
+            "type": "'linear' | 'smooth'"
+          },
+          "grid": {
+            "required": false,
+            "type": "boolean"
+          },
+          "height": {
+            "required": false,
+            "type": "number"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labels": {
+            "required": true,
+            "type": "readonly string[]"
+          },
+          "legend": {
+            "required": false,
+            "type": "boolean"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "min": {
+            "required": false,
+            "type": "number"
+          },
+          "series": {
+            "required": true,
+            "type": "readonly Series[]"
+          },
+          "valueLabel": {
+            "required": false,
+            "type": "((n: number) => string)"
+          }
+        },
+        "emits": [
+          "select"
+        ],
+        "slots": [
+          "tooltip"
+        ]
+      },
+      "LocaleLinks": {
+        "props": {
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "labels": {
+            "required": true,
+            "type": "Record<L, string>"
+          },
+          "locales": {
+            "required": true,
+            "type": "readonly L[]"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "LocaleSheet": {
+        "props": {
+          "closeLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly { value: string; label: string }[]"
+          },
+          "systemLabel": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "MegaMenu": {
+        "props": {
+          "active": {
+            "required": false,
+            "type": "K"
+          },
+          "hoverDelay": {
+            "required": false,
+            "type": "number"
+          },
+          "items": {
+            "required": true,
+            "type": "readonly MegaMenuItem<K>[]"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "openOnHover": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "NavLinks": {
+        "props": {
+          "active": {
+            "required": false,
+            "type": "K"
+          },
+          "items": {
+            "required": true,
+            "type": "readonly NavLinkItem<K>[]"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "NumberInput": {
+        "props": {
+          "decrementLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "incrementLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "min": {
+            "required": false,
+            "type": "number"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "step": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "NumberTicker": {
+        "props": {
+          "format": {
+            "required": false,
+            "type": "Intl.NumberFormatOptions"
+          },
+          "from": {
+            "required": false,
+            "type": "number"
+          },
+          "locale": {
+            "required": false,
+            "type": "string"
+          },
+          "value": {
+            "required": true,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "OfflineBanner": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "offline": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "PageContainer": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "width": {
+            "required": false,
+            "type": "'wide' | 'reading' | 'full'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "PageContents": {
+        "props": {
+          "items": {
+            "required": true,
+            "type": "readonly ContentsItem[]"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "'rail' | 'button'"
+          },
+          "offset": {
+            "required": false,
+            "type": "number"
+          },
+          "opens": {
+            "required": false,
+            "type": "'start' | 'end'"
+          }
+        },
+        "emits": [
+          "change"
+        ],
+        "slots": []
+      },
+      "PageHeader": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "'h1' | 'h2' | 'h3' | 'p'"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "PasswordInput": {
+        "props": {
+          "controlClass": {
+            "required": false,
+            "type": "string"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "modelValue": {
+            "required": false,
+            "type": "string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "toggleLabel": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "toggle",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "PinInput": {
+        "props": {
+          "cellLabel": {
+            "required": true,
+            "type": "(position: number, total: number) => string"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "length": {
+            "required": false,
+            "type": "number"
+          },
+          "mask": {
+            "required": false,
+            "type": "boolean"
+          },
+          "type": {
+            "required": false,
+            "type": "'numeric' | 'alphanumeric'"
+          }
+        },
+        "emits": [
+          "complete",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "PriceCard": {
+        "props": {
+          "badge": {
+            "required": false,
+            "type": "string"
+          },
+          "chip": {
+            "required": false,
+            "type": "string"
+          },
+          "features": {
+            "required": true,
+            "type": "readonly string[]"
+          },
+          "lead": {
+            "required": false,
+            "type": "string"
+          },
+          "name": {
+            "required": true,
+            "type": "string"
+          },
+          "note": {
+            "required": false,
+            "type": "string"
+          },
+          "period": {
+            "required": false,
+            "type": "string"
+          },
+          "price": {
+            "required": true,
+            "type": "string"
+          },
+          "recommended": {
+            "required": false,
+            "type": "boolean"
+          },
+          "tone": {
+            "required": false,
+            "type": "'neutral' | 'warm' | 'cool'"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "PricingCard": {
+        "props": {
+          "currency": {
+            "required": false,
+            "type": "string"
+          },
+          "headingLevel": {
+            "required": false,
+            "type": "2 | 3 | 4 | 5"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "locale": {
+            "required": false,
+            "type": "string"
+          },
+          "periodLabels": {
+            "required": false,
+            "type": "Record<Period, string>"
+          },
+          "perLabels": {
+            "required": false,
+            "type": "Record<Period, string>"
+          },
+          "plans": {
+            "required": true,
+            "type": "readonly Plan[]"
+          },
+          "saveLabel": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "select",
+          "update:period"
+        ],
+        "slots": [
+          "footer",
+          "plan"
+        ]
+      },
+      "ProgressBar": {
+        "props": {
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md' | 'lg'"
+          },
+          "value": {
+            "required": true,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "PromptInput": {
+        "props": {
+          "busy": {
+            "required": false,
+            "type": "boolean"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "keyHint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "maxLength": {
+            "required": false,
+            "type": "number"
+          },
+          "maxRows": {
+            "required": false,
+            "type": "number"
+          },
+          "placeholder": {
+            "required": false,
+            "type": "string"
+          },
+          "stopLabel": {
+            "required": false,
+            "type": "string"
+          },
+          "submitLabel": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "stop",
+          "submit",
+          "update:modelValue"
+        ],
+        "slots": [
+          "actions",
+          "leading"
+        ]
+      },
+      "ResponsiveDialog": {
+        "props": {
+          "breakpoint": {
+            "required": false,
+            "type": "string"
+          },
+          "closeLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "dismissible": {
+            "required": false,
+            "type": "boolean"
+          },
+          "subtitle": {
+            "required": false,
+            "type": "string"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          },
+          "tone": {
+            "required": false,
+            "type": "'default' | 'alert'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": [
+          "actions",
+          "default"
+        ]
+      },
+      "ScrollArea": {
+        "props": {
+          "axis": {
+            "required": false,
+            "type": "'x' | 'y' | 'both'"
+          },
+          "drag": {
+            "required": false,
+            "type": "boolean"
+          },
+          "fade": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "scrollbar": {
+            "required": false,
+            "type": "'auto' | 'hidden'"
+          }
+        },
+        "emits": [
+          "scroll"
+        ],
+        "slots": [
+          "default"
+        ]
+      },
+      "SectionHeading": {
+        "props": {
+          "count": {
+            "required": false,
+            "type": "number"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "tone": {
+            "required": true,
+            "type": "Tone"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "SegmentedControl": {
+        "props": {
+          "options": {
+            "required": true,
+            "type": "readonly { value: T; label: string }[]"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "SettingsGroup": {
+        "props": {
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "SettingsRow": {
+        "props": {
+          "description": {
+            "required": false,
+            "type": "string"
+          },
+          "icon": {
+            "required": false,
+            "type": "Component"
+          },
+          "interactive": {
+            "required": false,
+            "type": "boolean"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "stacked": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [
+          "click"
+        ],
+        "slots": []
+      },
+      "SkeletonList": {
+        "props": {
+          "label": {
+            "required": false,
+            "type": "string"
+          },
+          "rowHeight": {
+            "required": false,
+            "type": "string"
+          },
+          "rows": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "SkipLink": {
+        "props": {
+          "for": {
+            "required": true,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "SliderField": {
+        "props": {
+          "decrementLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "format": {
+            "required": false,
+            "type": "((value: number) => string)"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "incrementLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "min": {
+            "required": false,
+            "type": "number"
+          },
+          "step": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "Sparkline": {
+        "props": {
+          "area": {
+            "required": false,
+            "type": "boolean"
+          },
+          "height": {
+            "required": false,
+            "type": "number"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "min": {
+            "required": false,
+            "type": "number"
+          },
+          "showLast": {
+            "required": false,
+            "type": "boolean"
+          },
+          "strokeWidth": {
+            "required": false,
+            "type": "number"
+          },
+          "tone": {
+            "required": false,
+            "type": "Tone"
+          },
+          "valueLabel": {
+            "required": false,
+            "type": "((n: number) => string)"
+          },
+          "values": {
+            "required": true,
+            "type": "readonly number[]"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "SpotlightCard": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "border": {
+            "required": false,
+            "type": "boolean"
+          },
+          "intensity": {
+            "required": false,
+            "type": "number"
+          },
+          "padding": {
+            "required": false,
+            "type": "'none' | 'sm' | 'md' | 'lg'"
+          },
+          "size": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "StatCard": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "trend": {
+            "required": false,
+            "type": "'up' | 'down' | 'flat' | null"
+          },
+          "value": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "TabBar": {
+        "props": {
+          "active": {
+            "required": false,
+            "type": "K"
+          },
+          "items": {
+            "required": true,
+            "type": "readonly TabItem<K>[]"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "TabShell": {
+        "props": {},
+        "emits": [],
+        "slots": [
+          "aside",
+          "chrome",
+          "default"
+        ]
+      },
+      "TagsInput": {
+        "props": {
+          "allowDuplicates": {
+            "required": false,
+            "type": "boolean"
+          },
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "placeholder": {
+            "required": false,
+            "type": "string"
+          },
+          "removeLabel": {
+            "required": true,
+            "type": "(tag: string) => string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "TextRotate": {
+        "props": {
+          "interval": {
+            "required": false,
+            "type": "number"
+          },
+          "paused": {
+            "required": false,
+            "type": "boolean"
+          },
+          "words": {
+            "required": true,
+            "type": "readonly string[]"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "TextShimmer": {
+        "props": {
+          "duration": {
+            "required": false,
+            "type": "number"
+          },
+          "paused": {
+            "required": false,
+            "type": "boolean"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      },
+      "TiltCard": {
+        "props": {
+          "as": {
+            "required": false,
+            "type": "string"
+          },
+          "glare": {
+            "required": false,
+            "type": "boolean"
+          },
+          "max": {
+            "required": false,
+            "type": "number"
+          },
+          "perspective": {
+            "required": false,
+            "type": "number"
+          },
+          "scale": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "TimePicker": {
+        "props": {
+          "disabled": {
+            "required": false,
+            "type": "boolean"
+          },
+          "error": {
+            "required": false,
+            "type": "string"
+          },
+          "fieldId": {
+            "required": false,
+            "type": "string"
+          },
+          "hint": {
+            "required": false,
+            "type": "string"
+          },
+          "hoursLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "labelHidden": {
+            "required": false,
+            "type": "boolean"
+          },
+          "max": {
+            "required": false,
+            "type": "string"
+          },
+          "min": {
+            "required": false,
+            "type": "string"
+          },
+          "minutesLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "placeholder": {
+            "required": false,
+            "type": "string"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          },
+          "step": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "ToastHost": {
+        "props": {
+          "bottom": {
+            "required": false,
+            "type": "boolean"
+          },
+          "closeLabel": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "ToggleGroup": {
+        "props": {
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "mode": {
+            "required": false,
+            "type": "M"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly { value: V /** Visible text — or, with an icon and `iconOnly`, the accessible name. */ label: string icon?: Component | undefined /** Show the icon alone. The label becomes the button's accessible name. */ iconOnly?: boolean | undefined disabled?: boolean | undefined }[]"
+          },
+          "required": {
+            "required": false,
+            "type": "boolean"
+          },
+          "size": {
+            "required": false,
+            "type": "'sm' | 'md'"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "ToneDot": {
+        "props": {
+          "fill": {
+            "required": true,
+            "type": "string"
+          },
+          "label": {
+            "required": false,
+            "type": "string"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "TourShell": {
+        "props": {
+          "backLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "dialogLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "index": {
+            "required": true,
+            "type": "number"
+          },
+          "lastLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "nextLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "skipLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "stepLabel": {
+            "required": true,
+            "type": "(position: number) => string"
+          },
+          "teleportTo": {
+            "required": false,
+            "type": "string"
+          },
+          "total": {
+            "required": true,
+            "type": "number"
+          }
+        },
+        "emits": [
+          "back",
+          "dismiss",
+          "goTo",
+          "next",
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "TransferList": {
+        "props": {
+          "addLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "availableLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "chosenLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "height": {
+            "required": false,
+            "type": "string"
+          },
+          "options": {
+            "required": true,
+            "type": "readonly ListboxOption<V>[]"
+          },
+          "removeLabel": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "update:modelValue"
+        ],
+        "slots": []
+      },
+      "TypeWriter": {
+        "props": {
+          "cursor": {
+            "required": false,
+            "type": "boolean"
+          },
+          "deleteSpeed": {
+            "required": false,
+            "type": "number"
+          },
+          "hold": {
+            "required": false,
+            "type": "number"
+          },
+          "loop": {
+            "required": false,
+            "type": "boolean"
+          },
+          "paused": {
+            "required": false,
+            "type": "boolean"
+          },
+          "speed": {
+            "required": false,
+            "type": "number"
+          },
+          "text": {
+            "required": true,
+            "type": "string | readonly string[]"
+          }
+        },
+        "emits": [],
+        "slots": []
+      },
+      "UpdatePrompt": {
+        "props": {
+          "action": {
+            "required": true,
+            "type": "string"
+          },
+          "body": {
+            "required": true,
+            "type": "string"
+          },
+          "dismissLabel": {
+            "required": true,
+            "type": "string"
+          },
+          "open": {
+            "required": true,
+            "type": "boolean"
+          },
+          "title": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "emits": [
+          "dismiss",
+          "update"
+        ],
+        "slots": []
+      },
+      "VirtualList": {
+        "props": {
+          "items": {
+            "required": true,
+            "type": "readonly T[]"
+          },
+          "label": {
+            "required": true,
+            "type": "string"
+          },
+          "rowHeight": {
+            "required": true,
+            "type": "number"
+          },
+          "scrollbar": {
+            "required": false,
+            "type": "'auto' | 'hidden'"
+          },
+          "virtualizeAfter": {
+            "required": false,
+            "type": "number"
+          }
+        },
+        "emits": [],
+        "slots": [
+          "default"
+        ]
+      }
+    },
+    "tokens": [
+      "--canvas-backdrop",
+      "--color-accent",
+      "--color-canvas",
+      "--color-hair",
+      "--color-ink",
+      "--color-ink-soft",
+      "--color-muted",
+      "--color-negative",
+      "--color-on-accent",
+      "--color-on-negative",
+      "--color-on-positive",
+      "--color-on-primary",
+      "--color-on-warning",
+      "--color-positive",
+      "--color-primary",
+      "--color-surface",
+      "--color-warning",
+      "--control-border-width",
+      "--control-opacity",
+      "--duration-base",
+      "--duration-fast",
+      "--duration-slow",
+      "--duration-slower",
+      "--ease-sheet",
+      "--ease-standard",
+      "--font-sans",
+      "--measure-page",
+      "--measure-reading",
+      "--press-offset",
+      "--press-scale",
+      "--radius-card",
+      "--radius-cell",
+      "--radius-control",
+      "--radius-pill",
+      "--radius-shell",
+      "--shadow-card",
+      "--shadow-color",
+      "--shadow-control",
+      "--shadow-control-pressed",
+      "--shadow-overlay",
+      "--shadow-raised",
+      "--surface-backdrop",
+      "--surface-border-color",
+      "--surface-border-width",
+      "--surface-opacity"
+    ]
+  }
+}

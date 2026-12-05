@@ -45,10 +45,17 @@
      icon tile inside a card — which is Tailwind's own 12px and not this
      kit's. It meant an app setting `--radius-card: 0` got square cards with
      rounded tiles inside them, and nothing said why. A test now fails on a
-     raw radius utility for that reason. `rounded-full` stays allowed: a
-     pill is a shape, not a size, and it has to survive every radius an app
-     picks.
+     raw radius utility for that reason. `rounded-full` stays allowed for a
+     true circle — a dot, a radio, an avatar, a spinner — which is a shape,
+     not a size, and has to survive every radius an app picks.
+
+     `--radius-pill` is the fifth: a control drawn as a pill (a floating
+     button, a chip, a close button). It is round here and square under
+     brutal, which sets it to 0. Before it was declared here, a component
+     that read it without a fallback got an invalid value and drew square
+     corners in every material.
      --------------------------------------------------------------------- */
+  --radius-pill: 9999px;
   --radius-cell: 3px;
   --radius-control: 12px;
   --radius-card: 16px;

@@ -66,7 +66,7 @@ function press() {
   height: 3rem;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding-inline-start: 1rem;
   padding-inline-end: 1.25rem;
   color: var(--color-on-primary);

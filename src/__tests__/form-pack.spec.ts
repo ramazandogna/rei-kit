@@ -354,10 +354,10 @@ describe('the shapes a button has to be able to take', () => {
     const act = mount(BaseButton, { props: { pill: true, size: 'xs' } })
     const dismiss = mount(BaseButton, { props: { pill: true, size: 'xs', variant: 'ghost' } })
 
-    expect(act.classes()).toContain('rounded-full')
+    expect(act.classes()).toContain('rounded-pill')
     expect(act.classes()).toContain('h-8')
     expect(act.classes()).toContain('text-xs')
-    expect(dismiss.classes()).toContain('rounded-full')
+    expect(dismiss.classes()).toContain('rounded-pill')
   })
 
   it('keeps the card corner when nothing asks otherwise', () => {
@@ -628,7 +628,7 @@ describe('the shapes the apps were painting by hand', () => {
     // `rounded-full px-3 py-1.5 text-xs` box. That is this, exactly.
     const chip = mount(BaseButton, { props: { variant: 'secondary', pill: true, size: 'xs' } })
 
-    expect(chip.classes()).toContain('rounded-full')
+    expect(chip.classes()).toContain('rounded-pill')
     expect(chip.classes()).toContain('text-xs')
     // A control surface since 1.1.0, so the material decides its fill and edge.
     expect(chip.classes()).toContain('control')

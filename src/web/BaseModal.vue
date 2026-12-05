@@ -164,7 +164,7 @@ const { onKeydown } = useDialogShell(open, panel, {
   flex-shrink: 0;
   width: 2rem;
   height: 2rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   color: var(--color-ink-soft);
   transition: background-color var(--duration-fast);
 }

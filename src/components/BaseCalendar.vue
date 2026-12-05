@@ -378,7 +378,7 @@ watch(
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   color: var(--color-ink);
   transition: background-color var(--duration-fast) var(--ease-standard);
 }

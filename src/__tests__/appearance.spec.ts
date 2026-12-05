@@ -86,9 +86,9 @@ describe('no component carries a colour of its own', () => {
    * `--radius-card: 0` and got square cards holding rounded tiles, with no
    * way to find out why.
    *
-   * `rounded-full` is allowed and is not an exception: a pill is a shape
-   * rather than a size, and it has to stay a pill at every radius an app
-   * chooses.
+   * `rounded-full` is allowed and is not an exception: a circle is a shape
+   * rather than a size. A control drawn as a pill takes `rounded-pill`
+   * (`--radius-pill`), which a material may square off, as brutal does.
    */
   /*
    * A surface is painted with a surface utility, not with its parts.
@@ -146,7 +146,7 @@ describe('no component carries a colour of its own', () => {
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/^\s*\/\/.*$/gm, '')
 
-    const ROLES = ['cell', 'control', 'card', 'shell', 'full', 'none']
+    const ROLES = ['cell', 'control', 'card', 'shell', 'pill', 'full', 'none']
     /* An arbitrary value is read whole, brackets and all, so that one built
        from a token — `rounded-t-[calc(var(--radius-shell)-2px)]`, which is a
        sheet nesting inside the shell it sits in — passes, while the `28px`
@@ -459,5 +459,26 @@ describe('motion', () => {
     expect(read('src/styles/tokens.css')).toMatch(
       /prefers-reduced-motion: reduce[\s\S]*--duration-fast: 0ms/,
     )
+  })
+})
+
+describe('every radius a component reads is declared', () => {
+  /* `--radius-pill` was set only by brutal. BackToTop and PageContents read
+     it with no fallback, so in every other material the value was invalid
+     and their pills drew square. A role nobody declares fails silently. */
+  it('declares each `--radius-*` used in src in tokens.css', () => {
+    const tokens = read('src/styles/tokens.css')
+    const declared = new Set([...tokens.matchAll(/(--radius-[\w-]+)\s*:/g)].map((m) => m[1]))
+    const source = (dir: string): string[] =>
+      readdirSync(dir, { recursive: true, encoding: 'utf8' })
+        .filter((f) => /\.(vue|css|ts)$/.test(f) && !f.includes('__tests__'))
+        .map((f) => read(`${dir}/${f}`))
+    const used = new Set(
+      source('src').flatMap((code) =>
+        [...code.matchAll(/var\((--radius-[\w-]+)/g)].map((m) => m[1]),
+      ),
+    )
+
+    expect([...used].filter((name) => !declared.has(name))).toEqual([])
   })
 })

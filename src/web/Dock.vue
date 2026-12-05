@@ -267,7 +267,7 @@ function activate(item: DockItem) {
   width: 4px;
   height: 4px;
   margin-inline-start: -2px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--color-primary);
 }
 

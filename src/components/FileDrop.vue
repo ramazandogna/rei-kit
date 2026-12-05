@@ -192,7 +192,7 @@ const count = computed(() => model.value.length)
 
 .rk-drop-browse {
   margin-top: 0.25rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--color-muted);
   padding: 0.25rem 0.75rem;
   font-size: 0.8125rem;
@@ -237,7 +237,7 @@ const count = computed(() => model.value.length)
   height: 1.5rem;
   flex-shrink: 0;
   place-items: center;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   color: var(--color-ink-soft);
 }
 

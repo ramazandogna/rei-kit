@@ -248,7 +248,7 @@ function clear() {
   height: 1.375rem;
   flex-shrink: 0;
   place-items: center;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   color: var(--color-ink-soft);
 }
 

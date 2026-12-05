@@ -287,7 +287,7 @@ const shell = computed(() => {
 const radius = computed(() => {
   if (variant === 'unstyled') return ''
   if (variant === 'link') return 'rounded-cell'
-  return pill ? 'rounded-full' : 'rounded-card'
+  return pill ? 'rounded-pill' : 'rounded-card'
 })
 
 /** Anything that is not a `<button>` cannot be `disabled`; it has to be told. */

@@ -43,7 +43,7 @@ const shown = computed(() => (offline === undefined ? !isOnline.value : offline)
   width: 100%;
   max-width: 360px;
   transform: translateX(-50%);
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 0.5rem 1rem;
   text-align: center;
   font-size: 0.75rem;

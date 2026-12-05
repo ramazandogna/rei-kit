@@ -520,7 +520,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--color-muted);
   padding: 0.125rem 0.25rem 0.125rem 0.5rem;
   font-size: 0.8125rem;
@@ -532,7 +532,7 @@ onBeforeUnmount(() => {
   width: 1.125rem;
   height: 1.125rem;
   place-items: center;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   color: var(--color-ink-soft);
   line-height: 1;
 }

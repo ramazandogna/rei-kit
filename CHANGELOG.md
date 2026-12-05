@@ -5,6 +5,39 @@ minor adds, a patch fixes, and neither changes what a component renders for
 the same input. A breaking change waits for a major and arrives with its
 reason here.
 
+## Unreleased
+
+**Fixes found by using the parts the way an app does, and a fifth radius role.**
+
+- **`--radius-pill`** and `rounded-pill` — a pill-shaped control (a floating
+  button, a chip, a tab pill, a close button) was drawn with `rounded-full`,
+  which no theme could reach: `brutal` squared every card and left the pills
+  round. Pill controls now read the new role; `brutal` sets it to 0.
+  `rounded-full` stays for things that are circles at every theme. A test
+  fails when a component reads a radius the tokens do not declare.
+- **Modal surfaces** (`BaseModal` and `BaseDrawer` through the shared dialog
+  shell, and `BaseSheet`) mounted already open now lock the page and take focus;
+  before, one behind a `v-if` looked open and behaved like a div. The scroll
+  lock is counted and gives back the app's own `overflow`, so a dialog over
+  a dialog no longer unlocks the page when the top one closes, and an open
+  and a close in the same tick no longer leave the page inert.
+- **Focus returns** to what opened `CommandMenu` and `TourShell`.
+- `CommandMenu` keeps a valid highlighted command when its list shrinks;
+  `BaseTree` the same for rows collapsed from outside.
+- `PageContents` leaves no document listener or timer behind when it
+  unmounts while open.
+- `Dock` moves its tab stop to the first item correctly.
+- `BaseSplitter` ignores a drag while it has no size (it wrote `NaN`).
+- `DataTable` sorts `Date` and boolean columns by value, not by their text.
+- `TransferList` never adds a value twice.
+- `useSnooze` treats a stored value that is not a date as no snooze.
+- `AuthForm` locks its fields, not only its button, while `busy`.
+- `BaseDrawer`, `BaseSheet` and `TourShell` default `v-model` to `false`,
+  like `BaseModal`, instead of requiring it.
+- `BackToTop`, `PageContents` and the charts read no layout while mounting.
+
+Every fix has a test that fails without it.
+
 ## 4.6.0 — 2026-12-05
 
 **Three parts for long pages: where you are, and the way back.**

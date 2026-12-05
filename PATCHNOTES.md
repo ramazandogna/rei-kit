@@ -67,6 +67,27 @@ without.
 
 ---
 
+## Unreleased
+
+**Fixes for dialogs, focus and lists, and pills that follow the theme.**
+
+What you gain:
+
+- A dialog, drawer or sheet that mounts already open now behaves like one:
+  page locked, focus inside. Nested dialogs keep the page locked until the
+  last one closes, and your own `body` overflow is restored.
+- Focus goes back to the trigger after `CommandMenu` and `TourShell` close.
+- Fixes in `CommandMenu`, `BaseTree`, `Dock`, `PageContents`,
+  `BaseSplitter`, `DataTable` (dates and booleans sort correctly),
+  `TransferList`, `useSnooze` and `AuthForm` (`busy` locks the fields).
+- `v-model` on `BaseDrawer`, `BaseSheet` and `TourShell` is optional.
+- `--radius-pill` / `rounded-pill` for pill-shaped controls of your own.
+
+What you have to do: nothing. One visible change: under `brutal`, pill
+controls (chips, the floating button, tab pills, close buttons) are now
+square like everything else in that material. To keep them round there, set
+`--radius-pill: 9999px` on `[data-material='brutal']`.
+
 ## 4.6.0
 
 **Three new components for long pages.**

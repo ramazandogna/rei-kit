@@ -1,0 +1,751 @@
+/* The Prism hero. Plain CSS (not scoped): the card inside each layer is a
+   child component, and the timeline is one table of absolute delays. */
+
+.prism {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  gap: 40px;
+  min-height: min(92svh, 58rem);
+  padding-block: 40px 72px;
+}
+.prism-bg {
+  position: absolute !important;
+  inset: -56px calc(50% - 50vw) 0;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (min-width: 64rem) {
+  .prism {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* ---- the bands: four materials as full-height diagonal slabs ---- */
+@property --bt1 {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 52%;
+}
+@property --bt2 {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 68%;
+}
+@property --bt3 {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 84%;
+}
+@property --bb1 {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 46%;
+}
+@property --bb2 {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 62%;
+}
+@property --bb3 {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 78%;
+}
+.prism-bands {
+  position: absolute;
+  inset: -56px calc(50% - 50vw) 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.prism-bands.is-auto {
+  transition:
+    --bt1 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --bt2 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --bt3 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --bb1 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --bb2 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --bb3 1400ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.prism-band {
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink);
+}
+.prism-band[data-i='0'] {
+  clip-path: polygon(-2% 0, var(--bt1) 0, var(--bb1) 100%, -2% 100%);
+}
+.prism-band[data-i='1'] {
+  clip-path: polygon(var(--bt1) 0, var(--bt2) 0, var(--bb2) 100%, var(--bb1) 100%);
+}
+.prism-band[data-i='2'] {
+  clip-path: polygon(var(--bt2) 0, var(--bt3) 0, var(--bb3) 100%, var(--bb2) 100%);
+}
+.prism-band[data-i='3'] {
+  clip-path: polygon(var(--bt3) 0, 102% 0, 102% 100%, var(--bb3) 100%);
+}
+@media (max-width: 63.99rem) {
+  .prism-bands {
+    display: none;
+  }
+}
+
+/* ---- copy ---- */
+.prism-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.prism-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-hair);
+  background: var(--color-surface);
+  font-size: var(--site-text-sm);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-control);
+}
+.prism-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+}
+.prism-pill-key {
+  color: var(--color-ink-soft);
+}
+.prism-pill-val {
+  display: inline-block;
+  min-width: 1ch;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.prism-title {
+  font-size: clamp(3rem, 7.4vw, 6rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.prism-title span {
+  display: block;
+  padding-bottom: 0.08em;
+  color: var(--color-primary);
+  background: linear-gradient(100deg, var(--color-primary) 10%, var(--color-accent) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.prism-sub {
+  max-width: 36ch;
+  font-size: var(--site-text-lg);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.prism-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.prism-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-control);
+  padding: 4px 4px 4px 16px;
+  font-family: var(--site-mono);
+  font-size: var(--site-text-sm);
+}
+.prism-link {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-primary);
+  border-radius: var(--radius-control);
+}
+.prism-hint {
+  font-size: var(--site-text-xs);
+  color: var(--color-ink-soft);
+}
+@media (hover: none) {
+  .prism-hint {
+    display: none;
+  }
+}
+
+/* ---- stage ---- */
+.prism-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+.prism-stage {
+  --s1: 25%;
+  --s2: 50%;
+  --s3: 75%;
+  position: relative;
+  display: grid;
+  width: min(100%, 36rem);
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  touch-action: pan-y;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-ink) 10%, transparent),
+    0 50px 90px -30px color-mix(in oklab, var(--color-ink) 55%, transparent);
+}
+.prism-stage.is-auto {
+  transition:
+    --s1 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --s2 1400ms cubic-bezier(0.65, 0, 0.35, 1),
+    --s3 1400ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.prism-wrap {
+  position: relative;
+}
+.prism-play {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: max(12px, calc((100% - 36rem) / 2 + 12px));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-hair);
+}
+.prism-play span:first-child {
+  font-size: 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism-play {
+    display: none;
+  }
+}
+.prism-stage.is-reset {
+  transition:
+    --s1 var(--site-dur-3) var(--site-ease-emph),
+    --s2 var(--site-dur-3) var(--site-ease-emph),
+    --s3 var(--site-dur-3) var(--site-ease-emph);
+}
+.prism-band[data-material='quiet'] {
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      color-mix(in oklab, var(--color-primary) 22%, transparent),
+      transparent 42%
+    ),
+    var(--color-canvas);
+}
+.prism-layer {
+  grid-area: 1 / 1;
+  padding: clamp(18px, 4vw, 36px);
+  color: var(--color-ink);
+  /* The same two shapes behind every strip, rendered the way each material
+     would: soft light for quiet, saturated colour for glass to blur, hard
+     printed discs for brutal, a pillowy tint for soft. */
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      color-mix(in oklab, var(--color-primary) 38%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 86%,
+      color-mix(in oklab, var(--color-accent) 34%, transparent),
+      transparent 46%
+    ),
+    var(--color-canvas);
+}
+.prism-layer[data-material='glass'],
+.prism-band[data-material='glass'] {
+  background:
+    radial-gradient(circle at 18% 12%, var(--color-primary), transparent 40%),
+    radial-gradient(circle at 88% 86%, var(--color-accent), transparent 44%),
+    radial-gradient(
+      circle at 70% 30%,
+      color-mix(in oklab, var(--color-positive) 70%, transparent),
+      transparent 30%
+    ),
+    var(--color-canvas);
+}
+.prism-layer[data-material='brutal'],
+.prism-band[data-material='brutal'] {
+  background:
+    radial-gradient(circle at 18% 12%, var(--color-primary) 0 22%, transparent 22.3%),
+    radial-gradient(circle at 88% 86%, var(--color-accent) 0 20%, transparent 20.3%),
+    radial-gradient(color-mix(in oklab, var(--color-ink) 22%, transparent) 1px, transparent 1.5px) 0
+      0 / 14px 14px,
+    var(--color-canvas);
+}
+.prism-layer[data-material='soft'],
+.prism-band[data-material='soft'] {
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      color-mix(in oklab, var(--color-primary) 22%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 88% 86%,
+      color-mix(in oklab, var(--color-accent) 22%, transparent),
+      transparent 55%
+    ),
+    color-mix(in oklab, var(--color-primary) 6%, var(--color-canvas));
+}
+.prism-layer[data-i='0'] {
+  clip-path: polygon(
+    0 0,
+    calc(var(--s1) + var(--skc, 60px)) 0,
+    calc(var(--s1) - var(--skc, 60px)) 100%,
+    0 100%
+  );
+}
+.prism-layer[data-i='1'] {
+  clip-path: polygon(
+    calc(var(--s1) + var(--skc, 60px)) 0,
+    calc(var(--s2) + var(--skc, 60px)) 0,
+    calc(var(--s2) - var(--skc, 60px)) 100%,
+    calc(var(--s1) - var(--skc, 60px)) 100%
+  );
+}
+.prism-layer[data-i='2'] {
+  clip-path: polygon(
+    calc(var(--s2) + var(--skc, 60px)) 0,
+    calc(var(--s3) + var(--skc, 60px)) 0,
+    calc(var(--s3) - var(--skc, 60px)) 100%,
+    calc(var(--s2) - var(--skc, 60px)) 100%
+  );
+}
+.prism-layer[data-i='3'] {
+  clip-path: polygon(
+    calc(var(--s3) + var(--skc, 60px)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--s3) - var(--skc, 60px)) 100%
+  );
+}
+.prism-seam {
+  position: absolute;
+  left: var(--sn);
+  width: 1px;
+  top: -12%;
+  bottom: -12%;
+  translate: -50% 0;
+  rotate: 12.4deg;
+  background: var(--color-primary);
+  cursor: col-resize;
+  transform-origin: 50% 50%;
+  z-index: 2;
+}
+.prism-seam[data-n='1'] {
+  --sn: var(--s1);
+}
+.prism-seam[data-n='2'] {
+  --sn: var(--s2);
+}
+.prism-seam[data-n='3'] {
+  --sn: var(--s3);
+}
+.prism-seam::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+}
+.prism-seam::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-canvas);
+}
+.prism-seam:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.prism-seam.is-drag::after {
+  scale: 1.35;
+}
+
+/* ---- labels ---- */
+.prism-labels {
+  position: relative;
+  width: min(100%, 34rem);
+  height: 36px;
+  --s1: 25%;
+  --s2: 50%;
+  --s3: 75%;
+}
+.prism-labels button {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  min-height: 36px;
+  border: 1px solid var(--color-hair);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
+  opacity: 1;
+  padding: 0 14px;
+  font-family: var(--site-mono);
+  font-size: var(--site-text-xs);
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+.prism-labels button:hover {
+  color: var(--color-ink);
+  border-color: var(--color-primary);
+}
+.prism-labels button[aria-pressed='true'] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.prism-labels button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.prism-labels button:nth-child(1) {
+  left: calc(var(--s1) / 2);
+}
+.prism-labels button:nth-child(2) {
+  left: calc((var(--s1) + var(--s2)) / 2);
+}
+.prism-labels button:nth-child(3) {
+  left: calc((var(--s2) + var(--s3)) / 2);
+}
+.prism-labels button:nth-child(4) {
+  left: calc((100% + var(--s3)) / 2);
+}
+
+.prism-ring {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+}
+.prism-ring button {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 18%, transparent);
+  transition: scale var(--site-dur-1) var(--site-ease-out);
+}
+.prism-ring button:hover {
+  scale: 1.2;
+}
+.prism-ring button[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--color-canvas),
+    0 0 0 4px var(--color-primary);
+}
+.prism-ring button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.prism-num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- PrismCard ---- */
+.pc {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pc-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pc-tile {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius-cell);
+}
+.pc-tile b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pc-tile span {
+  font-size: var(--site-text-sm);
+  color: var(--color-ink-soft);
+}
+.pc-main {
+  flex: 1;
+}
+.pc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pc-hi {
+  font-weight: 600;
+}
+.pc-sub {
+  font-size: var(--site-text-sm);
+  color: var(--color-ink-soft);
+}
+.pc-stat {
+  display: grid;
+  gap: 4px;
+}
+.pc-stat-label {
+  font-size: var(--site-text-sm);
+  color: var(--color-ink-soft);
+}
+.pc-stat-value {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.pc-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: var(--site-text-sm);
+  color: var(--color-ink-soft);
+}
+.pc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ================= Timeline: plays once, at mount =================
+   t = 0 is when .prism mounts. All delays absolute, fill `both`. */
+.prism:not(.prism--rest) .prism-seam {
+  animation: prism-draw 400ms var(--site-ease-emph) both;
+}
+.prism:not(.prism--rest) .prism-seam[data-n='1'] {
+  animation-delay: 150ms;
+}
+.prism:not(.prism--rest) .prism-seam[data-n='2'] {
+  animation-delay: 210ms;
+}
+.prism:not(.prism--rest) .prism-seam[data-n='3'] {
+  animation-delay: 270ms;
+}
+.prism:not(.prism--rest) .prism-layer[data-i='0'] {
+  animation: prism-l0 1ms steps(1) 1150ms both;
+}
+.prism:not(.prism--rest) .prism-layer[data-i='1'] {
+  animation: prism-fade 600ms var(--site-ease-out) 550ms both;
+}
+.prism:not(.prism--rest) .prism-layer[data-i='2'] {
+  animation: prism-snap-in 1ms steps(1) 700ms both;
+}
+.prism:not(.prism--rest) .prism-layer[data-i='2'] .pc-wrap {
+  animation: prism-press 150ms steps(1) 700ms both;
+}
+.prism:not(.prism--rest) .prism-layer[data-i='3'] {
+  animation: prism-soft 450ms var(--site-ease-soft) 800ms both;
+}
+.prism:not(.prism--rest) .prism-labels button {
+  animation: prism-rise 250ms var(--site-ease-out) both;
+}
+.prism:not(.prism--rest) .prism-labels button:nth-child(1) {
+  animation-delay: 350ms;
+}
+.prism:not(.prism--rest) .prism-labels button:nth-child(2) {
+  animation-delay: 410ms;
+}
+.prism:not(.prism--rest) .prism-labels button:nth-child(3) {
+  animation-delay: 470ms;
+}
+.prism:not(.prism--rest) .prism-labels button:nth-child(4) {
+  animation-delay: 530ms;
+}
+.prism:not(.prism--rest) .prism-hint {
+  animation: prism-fadein 300ms var(--site-ease-out) 2400ms both;
+}
+.prism:not(.prism--rest) .prism-ring {
+  animation: prism-fadein 300ms var(--site-ease-out) 700ms both;
+}
+.prism:not(.prism--rest) .prism-bands {
+  animation: prism-fadein 700ms var(--site-ease-out) 100ms both;
+}
+
+@keyframes prism-draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes prism-l0 {
+  from {
+    clip-path: inset(0);
+  }
+}
+@keyframes prism-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes prism-snap-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes prism-press {
+  from {
+    translate: calc(var(--press-offset, 4px) * -1) calc(var(--press-offset, 4px) * -1);
+  }
+}
+@keyframes prism-soft {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@keyframes prism-rise {
+  from {
+    opacity: 0;
+    translate: -50% 6px;
+  }
+}
+@keyframes prism-fadein {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ================= Mobile: card above the copy, H1 over its edge ================= */
+@media (max-width: 39.99rem) {
+  .prism {
+    gap: 16px;
+    padding-top: 12px;
+    min-height: 0;
+  }
+  .prism-wrap {
+    display: contents;
+  }
+  .prism-labels {
+    order: 0;
+    height: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .prism-stage {
+    order: 1;
+    width: 100%;
+    max-height: 46svh;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent);
+    mask-image: linear-gradient(#000 72%, transparent);
+    box-shadow: none;
+  }
+  .prism-copy {
+    order: 2;
+    position: relative;
+    z-index: 2;
+    margin-top: -48px;
+  }
+  .prism-ring {
+    order: 3;
+  }
+  .prism-play {
+    order: 1;
+    top: 64px;
+    right: 12px;
+  }
+  .prism-layer[data-i='0'] {
+    clip-path: inset(0 0 calc(100% - var(--s1)) 0);
+  }
+  .prism-layer[data-i='1'] {
+    clip-path: inset(var(--s1) 0 calc(100% - var(--s2)) 0);
+  }
+  .prism-layer[data-i='2'] {
+    clip-path: inset(var(--s2) 0 calc(100% - var(--s3)) 0);
+  }
+  .prism-layer[data-i='3'] {
+    clip-path: inset(var(--s3) 0 0 0);
+  }
+  .prism-seam {
+    top: var(--sn);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+    translate: 0 -50%;
+    rotate: none;
+    cursor: row-resize;
+    transform-origin: left;
+  }
+  [dir='rtl'] .prism-seam {
+    transform-origin: right;
+  }
+  .prism-seam::before {
+    inset: -12px 0;
+  }
+  .prism:not(.prism--rest) .prism-seam {
+    animation-name: prism-draw-h;
+  }
+  .prism-labels button,
+  .prism-labels button:nth-child(n) {
+    position: static;
+    translate: none;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+  }
+  @keyframes prism-rise {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  .prism-hint {
+    display: none;
+  }
+}
+@keyframes prism-draw-h {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism *,
+  .prism *::after {
+    animation: none !important;
+  }
+  .prism-stage.is-reset {
+    transition: none;
+  }
+}

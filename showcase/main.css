@@ -179,3 +179,361 @@ body {
     display: none;
   }
 }
+
+/* The real page arrives over the boot stage, which is the same colour as the
+   canvas, so the change is an opacity ramp and nothing moves. */
+@keyframes app-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Once the app is up, the document behind it follows the palette too. The
+   boot rules in index.html (fixed colours) only cover the time before mount. */
+html.js,
+html.js body,
+html body {
+  background-color: var(--color-canvas);
+}
+
+#app > .canvas {
+  animation: app-in 250ms ease-out both;
+}
+
+/* The palette reaches the page itself: two soft pools of its own primary and
+   accent over a canvas leaned toward the primary, under the material's own
+   backdrop (glass still has something to blur). */
+#app > .canvas {
+  background-color: color-mix(in oklab, var(--color-primary) 5%, var(--color-canvas));
+  background-image:
+    radial-gradient(
+      70rem 38rem at 92% -6%,
+      color-mix(in oklab, var(--color-primary) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60rem 40rem at -8% 38%,
+      color-mix(in oklab, var(--color-accent) 12%, transparent),
+      transparent 70%
+    ),
+    var(--canvas-backdrop, none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app > .canvas {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Site motion, the Seam, type and layout. Showcase only: the kit's published
+   duration and easing tokens are untouched.
+   ========================================================================== */
+:root {
+  --site-dur-1: 120ms;
+  --site-dur-2: 200ms;
+  --site-dur-3: 320ms;
+  --site-dur-4: 560ms;
+  --site-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --site-ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+  --site-ease-soft: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --site-text-xs: 0.8125rem;
+  --site-text-sm: 0.875rem;
+  --site-text-base: 1rem;
+  --site-text-lg: 1.25rem;
+  --site-text-h3: 1.5625rem;
+  --site-text-h2: 1.9375rem;
+  --site-text-h1: 2.4375rem;
+  --site-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --site-page: 76rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --site-dur-1: 0ms;
+    --site-dur-2: 0ms;
+    --site-dur-3: 0ms;
+    --site-dur-4: 0ms;
+  }
+}
+
+/* Per-material personality: quiet fades, glass fades and blurs, brutal snaps,
+   soft overshoots a little. */
+:root[data-material='brutal'] {
+  --site-ease-out: steps(1, end);
+  --site-ease-emph: steps(1, end);
+}
+:root[data-material='soft'] {
+  --site-ease-out: var(--site-ease-soft);
+}
+
+@keyframes seam-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes seam-in-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes seam-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes seam-line {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes vt-circle {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
+  }
+}
+
+.seam-local {
+  animation: seam-in var(--site-dur-3) var(--site-ease-emph) both;
+}
+[dir='rtl'] .seam-local {
+  animation-name: seam-in-rtl;
+}
+.seam-up {
+  animation: seam-up var(--site-dur-3) var(--site-ease-emph) both;
+}
+.seam-line {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-primary);
+  pointer-events: none;
+  z-index: 60;
+  animation: seam-line var(--site-dur-3) var(--site-ease-emph) both;
+}
+[dir='rtl'] .seam-line {
+  animation-direction: reverse;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+/* Route change: the new page is wiped in along the Seam while the old one
+   recedes a step under it. Both are snapshots, so this is clip-path and
+   opacity on two composited layers, nothing re-lays out. 320 ms. */
+:root[data-vt='seam']::view-transition-new(root) {
+  animation: seam-in var(--site-dur-3) var(--site-ease-emph) both;
+}
+:root[data-vt='seam']::view-transition-old(root) {
+  animation: seam-recede var(--site-dur-3) var(--site-ease-out) both;
+}
+@keyframes seam-recede {
+  to {
+    opacity: 0.6;
+  }
+}
+:root[data-vt='seam'][dir='rtl']::view-transition-new(root) {
+  animation-name: seam-in-rtl;
+}
+:root[data-vt='circle']::view-transition-new(root) {
+  animation: vt-circle var(--site-dur-4) var(--site-ease-emph) both;
+}
+::view-transition-group(site-header),
+::view-transition-group(site-dock) {
+  animation-duration: 0s;
+}
+::view-transition-group(page-title),
+::view-transition-group(stage) {
+  animation-duration: var(--site-dur-3);
+  animation-timing-function: var(--site-ease-emph);
+}
+
+/* Without the View Transitions API the route still arrives on the Seam's
+   timing: each page root (RouterView is keyed by path) fades up 8 px once.
+   Transform and opacity only; zero under reduced motion via the tokens. */
+@supports not (view-transition-name: none) {
+  .site-main > * {
+    animation: page-in var(--site-dur-2) var(--site-ease-out) both;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* Below-the-fold home sections. `content-visibility: auto` skips their
+   layout and paint until they are near the viewport, which also stops the
+   repaint-driven loops inside them (BorderBeam's conic angle, AnimatedBeam's
+   dash offset) while they are off screen. The `auto` intrinsic size keeps
+   the last rendered height, so the scrollbar does not jump back. */
+.home-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+@media (min-width: 40rem) {
+  .home-defer {
+    contain-intrinsic-size: auto 780px;
+  }
+}
+
+/* Scroll reveal, driven by the compositor where scroll timelines exist: no
+   observer, no listener, nothing to clean up. Elsewhere it is simply shown. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-defer > * {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* Every page's one h1 morphs into the next page's h1 during a route change,
+   the same shared element the component page already names. */
+.site-main h1.site-h1 {
+  view-transition-name: page-title;
+}
+
+/* ---- Page frame ---- */
+.site-page {
+  width: 100%;
+  max-width: var(--site-page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 64rem) {
+  .site-page {
+    padding-inline: 1.5rem;
+  }
+}
+.site-main {
+  padding-bottom: 6rem;
+  min-height: 70dvh;
+}
+/* Phones: the tab bar is fixed to the bottom edge, so nothing may end under it. */
+@media (max-width: 39.99rem) {
+  .site-main {
+    padding-bottom: calc(5rem + 56px + env(safe-area-inset-bottom));
+  }
+}
+.site-h1 {
+  font-size: var(--site-text-h1);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+.site-h2 {
+  font-size: var(--site-text-h2);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.site-h3 {
+  font-size: var(--site-text-h3);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.site-lead {
+  font-size: var(--site-text-lg);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  max-width: 60ch;
+}
+.site-eyebrow {
+  font-family: var(--site-mono);
+  font-size: var(--site-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+}
+.site-mono {
+  font-family: var(--site-mono);
+}
+.site-section {
+  padding-block: 4rem;
+}
+@media (min-width: 40rem) {
+  .site-section {
+    padding-block: 6rem;
+  }
+}
+@media (min-width: 64rem) {
+  .site-section {
+    padding-block: 8rem;
+  }
+}
+
+/* Prism hero registrations: registered so the seams interpolate and the
+   count-up can animate an integer. Without @property support the final
+   value simply shows. */
+@property --s1 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 25%;
+}
+@property --s2 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --s3 {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 75%;
+}
+@property --k {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 48;
+}
+@property --h {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 200;
+}
+@counter-style pad3 {
+  system: extends decimal;
+  pad: 3 '0';
+}
+:root {
+  --site-text-display: clamp(48px, 7vw, 104px);
+}

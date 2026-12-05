@@ -1,21 +1,52 @@
-# rei-kit
+<h1 align="center">rei-kit</h1>
 
-**One kit. Every look.** An accessible **Vue 3 + Tailwind 4 component
-library**: 123 components for Vue 3 and Tailwind CSS 4.
-Change the **material** with one attribute and the **palette** with another —
-every component follows, and none of them knows your brand.
+<h3 align="center">Change one attribute. Every surface follows.</h3>
 
-[![npm](https://img.shields.io/npm/v/rei-kit?color=%23227c70&label=npm)](https://www.npmjs.com/package/rei-kit)
-[![license](https://img.shields.io/npm/l/rei-kit?color=%23227c70)](https://github.com/ramazandogna/rei-kit/blob/main/LICENSE)
-[![types](https://img.shields.io/npm/types/rei-kit?color=%23227c70)](https://www.npmjs.com/package/rei-kit)
-[![showcase](https://img.shields.io/badge/showcase-live-%23227c70)](https://rei-kit.vercel.app/)
+<p align="center">
+  123 accessible Vue 3 components for Tailwind CSS 4.<br>
+  Four materials, ten WCAG-checked palettes and dark mode, from the same markup.
+</p>
 
-**[Try every material and palette live →](https://rei-kit.vercel.app/)**
+<p align="center">
+  🌐 <a href="https://rei-kit.vercel.app/"><b>rei-kit.vercel.app</b></a> ·
+  <a href="https://rei-kit.vercel.app/docs/">Docs</a> ·
+  <a href="https://rei-kit.vercel.app/components/">Components</a> ·
+  <a href="https://rei-kit.vercel.app/themes/">Themes</a> ·
+  <a href="https://www.npmjs.com/package/rei-kit">npm</a>
+</p>
 
-[![The same card in four materials and four palettes](https://raw.githubusercontent.com/ramazandogna/rei-kit/main/docs/public/og.png)](https://rei-kit.vercel.app/)
+<p align="center">
+  <a href="https://www.npmjs.com/package/rei-kit"><img src="https://img.shields.io/npm/v/rei-kit?color=%2326667f&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/rei-kit"><img src="https://img.shields.io/npm/dm/rei-kit?color=%2326667f" alt="npm downloads"></a>
+  <a href="https://github.com/ramazandogna/rei-kit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ramazandogna/rei-kit/ci.yml?label=ci" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/rei-kit"><img src="https://img.shields.io/npm/types/rei-kit?color=%2326667f" alt="TypeScript types included"></a>
+  <a href="https://github.com/ramazandogna/rei-kit/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/rei-kit?color=%2326667f" alt="MIT licence"></a>
+  <a href="https://github.com/ramazandogna/rei-kit/stargazers"><img src="https://img.shields.io/github/stars/ramazandogna/rei-kit?style=social" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <a href="https://rei-kit.vercel.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/home-dark.webp">
+      <img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/home-light.webp" alt="The rei-kit home page: one card cut into four materials — quiet, glass, brutal and soft — under the headline 'Change one attribute. Every surface follows.'" width="880">
+    </picture>
+  </a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="200"><h2>123</h2><b>Components</b><br><sub>six entry points, every one tree-shakeable</sub></td>
+    <td align="center" width="200"><h2>4 × 10 × 2</h2><b>Looks</b><br><sub>materials × palettes × light and dark</sub></td>
+    <td align="center" width="200"><h2>1.3 KB</h2><b>A button</b><br><sub>JavaScript, gzip; no runtime dependencies</sub></td>
+    <td align="center" width="200"><h2>2.8×</h2><b>Smaller</b><br><sub>at ten components than the next of five Vue kits</sub></td>
+  </tr>
+</table>
+
+| 🚀 [Install](#install) | ⚡ [Why rei-kit](#why-rei-kit) | 📏 [Size, measured](#small-and-measured) | 🖼️ [Screenshots](#screenshots) | 📖 [Docs](https://rei-kit.vercel.app/docs/) | 💬 [Feedback](#feedback) |
+| ---------------------- | ------------------------------ | ---------------------------------------- | ------------------------------ | ------------------------------------------- | ------------------------ |
 
 ```sh
-pnpm add rei-kit
+pnpm add rei-kit          # or: npm install rei-kit · yarn add rei-kit
 ```
 
 ```html
@@ -30,16 +61,23 @@ That line is the whole redesign. Three axes, each changed on its own:
 | **Palette**  | 10 built in — Nord, Dracula, Catppuccin, Solarized, Gruvbox, Tokyo Night, Rosé Pine, Rei, Sakura, Matcha |
 | **Mode**     | light and dark, every palette measured against WCAG AA in both                                           |
 
-零 — *rei*, zero: the layer everything else starts from.
+零 — _rei_, zero: the layer everything else starts from.
 
-**Stable.** 4.x is a published API: no export is removed, no prop renamed and
-no component's output changed for the same input outside a major version.
-Every release is packed as a real tarball, installed into three applications
-and run through each one's own test suite before it ships.
-[Changelog](https://github.com/ramazandogna/rei-kit/blob/main/CHANGELOG.md) ·
-[Roadmap](https://github.com/ramazandogna/rei-kit/blob/main/ROADMAP.md)
+## Why rei-kit
 
-### Is it for you?
+**Sharp as a razor. Light as a feather.** A component library is worth
+choosing for two things: how little it costs to load, and how far it bends to
+your design. Every claim below is a number or a file you can open.
+
+|                       | rei-kit                                                       | A typical Vue kit                                   |
+| --------------------- | ------------------------------------------------------------- | --------------------------------------------------- |
+| **Restyling**         | Three attributes: material, palette, mode                     | One theme object, everything changes together       |
+| **Size at ten parts** | **36.8 KB**, flat stylesheet                                  | 104 to 195 KB, styles inside the JavaScript         |
+| **Your brand**        | Eleven role tokens; no hex value inside any component, tested | Override variables per component                    |
+| **Accessibility**     | axe on every example, opened and closed; RTL keys tested      | Usually claimed, rarely tested past the first state |
+| **Your language**     | No built-in strings: every visible text is a prop             | English defaults that ship silently                 |
+| **AI assistants**     | JSDoc on every prop, `llms.txt`, a sample per component       | Docs site only                                      |
+| **Dependencies**      | None at runtime                                               | Several                                             |
 
 **Reach for this** when you are already on Tailwind 4 and want your own
 utilities and the kit to share one token layer; when the people using your app
@@ -50,16 +88,14 @@ matters.
 
 **Reach for something else** when you need a data grid with pivots and frozen
 columns, a charting library, a Nuxt module, or a Vue 2 / Tailwind 3 target.
-Those are not on the roadmap.
 
 **Unlike shadcn-vue**, components arrive as a dependency rather than copied
 into your repository, so a fix reaches you as a patch release. The escape
 hatch is a token set on one element, not a fork of the component.
 
 **In Nuxt**, it is a plain Vue dependency: import from `rei-kit` as usual and
-add the stylesheet to your CSS. There is no module, and the components are
-SSR-safe — `ssr.spec.ts` renders every one of them on a server, and one of the
-three apps that run on this kit prerenders every page it has.
+add the stylesheet to your CSS. The components are SSR-safe — `ssr.spec.ts`
+renders every one of them on a server.
 
 |                        |                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------ |
@@ -70,131 +106,61 @@ three apps that run on this kit prerenders every page it has.
 | **`rei-kit/motion`**   | Numbers that count and roll, words that rotate and type, content that arrives  |
 | **`rei-kit/supabase`** | An optional Supabase entry — auth errors, a remember-me client                 |
 
-Three apps run on it and no two resemble each other. Every component is typed,
-tested, themed by role rather than by colour, and carries the reasoning for its
-own awkward decisions in the source.
+**Stable.** 4.x is a published API: no export is removed, no prop renamed and
+no component's output changed for the same input outside a major version.
+Every release is packed as a real tarball, installed into three applications
+and run through each one's own test suite before it ships
+([changelog](./CHANGELOG.md)).
 
-## What is different here
+### One component can leave the system without forking it
 
-Four things, and each one is a number or a file you can open rather than an
-adjective.
+Set the token on that element. `[--radius-card:0px]` squares one card,
+`[--spacing:0.35rem]` tightens one, `[--surface-shadow:var(--shadow-raised)]`
+lifts one. A class cannot do this — `class="rounded-[2px]"` against the kit's
+`rounded-card` silently renders at 16px, because two utilities of equal
+specificity are resolved by Tailwind's output order rather than by you.
 
-### 1. Three axes, not one theme
+### Every claim is a test that fails
 
-Most kits give you a theme: change it and everything changes together.
-This one separates **what a surface is made of** from **what colour it is**
-from **light or dark** — 4 materials × 10 palettes × 2 modes, each switched
-by its own attribute, and a product may hand any of the three to its own
-users. There is no hex value inside a component, and a test fails if one
-appears. That is what lets a phone journal, a phone ledger and a wide
-course site share one kit and look nothing alike.
+| The check                      | What it catches that nothing else does                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **`direction-styles.spec.ts`** | A property that picks a side — `padding-left` where `padding-inline-start` was meant. It found 61 on its first run.                    |
+| **`direction-keys.spec.ts`**   | Presses ArrowLeft in a right-to-left document and asserts it went _forward_. Ten components were walking backwards through themselves. |
+| **`examples-axe.spec.ts`**     | axe on all 123 usage examples, **and again with each one opened** — a menu, a dialog, a combobox list is where the ARIA lives.         |
+| **`focus.spec.ts`**            | A control without a focus ring. It compiles, renders and passes every other check.                                                     |
+| **`public-api.spec.ts`**       | Names every runtime export of all six entries, so removing one fails loudly.                                                           |
+| **`appearance.spec.ts`**       | A hex value, a `text-white` on a filled role, or a radius the tokens do not declare — none of them follows a palette or a material.    |
+| **`docs-catalogue.spec.ts`**   | A component with no usage sample, description or behaviour test; a size, count or chart in this README that the code did not produce.  |
+| **`consumer.yml`**             | Packs the real tarball, installs it into three apps and runs each one's whole gate.                                                    |
+| **`pnpm size`**                | Six budgets. The build fails when one grows past its line.                                                                             |
 
-One component can leave the system without forking it: set the token on that
-element. `[--radius-card:0px]` squares one card, `[--spacing:0.35rem]`
-tightens one, `[--surface-shadow:var(--shadow-raised)]` lifts one. A class
-cannot do this — `class="rounded-[2px]"` against the kit's `rounded-card`
-silently renders at 16px, because two utilities of equal specificity are
-resolved by Tailwind's output order rather than by you. The showcase
-demonstrates both, including the one that does not work.
+**2,180 tests across 81 files**, and every guard added is verified by being
+broken first.
 
-### 2. The smallest of six, measured, with the trade stated
+### Built to standards
 
-At ten components — a real screen — **31.7 KB against 104 to 195** for the
-five kits measured beside it. The gap is not the total, it is the slope:
-seven components past the first three cost this kit 5 KB and cost them 60 to
-125, because the stylesheet here is flat and theirs is inside the JavaScript.
-The tables are in [Small, and measured](#small-and-measured), the script is
-in `bench/`, and it says what it does not measure.
-
-### 3. Every claim is a test that fails
-
-This is the part that is hard to see from outside and is most of the work.
-The kit does not assert that it is accessible or stable; it has checks that
-go red, and several of them exist nowhere else:
-
-| The check                        | What it catches that nothing else does                                                                                                                                                                                                      |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`direction-styles.spec.ts`**   | One case per file, reading each stylesheet for a property that picks a side — `padding-left` where `padding-inline-start` was meant — and for a one-sided gradient with no right-to-left counterpart. It found 61 on its first run.          |
-| **`direction-keys.spec.ts`**     | One case per control, pressing **ArrowLeft in a right-to-left document** and asserting it went *forward*. Ten components were walking backwards through themselves. It type-checks, it renders, it passes axe, and only an Arabic reader sees it. |
-| **`examples-axe.spec.ts`**       | axe on all 123 usage examples, **and again with each one opened** — a menu, a dialog, a combobox list is exactly where the ARIA lives and where a closed-state audit says nothing.                                                           |
-| **`focus.spec.ts`**              | Reads every component for a focus ring. A missing one compiles, renders and passes every other check.                                                                                                                                       |
-| **`public-api.spec.ts`**         | Names every runtime export of all six entries. A kit compiles fine without an export nothing inside it calls.                                                                                                                               |
-| **`type-surface.ts`**            | Re-exports every published type and is type-checked twice, because a test cannot see types — they are gone by the time one runs.                                                                                                            |
-| **`docs-catalogue.spec.ts`** | Fails if a component has no usage sample, no description, or no behaviour test. The documentation cannot fall behind the package.                                                                                     |
-| **`appearance.spec.ts`**         | One case per component for a hex value, and one for a `text-white` on a filled role — neither is a colour a palette can follow, and white on the kit's own warning measures 2.3:1. Plus a frozen `shadow-card` where the runtime token was meant, and a `cubic-bezier` pasted in where a material's easing should reach. |
-| **`consumer.yml`**               | Packs the real tarball, installs it into all three apps and runs each one's whole gate. The only check that imports the package the way an app does.                                                                                         |
-| **`pnpm size`**                  | Six budgets. The build fails when one grows past its line, and raising it has to say why in the commit.                                                                                                                                     |
-
-**2,178 tests across 81 files**, and every guard added is verified by being
-broken first — the commit says what failed when it was removed. That habit
-is what found the two cases in `anchored-panel.spec.ts` that were passing
-with the feature deleted, and the comment in `BasePopover` that had
-described the wrong behaviour since the day it was written.
-
-### 4. The kit has no language of its own
-
-Every visible string is a required prop. A component with an English
-default would ship English into an app that has none, and it would do it
-silently. That is also why `PasswordInput` asks for one label rather than
-four, and why `ActivityGrid` takes `levelFor` instead of deciding whether
-four of something is a lot.
-
-### What is deliberately not here
-
-No `create-rei-app`, no Nuxt module, no base library underneath — the
-primitives are ours, so there is no second project's roadmap between a bug
-and its fix. No icons of its own, no copy, and no chart library — `BarChart`
-and `DonutChart` draw a series and a composition, and an app that needs axes,
-time scales or stacking reaches for something built for that. And no claim that has
-not been measured: contrast and focus order still need a real browser, and
-until that exists this file says so rather than implying otherwise.
-
-## Why it exists
-
-**The kit distributes decisions, not a look.** Three apps run on it and no two
-resemble each other: a phone journal, a phone ledger, and a wide Japanese
-course site. None of them forked it, because there is not a single hex value
-inside a component. Colours are named for the role they play, and an app
-rebrands by redefining eleven values.
-
-That is the whole trick, and everything else follows from it.
-
-### What gets to be in here
-
-**This is a kit. It is built for the ecosystem, not for the apps that happen to
-exist today.**
-
-A part belongs here if it is a piece of user interface at all — a button, a
-field, a toast, a modal, a shell. There is no waiting for a second consumer and
-no counting of call sites: an app that needs something the kit does not have is
-a gap in the kit, and the kit is what changes. Waiting means the next app
-begins by copying, and a kit whose parts arrive after the apps that needed them
-is a library of things nobody reached for.
-
-A part is finished when three things are true:
-
-1. **It covers every role the design system declares.** `tokens.css` names five
-   colour roles; a button that exposes two of them is incomplete, whatever the
-   apps currently use.
-2. **The app can take the behaviour without the appearance.** `variant="unstyled"`
-   is the last resort, not the first: if several apps paint the same shape by
-   hand, that shape is a variant the kit is missing.
-3. **It carries no product decision** — no colour value, no copy, no icon.
-   Those arrive as props and slots, which is what lets three apps that look
-   nothing alike share one part.
-
-**The test that finds the gaps:** a hand-written control in a file that already
-imports the kit's version of it. That is a bug in the kit, every time. Not in
-the app, and not a matter of taste.
+WAI-ARIA Authoring Practices for menus, comboboxes, tabs, sliders, dialogs and
+accordions · WCAG 2.2 AA contrast in every palette and mode · reduced motion
+and reduced transparency honoured by every material · TypeScript `strict` with
+`exactOptionalPropertyTypes` and vue-tsc `strictTemplates` · Semantic
+Versioning with every export named in a test · nothing touches `window` on
+import · published from CI with npm provenance.
 
 ## Small, and measured
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/size-dark.svg">
+    <img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/size-light.svg" alt="Line chart of total bundle size at three and at ten components. rei-kit goes from 31.8 KB to 36.8 KB, nearly flat; element-plus, naive-ui, primevue, vuetify and ant-design-vue climb to between 104 and 195 KB." width="880">
+  </picture>
+</p>
 
 Two cases, because one is how a size comparison lies in either direction.
 Each kit is bundled the way its own docs set it up first, with styles
 included and Vue left out. Minified, gzip -9:
 
 **Three components** — a button, a text input and a modal. The smallest real
-app, and the case *least* favourable to this kit:
+app, and the case _least_ favourable to this kit:
 
 | Kit                  |         JS |         CSS |       Total |
 | -------------------- | ---------: | ----------: | ----------: |
@@ -208,14 +174,14 @@ app, and the case *least* favourable to this kit:
 **Ten components** — the same three plus a select, a checkbox, a switch, tabs,
 a data table, a tooltip and a card. A screen rather than a demo:
 
-| Kit                  |         JS |         CSS |        Total |
-| -------------------- | ---------: | ----------: | -----------: |
-| **rei-kit 4.6.0**    | **8.6 KB** | **28.2 KB** | **36.8 KB**  |
-| element-plus 2.14.6  |    90.1 KB |     14.0 KB |    104.1 KB  |
-| naive-ui 2.45.3      |   132.4 KB |           — |    132.4 KB  |
-| primevue 5.0.1       |   135.8 KB |           — |    135.8 KB  |
-| vuetify 4.2.1        |    96.7 KB |     44.1 KB |    140.7 KB  |
-| ant-design-vue 4.2.6 |   195.4 KB |           — |    195.4 KB  |
+| Kit                  |         JS |         CSS |       Total |
+| -------------------- | ---------: | ----------: | ----------: |
+| **rei-kit 4.6.0**    | **8.6 KB** | **28.2 KB** | **36.8 KB** |
+| element-plus 2.14.6  |    90.1 KB |     14.0 KB |    104.1 KB |
+| naive-ui 2.45.3      |   132.4 KB |           — |    132.4 KB |
+| primevue 5.0.1       |   135.8 KB |           — |    135.8 KB |
+| vuetify 4.2.1        |    96.7 KB |     44.1 KB |    140.7 KB |
+| ant-design-vue 4.2.6 |   195.4 KB |           — |    195.4 KB |
 
 **The slope is the point, not the total.** Seven more components cost this kit
 **5.0 KB**, because the stylesheet does not move and only the JavaScript grows.
@@ -237,49 +203,30 @@ PrimeVue and Ant Design put their styles in the JavaScript, which is why their
 CSS column is empty and their JS column is not.
 
 **What this does not say:** nothing has been measured past ten components, and
-these are ten components *imported* rather than an app using them. The
+these are ten components _imported_ rather than an app using them. The
 ten-component row uses this kit's `DataTable` rather than its plainer
 `BaseTable`, because the other five bring a data grid and the comparable part
 is the one with sorting and selection — the heavier of the two. Run it
 yourself: `cd bench && npm install && npm run bench`; it writes the numbers
-this README and the showcase both read. Nuxt UI is left out because it builds
+this README, its chart and the site all read. Nuxt UI is left out because it builds
 through its own Nuxt or Vite module and cannot be bundled the same way.
 
 The kit's own sizes are a budget, not a boast: `pnpm size` bundles a
 one-button app, the three-part app and an app using everything, and `check`
 fails when one grows past its line.
 
-## Built to standards
+## Screenshots
 
-Each claim here is enforced by something that fails, not by a promise.
-
-| Standard                                 | How it is held                                                                                                                                                                                                                                                                                                                          |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Open for extension, closed for edits** | A new look is a token, a material or a palette — never an edit to a component. Materials and palettes restyle all 120 without touching one, and a test fails if a component holds a colour.                                                                                                                                              |
-| **Single responsibility**                | One part, one job. Label-and-error wiring lives in `FormField`, not in five inputs; taking the page behind a layer out of reach lives in one helper the modal, the sheet and the guide share.                                                                                                                                           |
-| **Depend on roles, not values**          | Components read `primary`, `surface`, `--shadow-card` — never a hex or a pixel shadow. An app's brand wins in both modes, tested.                                                                                                                                                                                                       |
-| **WAI-ARIA Authoring Practices**         | Menus, comboboxes, tabs, sliders, dialogs and accordions follow their APG pattern: arrows move, Tab leaves, Escape closes, focus returns. Behaviour tests drive each with the keyboard.                                                                                                                                                 |
-| **WCAG 2.2 AA**                          | Every palette pairing measured in both modes. Every control the kit draws has a visible focus ring, checked by a test. Reduced motion and reduced transparency are honoured by every material.                                                                                                                                          |
-| **TypeScript, strict**                   | `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, no `any` and no suppressed errors in the source — and clean under vue-tsc's `strictTemplates`, checked in CI, so an app on the strictest setting gets no errors from the kit. Declarations ship with the package, so JavaScript projects get the same autocomplete. |
-| **Semantic Versioning**                  | Every export is named in a test. A minor adds, a patch fixes; a change to what a component renders waits for a major, and the three apps' full test suites run against the packed tarball.                                                                                                                                              |
-| **Server rendering**                     | No module touches `window` or `document` on import. One app is prerendered with it on every build.                                                                                                                                                                                                                                      |
-| **Supply chain**                         | No runtime dependencies. Published from CI with npm provenance, so every version is traceable to the commit that built it.                                                                                                                                                                                                              |
-
-## Status
-
-**Three apps run on it, and none of them resembles another.**
-
-|              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Components   | 123 (`AuthForm`, `BaseTable`, `BaseCombobox`, `BaseSlider`, `TabShell`, `BaseModal`, `BaseTabs`, `BaseTooltip`, `BasePagination`, `BaseBreadcrumb`, `BaseDisclosure`, `BaseAccordion`, `NavLinks`, `OfflineBanner`, `FabButton`, `BaseButton`, `BaseCard`, `BaseInput`, `BaseSelect`, `BaseTextarea`, `BaseCheckbox`, `BaseSwitch`, `BaseRadioGroup`, `BaseMenu`, `BaseAvatar`, `BaseSpinner`, `BaseAlert`, `BaseBadge`, `BaseSheet`, `ProgressBar`, `PriceCard`, `ToastHost`, `TabBar`, `GoogleButton`, `LocaleLinks`, `LocaleSheet`, `AuthShell`, `TourShell`, `InstallPrompt`, `UpdatePrompt`, `InstallSettings`, `SkeletonList`, `PageContainer`, `ErrorBoundary`, etc.) |
-| Composables  | 14 (`useToast`, `useTheme`, `useMaterial`, `usePalette`, `useToday`, `useMediaQuery`, `useOnline`, `useInstall`, `useSnooze`, `useThemeSync`, `useVisualViewport`, `useDragScroll`, `useDebouncedCallback`, `useAnnounce`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Utilities    | 48 functions and 5 constants (`applyTheme`, `applyMaterial`, `applyPalette`, `MATERIALS`, `PALETTES`, `formatDate`, `fieldErrors`, `toAuthMessageKey`, `createAuthGuard`, `createQueryDefaults`, `createWriteReport`, `toRedirectPath`, `Supabase error mapper`, i18n runtime, etc.)                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Entry Points | `rei-kit`, `rei-kit/app`, `rei-kit/web`, `rei-kit/pwa`, `rei-kit/motion`, `rei-kit/supabase`, `rei-kit/mobile.css`, `rei-kit/web.css`, and each stylesheet on its own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-
-| Consumers | [Hibi](https://github.com/ramazandogna/hibi) · [Kakei](https://github.com/ramazandogna/kakei) · [Kakehashi](https://github.com/ramazandogna/kakehashi-nihongo) |
-
-Every export is listed by name in `src/__tests__/public-api.spec.ts`, which is
-the package's promise written down.
+<table>
+  <tr>
+    <td width="50%"><a href="https://rei-kit.vercel.app/components/"><img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/catalogue.webp" alt="The components catalogue: 123 parts in 18 categories, filterable"></a><p align="center"><sub><b>Components</b>: every part, live, with its props</sub></p></td>
+    <td width="50%"><a href="https://rei-kit.vercel.app/themes/"><img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/themes.webp" alt="The themes page in the soft material and the Sakura palette"></a><p align="center"><sub><b>Themes</b>: soft material, Sakura palette</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/brutal.webp" alt="The home page in the brutal material and the Matcha palette"><p align="center"><sub>The same page, <b>brutal</b> material, Matcha palette</sub></p></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/ramazandogna/rei-kit/main/.github/assets/home-dark.webp" alt="The home page in the glass material, Nord palette, dark mode"><p align="center"><sub>The same page, <b>glass</b>, Nord, dark</sub></p></td>
+  </tr>
+</table>
 
 ## Install
 
@@ -314,6 +261,8 @@ export default defineConfig({
 
 ```sh
 pnpm add rei-kit lucide-vue-next
+# npm install rei-kit lucide-vue-next
+# yarn add rei-kit lucide-vue-next
 ```
 
 **4. The styles** — replace your stylesheet's contents with two lines (more
@@ -619,52 +568,42 @@ the app knows the answer:
   different day from the visitor's either side of midnight. Render anything
   derived from it on the client.
 
-## Seeing what is in it
+## Documentation
 
-```sh
-pnpm docs
-```
-
-**→ [rei-kit.vercel.app](https://rei-kit.vercel.app/)**
-— deployed by Vercel from `main` (`vercel.json`). The old GitHub Pages address
-redirects there, path included (`.github/workflows/pages-redirect.yml`).
-
-Every component, live, with its props. A page that wires the kit exactly the
-way this README says to, so a broken install shows up there before it ships. A
-component nobody can see is a component nobody uses.
-
-The prop tables are generated from the source by `scripts/extract-props.mjs`
-before every showcase build, and a test asserts the catalogue matches the
-package's exports in both directions. A table maintained by hand is wrong by
-the second release, and being wrong is worse than being absent — a reader
-trusts it.
+**→ [rei-kit.vercel.app](https://rei-kit.vercel.app/)** — every component live
+with its props, the [install guide](https://rei-kit.vercel.app/docs/install/),
+the [conventions](https://rei-kit.vercel.app/docs/conventions/) every
+component follows, and [`llms.txt`](https://rei-kit.vercel.app/llms.txt) for
+AI assistants. The prop tables are generated from the source, and a test
+asserts the catalogue matches the package's exports in both directions.
 
 ## Working on rei-kit itself
 
-The commands, the four checks that keep a release from breaking an app, and
-how a version is cut are in
-**[CONTRIBUTING.md](https://github.com/ramazandogna/rei-kit/blob/main/CONTRIBUTING.md)**
-— they are for somebody changing this package rather than using it.
-
-## Taking part
-
-| File                                   | What it answers                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------ |
-| [CONTRIBUTING.md](CONTRIBUTING.md)      | How to set it up, the one command CI runs, and what a new component needs |
-| [SECURITY.md](SECURITY.md)              | How to report a vulnerability, and what the package does and does not do  |
-| [CHANGELOG.md](CHANGELOG.md)            | Why each change was made                                                  |
-| [PATCHNOTES.md](PATCHNOTES.md)          | What you gain per release, and what you have to do to take it             |
+| File                               | What it answers                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to set it up, the one command CI runs, commits, versions and releases |
+| [SECURITY.md](SECURITY.md)         | How to report a vulnerability                                             |
+| [CHANGELOG.md](CHANGELOG.md)       | Why each change was made                                                  |
+| [PATCHNOTES.md](PATCHNOTES.md)     | What you gain per release, and what you have to do to take it             |
 
 The most useful issue you can open is the one that says what you tried to
 build and what you ended up writing by hand: a control hand-written in a file
 that already imports the kit's version of it is a bug in the kit, every time.
 
+## Feedback
+
+Requests, suggestions and bug reports are welcome — open an
+[issue](https://github.com/ramazandogna/rei-kit/issues) or write to
+**doganrmzn40 [at] gmail [dot] com**. If rei-kit saved you time, a ⭐ on
+[GitHub](https://github.com/ramazandogna/rei-kit) is how other people find it.
+
 ## Author
 
-Made by **Ramazan Doğan** — [github.com/ramazandogna](https://github.com/ramazandogna),
-doganrmzn40 [ at ] gmail.com. Issues and ideas are welcome on
-[GitHub](https://github.com/ramazandogna/rei-kit/issues).
+Made by **Ramazan Doğan** —
+[ramazandogna.com](http://ramazandogna.com/) ·
+[LinkedIn](https://www.linkedin.com/in/ramazandogna/) ·
+[GitHub](https://github.com/ramazandogna)
 
-## License
+## Licence
 
-MIT
+[MIT](./LICENSE) © 2026 Ramazan Doğan

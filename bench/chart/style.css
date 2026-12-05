@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import 'rei-kit/web.css';
+@source './main.js';
+
+body {
+  margin: 0;
+  background: transparent;
+}

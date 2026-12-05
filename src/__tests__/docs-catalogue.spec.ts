@@ -261,38 +261,23 @@ describe('the benchmark the evidence section reads', () => {
     }
   })
 
-  it('is the same table the README prints', () => {
-    /* The showcase reads `results.json`, so the page cannot say a number the
-       benchmark did not produce. The README is markdown and reads nothing —
-       its two tables were typed in, and nothing compared them to anything.
-       That is the failure this benchmark exists to prevent, one level up:
-       the numbers most people see are the ones in the README. */
+  it('is the chart the README shows', async () => {
+    /* The README is markdown and reads nothing, and its chart is a picture
+       of the kit's own LineChart. `bench/chart.mjs` writes the numbers it
+       drew beside the picture; derived again here from `results.json`, they
+       have to match, so a benchmark that moved without the chart being
+       redrawn fails. The README prints no size of its own to drift. */
+    const data = pathToFileURL(resolve('bench/chart/data.js')).href
+    const { chartData } = (await import(/* @vite-ignore */ data)) as {
+      chartData: (results: unknown) => unknown
+    }
+    const drawn = JSON.parse(readFileSync('.github/assets/size-chart.json', 'utf8'))
     const readme = readFileSync('README.md', 'utf8')
 
-    for (const suite of results.suites) {
-      for (const row of suite.rows) {
-        /* Bytes in the file, kibibytes on both pages — the same conversion
-           `bench/run.mjs` and `EvidenceSection.vue` do. */
-        const total = `${((row.js + row.css) / 1024).toFixed(1)} KB`
-        const printed = readme.includes(row.name) && readme.includes(total)
-
-        expect(printed, `${row.name} at ${total} is not in README.md`).toBe(true)
-      }
-    }
-  })
-
-  it('is the same chart the README shows', async () => {
-    /* The chart is an SVG file, which reads nothing either: redrawn from
-       `results.json` here, it has to match what is committed. */
-    const chart = pathToFileURL(resolve('bench/chart.mjs')).href
-    const { render } = (await import(/* @vite-ignore */ chart)) as {
-      render: (data: typeof results, theme: string) => string
-    }
-
-    for (const theme of ['light', 'dark']) {
-      const committed = readFileSync(`.github/assets/size-${theme}.svg`, 'utf8')
-      expect(committed, `run: node bench/chart.mjs`).toBe(render(results, theme))
-    }
+    expect(drawn, 'run: cd bench && node chart.mjs').toEqual(chartData(results))
+    expect(readme).toContain('.github/assets/size-light.png')
+    expect(readme).toContain('.github/assets/size-dark.png')
+    expect(readme).not.toMatch(/\d+\.\d KB/)
   })
 
   /* Two numbers in README.md that a reader can check in one command, and

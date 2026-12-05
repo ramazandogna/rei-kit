@@ -4288,14 +4288,14 @@
         "name": "min",
         "required": false,
         "type": "number",
-        "description": "",
+        "description": "The value at the bottom edge. Above `max`, the axis flips: for a measure where less is better.",
         "default": "undefined"
       },
       {
         "name": "max",
         "required": false,
         "type": "number",
-        "description": "",
+        "description": "The value at the top edge.",
         "default": "undefined"
       },
       {

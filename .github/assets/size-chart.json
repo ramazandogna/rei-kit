@@ -1,0 +1,38 @@
+{
+  "labels": ["3 components", "10 components"],
+  "series": [
+    {
+      "name": "rei-kit 4.7.0",
+      "values": [32.3, 37.3]
+    },
+    {
+      "name": "element-plus 2.14.6",
+      "values": [33.3, 104.1]
+    },
+    {
+      "name": "naive-ui 2.45.3",
+      "values": [51.2, 132.4]
+    },
+    {
+      "name": "primevue 5.0.1",
+      "values": [53.6, 135.8]
+    },
+    {
+      "name": "vuetify 4.2.1",
+      "values": [78.4, 140.7]
+    },
+    {
+      "name": "ant-design-vue 4.2.6",
+      "values": [70.3, 195.4]
+    }
+  ],
+  "ours": {
+    "total": 37.3,
+    "js": 8.7,
+    "css": 28.6,
+    "added": 5,
+    "ratio": "2.8",
+    "count": 10,
+    "more": 7
+  }
+}

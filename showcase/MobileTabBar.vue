@@ -14,6 +14,7 @@ defineEmits<{ look: [] }>()
 const route = useRoute()
 const TABS = [
   { to: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
+  { to: '/docs', label: 'Docs', icon: BookOpen, match: (p: string) => p.startsWith('/docs') },
   {
     to: '/components',
     label: 'Components',
@@ -21,7 +22,6 @@ const TABS = [
     match: (p: string) => p.startsWith('/components') || p.startsWith('/c/'),
   },
   { to: '/themes', label: 'Themes', icon: Palette, match: (p: string) => p.startsWith('/themes') },
-  { to: '/docs', label: 'Docs', icon: BookOpen, match: (p: string) => p.startsWith('/docs') },
 ]
 const path = computed(() => route.path)
 </script>

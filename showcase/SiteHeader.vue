@@ -13,10 +13,12 @@ import { REPO } from './site'
 defineEmits<{ find: []; 'find-intent': [] }>()
 
 const LINKS = [
+  { to: '/docs', label: 'Docs' },
   { to: '/components', label: 'Components' },
   { to: '/themes', label: 'Themes' },
-  { to: '/docs', label: 'Docs' },
 ]
+/* The header names the major line only; the exact release is in the footer. */
+const MAJOR = VERSION.split('.')[0]
 
 const scrolled = ref(false)
 const menu = ref(false)
@@ -41,7 +43,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <RouterLink to="/" class="sh-brand focus-ring">
         <span class="sc-logo" aria-hidden="true">零</span>
         <span class="sh-name">rei-kit</span>
-        <span class="sh-ver site-mono">v{{ VERSION }}</span>
+        <span class="sh-ver site-mono" :title="`v${VERSION}`">v{{ MAJOR }}</span>
       </RouterLink>
 
       <nav class="sh-nav" aria-label="Site">

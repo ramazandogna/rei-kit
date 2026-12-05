@@ -94,7 +94,7 @@ const {
 /* The pill sits behind the icon rather than the link, so the active tab grows a
    marker instead of the row changing shape. */
 .tab-icon-slot {
-  @apply flex h-7 w-12 items-center justify-center rounded-full transition-all duration-(--duration-base) ease-out;
+  @apply rounded-pill flex h-7 w-12 items-center justify-center transition-all duration-(--duration-base) ease-out;
 }
 
 .tab-link:active .tab-icon-slot {

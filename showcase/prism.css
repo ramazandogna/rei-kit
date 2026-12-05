@@ -107,7 +107,7 @@
   align-items: center;
   gap: 10px;
   padding: 6px 14px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-hair);
   background: var(--color-surface);
   font-size: var(--site-text-sm);
@@ -390,7 +390,7 @@
   left: max(44px, calc((var(--i, 0) * 2 + 1) * 12.5% - var(--skc, 60px)));
   translate: -50% 0;
   padding: 4px 12px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   font-size: var(--site-text-xs);
   color: var(--color-ink);
   background: var(--color-surface);

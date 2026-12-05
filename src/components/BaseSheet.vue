@@ -116,7 +116,7 @@ onUnmounted(() => {
             class="sheet-panel surface-overlay relative flex max-h-[94%] min-h-[56dvh] flex-col rounded-t-[calc(var(--radius-shell)-2px)] outline-none"
           >
             <div class="flex shrink-0 justify-center pt-3" aria-hidden="true">
-              <span class="bg-hair h-1.5 w-10 rounded-full" />
+              <span class="bg-hair rounded-pill h-1.5 w-10" />
             </div>
 
             <header class="flex shrink-0 items-start gap-3 px-6 pt-4 pb-5">
@@ -133,7 +133,7 @@ onUnmounted(() => {
                    from the keyboard was invisible. -->
               <BaseButton
                 variant="unstyled"
-                class="text-ink-soft hover:bg-muted hover:text-ink -mt-1 flex size-10 shrink-0 items-center justify-center rounded-full transition-colors active:scale-90"
+                class="text-ink-soft hover:bg-muted hover:text-ink rounded-pill -mt-1 flex size-10 shrink-0 items-center justify-center transition-colors active:scale-90"
                 :aria-label="closeLabel"
                 @click="close"
               >

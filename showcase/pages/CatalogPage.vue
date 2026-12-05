@@ -451,7 +451,7 @@ function morph(event: MouseEvent) {
 }
 .cat-tag {
   border: 1px solid var(--color-hair);
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 1px 8px;
   font-size: 11px;
   color: var(--color-ink-soft);

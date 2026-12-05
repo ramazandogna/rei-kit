@@ -146,13 +146,13 @@ const coloured = computed(() =>
 
 .cb-switch {
   display: inline-flex;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--color-muted);
   padding: 2px;
 }
 
 .cb-option {
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 0.125rem 0.5rem;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -166,7 +166,7 @@ const coloured = computed(() =>
 }
 
 .cb-copy {
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 0.25rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 500;

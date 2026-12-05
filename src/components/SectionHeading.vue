@@ -49,7 +49,7 @@ const {
 
 <template>
   <h2
-    class="flex w-fit items-center gap-2 self-start rounded-full border px-3 py-1"
+    class="rounded-pill flex w-fit items-center gap-2 self-start border px-3 py-1"
     :class="tone.card"
   >
     <ToneDot :fill="tone.fill" />

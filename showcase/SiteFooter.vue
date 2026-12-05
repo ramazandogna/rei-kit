@@ -327,7 +327,7 @@ function toTop() {
   height: 1.5rem;
   padding: 0.3125rem;
   border: 1px solid var(--color-hair);
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   transition:
     translate var(--duration-fast) var(--ease-standard),

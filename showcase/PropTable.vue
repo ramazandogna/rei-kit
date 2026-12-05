@@ -217,7 +217,7 @@ const isProps = computed(() => section === 'props')
 .pt-req {
   margin-inline-start: 8px;
   padding: 1px 7px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 600;
   /* The kit's own rule: the role carries the ground and the edge, ink the words. */

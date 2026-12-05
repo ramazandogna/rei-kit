@@ -63,7 +63,7 @@ const text = computed(() => command(kind, args, packageManager.value))
 }
 
 .ic-tab {
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 0.1875rem 0.625rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
@@ -99,7 +99,7 @@ const text = computed(() => command(kind, args, packageManager.value))
 
 .ic-copy {
   flex-shrink: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   padding: 0.25rem 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.75rem;

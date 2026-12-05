@@ -72,16 +72,49 @@ async function dress(page: Page, material: string, palette: string, dark: boolea
   })
 }
 
-async function contrast(page: Page) {
-  const { violations } = await new AxeBuilder({ page })
-    .withRules(['color-contrast'])
-    /* The showcase's own syntax highlighter, which is not part of the
-       package: a hundred-line parser in `showcase/highlight.ts` colouring
-       code samples. Its colours fail too — 1,036 of the 1,153 nodes on the
-       first run — and that is a fault on this site rather than in the kit,
-       filed as its own thing so it cannot hide what the kit is doing. */
-    .exclude('.cb')
-    .analyze()
+/* The old page rendered every component at once. Now each lives on its own
+   route, so the pages are chosen to reach the colour-bearing parts: the
+   home page and the themes page, plus the previews that paint tinted tones,
+   filled roles, surfaces and the selection colours. */
+const PAGES = [
+  '/',
+  '/themes',
+  '/c/BaseButton',
+  '/c/BaseBadge',
+  '/c/BaseAlert',
+  '/c/BaseChip',
+  '/c/BaseListbox',
+  '/c/PriceCard',
+  '/c/SegmentedControl',
+] as const
+
+async function audit(page: Page, material: string, palette: string, dark: boolean) {
+  const found: string[] = []
+  for (const path of PAGES) {
+    await page.goto(path)
+    if (path.startsWith('/c/')) await page.locator('.stage-body').waitFor()
+    await dress(page, material, palette, dark)
+    /* Let a mount-time transition finish before axe samples the frame; under load
+       a row read mid-fade is what made this flake. */
+    await page.waitForTimeout(200)
+    found.push(
+      ...(await contrast(page)).map((entry) => `${path}: ${entry}`),
+    )
+  }
+  return found
+}
+
+async function contrast(page: Page, scope?: string) {
+  const builder = new AxeBuilder({ page }).withRules(['color-contrast'])
+  /* On a component page only the preview is the kit's; the prop table and
+     the prose around it are the site's own chrome. */
+  if (scope) builder.include(scope)
+  /* The showcase's own syntax highlighter, which is not part of the
+     package: a hundred-line parser in `showcase/highlight.ts` colouring
+     code samples. Its colours fail too, and that is a fault on this site
+     rather than in the kit, filed as its own thing so it cannot hide what
+     the kit is doing. */
+  const { violations } = await builder.exclude('.cb').analyze()
 
   return violations.flatMap((violation) =>
     violation.nodes.map((node) => `${node.target.join(' ')} — ${node.failureSummary ?? ''}`),
@@ -92,10 +125,7 @@ test.describe('contrast, as painted', () => {
   for (const material of MATERIALS) {
     for (const dark of [false, true]) {
       test(`${material}, ${dark ? 'dark' : 'light'}`, async ({ page }) => {
-        await page.goto('/')
-        await dress(page, material, 'rei', dark)
-
-        expect(await contrast(page)).toEqual([])
+        expect(await audit(page, material, 'rei', dark)).toEqual([])
       })
     }
   }
@@ -103,10 +133,7 @@ test.describe('contrast, as painted', () => {
   for (const palette of PALETTES) {
     for (const dark of [false, true]) {
       test(`${palette}, ${dark ? 'dark' : 'light'}`, async ({ page }) => {
-        await page.goto('/')
-        await dress(page, 'quiet', palette, dark)
-
-        expect(await contrast(page)).toEqual([])
+        expect(await audit(page, 'quiet', palette, dark)).toEqual([])
       })
     }
   }

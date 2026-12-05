@@ -16,8 +16,6 @@ import { expect, test } from '@playwright/test'
  * would pass on any spelling that happened to look right.
  */
 test('a control written by hand changes with the material too', async ({ page }) => {
-  await page.goto('/')
-
   const depth = async (selector: string) =>
     page
       .locator(selector)
@@ -33,11 +31,27 @@ test('a control written by hand changes with the material too', async ({ page })
     }, material)
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
 
-    return { own: await depth('#form-field input'), kit: await depth('#form-input input.control') }
+    return { own: await depth('.stage input.control') }
   }
 
-  const quiet = await wear('quiet')
-  const brutal = await wear('brutal')
+  /* The hand-written field is the one in FormField's preview; the kit's own
+     control is BaseTextarea's, on its own page. Same material on both. */
+  const kitDepth = async (material: string) => {
+    await page.goto('/c/BaseTextarea')
+    await page.locator('.stage textarea.control').waitFor()
+    await page.evaluate((m) => {
+      document.documentElement.dataset['material'] = m
+    }, material)
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
+    return depth('.stage textarea.control')
+  }
+
+  await page.goto('/c/FormField')
+  await page.locator('.stage input.control').waitFor()
+  const quiet = { own: (await wear('quiet')).own, kit: '' }
+  const brutal = { own: (await wear('brutal')).own, kit: '' }
+  quiet.kit = await kitDepth('quiet')
+  brutal.kit = await kitDepth('brutal')
 
   /* The kit's control is the yardstick: whatever brutal does to it, the
      hand-written one has to do as well. */

@@ -17,8 +17,6 @@ import { expect, test } from '@playwright/test'
  * paint, which is the half a source test cannot reach.
  */
 test('the selected segment wears the material like every other control', async ({ page }) => {
-  await page.goto('/')
-
   const depth = async (selector: string) =>
     page
       .locator(selector)
@@ -34,14 +32,26 @@ test('the selected segment wears the material like every other control', async (
     }, material)
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
 
-    return {
-      segment: await depth('#form-segmented label:has(input:checked) span'),
-      control: await depth('#form-input input.control'),
-    }
+    return { segment: await depth('.stage label:has(input:checked) span') }
   }
 
-  const quiet = await wear('quiet')
-  const brutal = await wear('brutal')
+  /* The yardstick is a kit text control on its own page. */
+  const controlDepth = async (material: string) => {
+    await page.goto('/c/BaseTextarea')
+    await page.locator('.stage textarea.control').waitFor()
+    await page.evaluate((m) => {
+      document.documentElement.dataset['material'] = m
+    }, material)
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
+    return depth('.stage textarea.control')
+  }
+
+  await page.goto('/c/SegmentedControl')
+  await page.locator('.stage label:has(input:checked) span').waitFor()
+  const quiet = { segment: (await wear('quiet')).segment, control: '' }
+  const brutal = { segment: (await wear('brutal')).segment, control: '' }
+  quiet.control = await controlDepth('quiet')
+  brutal.control = await controlDepth('brutal')
 
   /* The control is the yardstick: whatever brutal does to it, the segment
      has to do as well. Before this it stayed 0px in both. */

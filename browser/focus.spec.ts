@@ -24,25 +24,27 @@ const MATERIALS = ['quiet', 'glass', 'brutal', 'soft'] as const
 const CONTROLS = [
   // A button, a text field, a switch, a tab, and a control whose real input
   // is `sr-only` and hands its ring to the span beside it through `peer`.
-  'button.focus-visible\\:outline-primary',
-  'input.control',
-  '.rk-switch',
-  '.rk-tab',
-  'input.peer.sr-only',
+  // Each lives on its own component page now, in the preview.
+  { path: '/c/BaseButton', selector: 'button.focus-visible\\:outline-primary' },
+  { path: '/c/BaseInput', selector: 'input.control' },
+  { path: '/c/BaseSwitch', selector: '.rk-switch' },
+  { path: '/c/BaseTabs', selector: '.rk-tab' },
+  { path: '/c/SegmentedControl', selector: 'input.peer.sr-only' },
 ]
 
 test.describe('a focus ring is painted, not only declared', () => {
   for (const material of MATERIALS) {
     test(material, async ({ page }) => {
-      await page.goto('/')
-      await page.evaluate((value) => {
-        document.documentElement.dataset['material'] = value
-      }, material)
-
       const unpainted: string[] = []
 
-      for (const selector of CONTROLS) {
-        const control = page.locator(selector).first()
+      for (const { path, selector } of CONTROLS) {
+        await page.goto(path)
+        await page.evaluate((value) => {
+          document.documentElement.dataset['material'] = value
+        }, material)
+
+        const control = page.locator(`.stage ${selector}`).first()
+        await control.waitFor({ state: 'attached', timeout: 5000 }).catch(() => undefined)
         if ((await control.count()) === 0) {
           unpainted.push(`${selector} — nothing on the page matches it`)
           continue

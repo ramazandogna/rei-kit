@@ -18,7 +18,7 @@ import { expect, test } from '@playwright/test'
  */
 test.describe('a token set on one element', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/docs/theming')
   })
 
   test('changes that element and leaves its neighbours alone', async ({ page }) => {
@@ -69,8 +69,8 @@ test.describe('a token set on one element', () => {
  */
 test.describe('an input with something attached', () => {
   test('the border encloses the addon rather than ending before it', async ({ page }) => {
-    await page.goto('/')
-    const group = page.locator('#form-input div.control')
+    await page.goto('/c/BaseInput')
+    const group = page.locator('.stage div.control')
     const addon = group.locator('span[aria-hidden="true"]')
 
     const [box, mark] = await Promise.all([group.boundingBox(), addon.boundingBox()])
@@ -85,8 +85,8 @@ test.describe('an input with something attached', () => {
   })
 
   test('the ring is painted on the group when the input is focused', async ({ page }) => {
-    await page.goto('/')
-    const group = page.locator('#form-input div.control')
+    await page.goto('/c/BaseInput')
+    const group = page.locator('.stage div.control')
 
     const outline = () => group.evaluate((el) => getComputedStyle(el).outlineStyle)
 

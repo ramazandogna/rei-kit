@@ -30,16 +30,20 @@ import { expect, test } from '@playwright/test'
  *   pnpm test:browser -u                 # accept the new look
  */
 const SHOTS = [
-  { id: 'action', what: 'a row of buttons' },
-  { id: 'form-input', what: 'a field with its label and hint' },
-  { id: 'form-password', what: 'a field with a control inside it' },
-  { id: 'basics-chip', what: 'chips, which carry the tinted tones' },
-  { id: 'basics-avatars', what: 'a stack, which overlaps by margin' },
+  { id: 'action', path: '/c/BaseButton', what: 'a row of buttons' },
+  { id: 'form-input', path: '/c/BaseInput', what: 'a field with its label and hint' },
+  { id: 'form-password', path: '/c/PasswordInput', what: 'a field with a control inside it' },
+  { id: 'basics-chip', path: '/c/BaseChip', what: 'chips, which carry the tinted tones' },
+  { id: 'basics-avatars', path: '/c/AvatarStack', what: 'a stack, which overlaps by margin' },
   /* Added when its selected segment turned out to be wearing `bg-surface`
-     rather than `control`, so it never grew brutal's edge — a component can
+     rather than `control`, so it never grew `brutal`'s edge — a component can
      change how it looks and be in none of these, which is how that went
      unseen. */
-  { id: 'form-segmented', what: 'a segmented control, whose choice is a surface' },
+  {
+    id: 'form-segmented',
+    path: '/c/SegmentedControl',
+    what: 'a segmented control, whose choice is a surface',
+  },
 ]
 
 /* Two materials, because a material redefines depth, edges and press — the
@@ -49,13 +53,17 @@ const MATERIALS = ['quiet', 'brutal'] as const
 for (const material of MATERIALS) {
   for (const shot of SHOTS) {
     test(`${material}: ${shot.what}`, async ({ page }) => {
-      await page.goto('/')
-      await page.evaluate((value) => {
-        document.documentElement.dataset['material'] = value
-      }, material)
+      await page.goto(shot.path)
+      /* The preview's own material buttons, not an attribute on <html>:
+         the page's appearance dock owns that one and resets it on mount. */
+      await page.locator('.stage-mat', { hasText: material }).click()
+      /* The dock floats over the bottom of the stage; it is chrome, not the
+         component, so it stays out of the picture. */
+      await page.addStyleTag({ content: '.dock-wrap { display: none !important }' })
 
-      const target = page.locator(`#${shot.id}`)
+      const target = page.locator('.stage-body')
       await expect(target).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
 
       await expect(target).toHaveScreenshot(`${shot.id}-${material}.png`, {
         animations: 'disabled',

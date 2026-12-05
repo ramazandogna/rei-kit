@@ -14,22 +14,29 @@ import { expect, test } from '@playwright/test'
  * one when mounted alone.
  */
 test('every copy button on the page owns a live region', async ({ page }) => {
-  await page.goto('/')
+  /* The home install command, the docs install card, the kit's own
+     CopyButton preview and a code block's bar: the four places a copy button
+     lives now that the page is split into routes. */
+  const silent: string[] = []
+  let count = 0
+  for (const path of ['/', '/docs/install', '/c/CopyButton', '/c/CodeBlock']) {
+    await page.goto(path)
+    await page.locator('button:has-text("Copy"), button[aria-label*="opy"]').first().waitFor()
+    const buttons = page.locator('button:has-text("Copy"), button[aria-label*="opy"]')
+    const here = await buttons.count()
+    count += here
 
-  const buttons = page.locator('button:has-text("Copy"), button[aria-label*="opy"]')
-  const count = await buttons.count()
+    for (let i = 0; i < here; i += 1) {
+      const button = buttons.nth(i)
+      if ((await button.locator('[role="status"][aria-live]').count()) === 0) {
+        silent.push(`${path}: ${(await button.getAttribute('class')) ?? `button ${i}`}`)
+      }
+    }
+  }
 
   /* If the selector ever stops matching, this would pass by checking
      nothing. */
   expect(count).toBeGreaterThan(2)
-
-  const silent: string[] = []
-  for (let i = 0; i < count; i += 1) {
-    const button = buttons.nth(i)
-    if ((await button.locator('[role="status"][aria-live]').count()) === 0) {
-      silent.push((await button.getAttribute('class')) ?? `button ${i}`)
-    }
-  }
 
   expect(silent).toEqual([])
 })

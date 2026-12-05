@@ -14,27 +14,28 @@ import { expect, test } from '@playwright/test'
  * logical, and the keys are the same keys. It takes a browser with `dir` set
  * and a press.
  */
-test('the palette picker mirrors its arrows under RTL', async ({ page }) => {
+test("the site's looks matrix mirrors its arrows under RTL", async ({ page }) => {
+  /* The palette picker this once drove is gone; the home page's looks matrix
+     is the site's own arrow-key grid now, and reads the direction the same
+     way, so it is the one that can regress. */
   await page.goto('/')
+  const matrix = page.locator('.looks-matrix')
+  await matrix.scrollIntoViewIfNeeded()
 
-  const palette = () => page.evaluate(() => document.documentElement.dataset['palette'] ?? 'rei')
+  const column = () => page.evaluate(() => Number(document.activeElement?.getAttribute('data-c')))
   const pressRight = async () => {
-    await page.locator('.pp-trigger').click()
-    const before = await palette()
+    await page.locator('.looks-tile[data-r="0"][data-c="3"]').focus()
     await page.keyboard.press('ArrowRight')
-    const after = await palette()
-    await page.keyboard.press('Escape')
-    return { before, after }
+    return column()
   }
 
-  const ltr = await pressRight()
-  expect(ltr.after).not.toBe(ltr.before)
+  expect(await pressRight()).toBe(4)
 
-  await page.getByRole('button', { name: 'Right to left' }).click()
+  await page.evaluate(() => {
+    document.documentElement.dir = 'rtl'
+  })
   expect(await page.evaluate(() => document.documentElement.dir)).toBe('rtl')
 
-  const rtl = await pressRight()
-  /* Right is the other way now, so the same press lands back where it
-     started rather than carrying on in list order. */
-  expect(rtl.after).toBe(ltr.before)
+  /* Right is the other way now, so the same press lands behind it. */
+  expect(await pressRight()).toBe(2)
 })

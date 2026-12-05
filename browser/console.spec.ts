@@ -35,20 +35,34 @@ test('the showcase loads with nothing in the console', async ({ page }) => {
 })
 
 test('every section the nav offers is really on the page', async ({ page }) => {
-  await page.goto('/')
-
   /* The other half of the same fault: a link whose target never rendered
-     scrolls nowhere and says nothing. */
-  const targets = await page.locator('nav a[href^="#"]').evaluateAll((links) =>
-    links.map((link) => link.getAttribute('href')!.slice(1)).filter(Boolean),
-  )
-
-  expect(targets.length).toBeGreaterThan(20)
-
+     scrolls nowhere and says nothing. The in-page nav is now the "On this
+     page" rail of each docs page. */
   const missing: string[] = []
-  for (const id of targets) {
-    if ((await page.locator(`[id="${id}"]`).count()) === 0) missing.push(id)
+  let total = 0
+
+  for (const slug of [
+    'install',
+    'theming',
+    'motion',
+    'accessibility',
+    'performance',
+    'rtl',
+    'check',
+  ]) {
+    await page.goto(`/docs/${slug}`)
+    const rail = page.locator('.docs-rail-link')
+    await rail.first().waitFor()
+    const targets = await rail.evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href')!.split('#')[1] ?? '').filter(Boolean),
+    )
+    total += targets.length
+
+    for (const id of targets) {
+      if ((await page.locator(`[id="${id}"]`).count()) === 0) missing.push(`${slug}#${id}`)
+    }
   }
 
+  expect(total).toBeGreaterThan(8)
   expect(missing).toEqual([])
 })

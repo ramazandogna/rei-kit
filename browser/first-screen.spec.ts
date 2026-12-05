@@ -17,7 +17,7 @@ import { expect, test } from '@playwright/test'
  */
 test.describe('the guide screen', () => {
   test('a rejected submission moves focus to the summary', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/docs/install')
 
     const screen = page.locator('.gs-screen-live')
     await screen.getByRole('button', { name: 'Create account' }).click()
@@ -37,7 +37,7 @@ test.describe('the guide screen', () => {
   })
 
   test('the summary links land on the fields they name', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/docs/install')
 
     const screen = page.locator('.gs-screen-live')
     await screen.getByRole('button', { name: 'Create account' }).click()
@@ -54,7 +54,7 @@ test.describe('the guide screen', () => {
   })
 
   test('each field carries its own message as well', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/docs/install')
 
     const screen = page.locator('.gs-screen-live')
     await screen.getByRole('button', { name: 'Create account' }).click()

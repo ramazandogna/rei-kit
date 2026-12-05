@@ -147,12 +147,12 @@ function onKeydown(event: KeyboardEvent) {
   stroke-width: 1.25;
 }
 
-.is-sm .rk-rating-icon {
+.rk-rating.is-sm > .rk-rating-star > .rk-rating-icon {
   width: 1rem;
   height: 1rem;
 }
 
-.is-lg .rk-rating-icon {
+.rk-rating.is-lg > .rk-rating-star > .rk-rating-icon {
   width: 1.75rem;
   height: 1.75rem;
 }

@@ -95,13 +95,14 @@ onUnmounted(() => {
     <Transition name="sheet">
       <div
         v-if="open"
-        class="fixed inset-x-0 top-0 bottom-0 z-50 flex items-center justify-center"
+        class="bg-ink/45 fixed inset-x-0 top-0 bottom-0 z-50 flex items-center justify-center backdrop-blur-[2px]"
         :style="viewportStyle"
+        @click.self="close"
       >
         <div
           class="shell-frame md:rounded-shell relative flex max-h-full flex-col justify-end overflow-hidden"
         >
-          <div class="bg-ink/45 absolute inset-0 backdrop-blur-[2px]" @click="close" />
+          <div class="absolute inset-0" @click="close" />
 
           <!-- Header and footer stay put; only the slot scrolls. Sized in dvh so
                the on-screen keyboard shrinks the sheet instead of pushing its

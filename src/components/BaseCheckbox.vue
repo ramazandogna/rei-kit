@@ -71,7 +71,7 @@ const describedBy = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-1.5">
+  <div class="flex flex-col gap-0.5">
     <label
       :for="id"
       class="flex items-center"
@@ -88,7 +88,7 @@ const describedBy = computed(() => {
         :indeterminate="indeterminate"
         :aria-invalid="Boolean(error)"
         :aria-describedby="describedBy"
-        class="accent-primary focus-visible:outline-primary size-4 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="rk-check focus-visible:outline-primary size-[1.125rem] shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
       />
       <span
         class="text-sm"
@@ -98,7 +98,89 @@ const describedBy = computed(() => {
       </span>
     </label>
 
-    <p v-if="error" :id="errorId" class="text-negative text-xs">{{ error }}</p>
-    <p v-else-if="hint" :id="hintId" class="text-ink-soft text-xs">{{ hint }}</p>
+    <p
+      v-if="error"
+      :id="errorId"
+      class="text-negative text-xs"
+      :class="labelHidden ? '' : size === 'sm' ? 'ps-[1.625rem]' : 'ps-[1.875rem]'"
+    >
+      {{ error }}
+    </p>
+    <p
+      v-else-if="hint"
+      :id="hintId"
+      class="text-ink-soft text-xs"
+      :class="labelHidden ? '' : size === 'sm' ? 'ps-[1.625rem]' : 'ps-[1.875rem]'"
+    >
+      {{ hint }}
+    </p>
   </div>
 </template>
+
+<style scoped>
+.rk-check {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  border: 1.5px solid var(--color-ink-soft);
+  border-radius: var(--radius-cell);
+  background: var(--color-surface);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.rk-check:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.rk-check:checked,
+.rk-check:indeterminate {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.rk-check::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 0.3rem;
+  height: 0.6rem;
+  margin-top: -0.1rem;
+  border: solid var(--color-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.rk-check:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.rk-check:indeterminate::after {
+  width: 0.55rem;
+  height: 0;
+  margin-top: 0;
+  border-width: 0 0 2px;
+  transform: scale(1);
+}
+
+/* Forced colours drop backgrounds, so a filled box would read as empty. */
+@media (forced-colors: active) {
+  .rk-check:checked,
+  .rk-check:indeterminate {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .rk-check::after {
+    border-color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-check,
+  .rk-check::after {
+    transition: none;
+  }
+}
+</style>

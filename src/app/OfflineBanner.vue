@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 import { useOnline } from '../composables/use-online'
 
 /**
@@ -15,17 +17,20 @@ import { useOnline } from '../composables/use-online'
  * Both phone apps had this, identically, down to the 200ms and the half-rem
  * travel.
  */
-const { label } = defineProps<{
+const { label, offline = undefined } = defineProps<{
   /** The message. Required, because the kit has no language of its own. */
   label: string
+  /** Overrides detection when given: `true` shows the banner, `false` hides it. For demos and tests. */
+  offline?: boolean | undefined
 }>()
 
 const isOnline = useOnline()
+const shown = computed(() => (offline === undefined ? !isOnline.value : offline))
 </script>
 
 <template>
   <Transition name="rk-offline">
-    <p v-if="!isOnline" role="status" class="rk-offline-banner">{{ label }}</p>
+    <p v-if="shown" role="status" class="rk-offline-banner">{{ label }}</p>
   </Transition>
 </template>
 

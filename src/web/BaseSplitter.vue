@@ -166,11 +166,11 @@ onBeforeUnmount(() => (dragging.value = false))
   overflow: auto;
 }
 
-.is-horizontal .rk-split-pane.is-start {
+.rk-split.is-horizontal > .rk-split-pane.is-start {
   width: var(--rk-split);
 }
 
-.is-vertical .rk-split-pane.is-start {
+.rk-split.is-vertical > .rk-split-pane.is-start {
   height: var(--rk-split);
 }
 
@@ -188,12 +188,12 @@ onBeforeUnmount(() => (dragging.value = false))
   touch-action: none;
 }
 
-.is-horizontal .rk-split-handle {
+.rk-split.is-horizontal > .rk-split-handle {
   width: 0.75rem;
   cursor: col-resize;
 }
 
-.is-vertical .rk-split-handle {
+.rk-split.is-vertical > .rk-split-handle {
   height: 0.75rem;
   cursor: row-resize;
 }
@@ -205,19 +205,19 @@ onBeforeUnmount(() => (dragging.value = false))
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.is-horizontal .rk-split-grip {
+.rk-split.is-horizontal > .rk-split-handle > .rk-split-grip {
   width: 2px;
   height: 100%;
 }
 
-.is-vertical .rk-split-grip {
+.rk-split.is-vertical > .rk-split-handle > .rk-split-grip {
   width: 100%;
   height: 2px;
 }
 
 .rk-split-handle:hover .rk-split-grip,
 .rk-split-handle:focus-visible .rk-split-grip,
-.is-dragging .rk-split-grip {
+.rk-split.is-dragging > .rk-split-handle > .rk-split-grip {
   background: var(--color-primary);
 }
 </style>

@@ -64,7 +64,7 @@ const CSS_CASES = [
     // Raised with the number that moved it: 12.1 KB at 2.2, 14.4 at 2.6
     // (the calendar), 16.6 at 2.8 (the data table and the command menu),
     // 18.0 at 2.14 (the mega menu's panel and columns).
-    budget: 24.5, // 24.2 KB after dropping scoped hashes (R4). Was 25.5; 23.0 KB with batch-1 component CSS. Was 21: // 20.0 KB at 2.22.0: the error summary, and logical properties
+    budget: 25, // 24.7 KB: BaseCheckbox draws its own box instead of the browser's. 24.2 KB after dropping scoped hashes (R4). Was 25.5; 23.0 KB with batch-1 component CSS. Was 21: // 20.0 KB at 2.22.0: the error summary, and logical properties
     // are longer to spell than the physical ones they replaced.
     imports: ['tokens.css', 'shell/mobile.css', 'styles.css'],
     source: true,

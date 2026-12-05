@@ -77,7 +77,17 @@ const hasErrors = computed(() => listed.value.length > 0)
 
 /** Moves focus into the summary. Call it on every failed submit. */
 function focus() {
-  focusTarget(panel.value)
+  const element = panel.value
+  if (!element) return
+
+  /* A plain `focus()` lets the browser pick the scroll, and Chrome centres
+     anything not wholly on screen — so a summary already in sight threw the
+     page several hundred pixels at the reader who had just pressed submit.
+     Move only as far as it takes to show it. */
+  element.focus({ preventScroll: true })
+  const reduced =
+    typeof matchMedia !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches
+  element.scrollIntoView?.({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
 }
 
 /* The fragment is left on the link so it still works without JavaScript,

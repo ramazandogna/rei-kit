@@ -48,7 +48,7 @@ defineEmits<{ update: []; dismiss: [] }>()
 
 <template>
   <Transition name="update">
-    <aside v-if="open" class="update-card" role="status">
+    <div v-if="open" class="update-card" role="status">
       <span class="update-icon" aria-hidden="true">
         <RefreshCw class="size-4" />
       </span>
@@ -79,7 +79,7 @@ defineEmits<{ update: []; dismiss: [] }>()
       >
         <X class="size-4" />
       </BaseButton>
-    </aside>
+    </div>
   </Transition>
 </template>
 

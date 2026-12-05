@@ -275,7 +275,7 @@ const tipFlip = computed(() => tipLeft.value > width.value / 2)
 </script>
 
 <template>
-  <div ref="root" class="lc" :class="{ 'lc--drawn': drawn }" :data-curve="resolvedCurve">
+  <div ref="root" class="lc" :class="{ 'lc--drawn': drawn }">
     <div
       class="lc-focus"
       :style="{ height: `${height}px` }"

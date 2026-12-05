@@ -552,7 +552,7 @@ onBeforeUnmount(() => {
   color: var(--color-ink);
 }
 
-.is-multiple .rk-combo-input {
+.rk-combo-field.is-multiple .rk-combo-input {
   width: auto;
   height: 1.75rem;
   min-width: 6rem;
@@ -569,7 +569,7 @@ onBeforeUnmount(() => {
   outline-offset: -1px;
 }
 
-.is-multiple .rk-combo-input:focus-visible {
+.rk-combo-field.is-multiple .rk-combo-input:focus-visible {
   outline: none;
 }
 

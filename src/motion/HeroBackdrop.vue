@@ -62,9 +62,12 @@ onBeforeUnmount(() => stop?.())
     <div
       ref="layer"
       class="hb-layer"
-      :class="[`hb--${variant}`, `hb--${intensity}`, `hb-fade--${fade}`]"
-      :data-still="!animate || undefined"
-      :data-loop="loop || undefined"
+      :class="[
+        `hb--${variant}`,
+        `hb--${intensity}`,
+        `hb-fade--${fade}`,
+        { 'hb--still': !animate, 'hb--loop': loop },
+      ]"
       aria-hidden="true"
     />
     <slot />
@@ -233,18 +236,18 @@ onBeforeUnmount(() => stop?.())
   mix-blend-mode: screen;
 }
 
-.hb-layer[data-still]::before {
+.hb-layer.hb--still::before {
   animation: none;
 }
 
-.hb-layer[data-loop]::before {
+.hb-layer.hb--loop::before {
   animation-duration: 18s;
   animation-iteration-count: infinite;
   animation-direction: alternate;
 }
 
-.hb--blobs[data-loop]::before,
-:where([data-material='soft']) .hb--auto[data-loop]::before {
+.hb--blobs.hb--loop::before,
+:where([data-material='soft']) .hb--auto.hb--loop::before {
   animation-duration: 24s;
 }
 

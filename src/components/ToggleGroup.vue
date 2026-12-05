@@ -147,7 +147,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
     color var(--duration-fast) var(--ease-standard);
 }
 
-.is-sm .rk-toggle {
+.rk-toggles.is-sm > .rk-toggle {
   min-width: 2rem;
   height: 2rem;
   padding: 0 0.625rem;

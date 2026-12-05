@@ -122,6 +122,7 @@ function onKeydown(event: KeyboardEvent) {
         :aria-label="dialogLabel"
         tabindex="-1"
         @keydown="onKeydown"
+        @click.self="emit('dismiss')"
       >
         <div class="shell-frame md:rounded-shell canvas relative flex flex-col overflow-hidden">
           <!-- Behind everything: the app's mood for this slide. -->

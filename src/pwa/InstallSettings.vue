@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { CheckCircle2, Download, Share } from 'lucide-vue-next'
 
 import BaseButton from '../components/BaseButton.vue'
@@ -16,7 +17,7 @@ import { useInstall } from './use-install'
  * It renders nothing where installing is neither possible nor already done — a
  * settings group that says "you cannot install this" is worse than silence.
  */
-defineProps<{
+const { state = undefined } = defineProps<{
   /** The group's heading. */
   title: string
   /** The row's label while installing is still possible. */
@@ -28,9 +29,15 @@ defineProps<{
   iosBody: string
   /** The install button. Absent on iOS, which has no API to call. */
   action: string
+  /** Forces a state regardless of the browser. For demos, where no install event ever fires. */
+  state?: 'available' | 'ios' | 'installed' | undefined
 }>()
 
-const { isInstalled, canPrompt, needsManualSteps, prompt } = useInstall()
+const install = useInstall()
+const prompt = install.prompt
+const isInstalled = computed(() => (state ? state === 'installed' : install.isInstalled.value))
+const canPrompt = computed(() => (state ? state === 'available' : install.canPrompt.value))
+const needsManualSteps = computed(() => (state ? state === 'ios' : install.needsManualSteps.value))
 </script>
 
 <template>

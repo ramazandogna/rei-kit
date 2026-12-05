@@ -57,7 +57,7 @@ const list = computed(() => (typeof keys === 'string' ? [keys] : keys))
   color: var(--color-ink-soft);
 }
 
-.is-sm .rk-kbd-key {
+.rk-kbd.is-sm > .rk-kbd-key {
   min-width: 1.25rem;
   height: 1.25rem;
   padding: 0 0.25rem;

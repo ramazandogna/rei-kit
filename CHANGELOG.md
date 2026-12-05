@@ -5,6 +5,39 @@ minor adds, a patch fixes, and neither changes what a component renders for
 the same input. A breaking change waits for a major and arrives with its
 reason here.
 
+## Unreleased — fourteen new parts, and every preview usable
+
+Fourteen components: `ChatMessage`, `ChatThread`, `PromptInput`,
+`LineChart`, `Sparkline` and `PricingCard` in `rei-kit`; `BentoGrid`,
+`BentoCell` and `Dock` in `rei-kit/web`; `AnimatedBeam`, `BorderBeam`,
+`HeroBackdrop`, `SpotlightCard` and `TiltCard` in `rei-kit/motion`. Each has
+a behaviour test, a doc comment and a sample.
+
+Reviewing every preview on the redesigned site found these in the kit:
+
+- **`ErrorSummary` threw the page at the reader.** A plain `focus()` lets
+  Chrome centre anything not wholly on screen, so a summary already in sight
+  scrolled the page several hundred pixels on submit. It now moves only as
+  far as it takes to show the summary.
+- **`BaseCheckbox` draws its own box.** It was the browser's checkbox tinted
+  with `accent-color`, the one control in the kit that ignored the material.
+  Same markup and props; a hint or error now lines up under the label, and
+  forced colours keep the tick visible.
+- **`BaseSheet` closes on a click outside the column.** On a wide screen the
+  dim stopped at the 430px column and a click beside it did nothing.
+- **`TourShell` emits `dismiss` on a click outside the column.**
+- **`UpdatePrompt`** was an `<aside>` with `role="status"`, a pairing axe
+  rejects. It is a `<div>`.
+- **Modifier classes are anchored to their own component.** The component
+  styles are global since the redesign, so `.is-sm .rk-kbd-key` shrank a key
+  inside any `.is-sm` of the app's own — or inside a small `ToggleGroup`.
+  Seven components, same look.
+- Additive, for demos and tests: `OfflineBanner` `offline`, `InstallPrompt`
+  `open` (and `install` / `dismiss` events), `InstallSettings` `state`.
+
+No prop was renamed or removed. Hibi and Kakei pass their full gate against
+the packed tarball.
+
 ## Unreleased — the first paint is a page, not raw text
 
 The showcase is a client-rendered app whose shell carries real text so a

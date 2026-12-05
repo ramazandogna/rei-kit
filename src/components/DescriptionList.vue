@@ -61,7 +61,7 @@ defineSlots<{
 /* Inline from a tablet up: below that a term and its value side by side
    leave neither enough room to read. */
 @media (min-width: 40rem) {
-  .is-inline .rk-dl-row {
+  .rk-dl.is-inline > .rk-dl-row {
     grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
     gap: 1rem;
     align-items: baseline;

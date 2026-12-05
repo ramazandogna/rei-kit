@@ -25,6 +25,7 @@ const {
   iosTitle = '',
   iosBody = '',
   snoozeDays = 7,
+  open = false,
 } = defineProps<{
   /** Where the dismissal is remembered. Namespace it: `hibi-install-nudge`. */
   storageKey: string
@@ -37,12 +38,18 @@ const {
   iosTitle?: string | undefined
   iosBody?: string | undefined
   snoozeDays?: number | undefined
+  /** Shows the card whatever the browser offers. For demos, where no install event ever fires. */
+  open?: boolean | undefined
 }>()
+
+const emit = defineEmits<{ install: []; dismiss: [] }>()
 
 const { canPrompt, needsManualSteps, prompt } = useInstall()
 const { isOver, snooze } = useSnooze(storageKey, snoozeDays)
 
-const visible = computed(() => (canPrompt.value || needsManualSteps.value) && isOver.value)
+const visible = computed(
+  () => open || ((canPrompt.value || needsManualSteps.value) && isOver.value),
+)
 
 async function install() {
   await prompt()
@@ -50,6 +57,12 @@ async function install() {
   // Accepted or dismissed, stop asking for a week. The prompt is what gets
   // tiring, not the answer.
   snooze()
+  emit('install')
+}
+
+function postpone() {
+  snooze()
+  emit('dismiss')
 }
 </script>
 
@@ -80,7 +93,7 @@ async function install() {
           <!-- No button on iOS: Safari exposes no way to open the Share sheet
                from script, so a button here could only fail. -->
           <BaseButton
-            v-if="canPrompt"
+            v-if="canPrompt || (open && !needsManualSteps)"
             variant="positive"
             pill
             size="xs"
@@ -90,7 +103,7 @@ async function install() {
             {{ action }}
           </BaseButton>
 
-          <BaseButton pill size="xs" variant="quiet" @click="snooze">{{ later }}</BaseButton>
+          <BaseButton pill size="xs" variant="quiet" @click="postpone">{{ later }}</BaseButton>
         </div>
       </div>
     </section>

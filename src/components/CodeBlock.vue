@@ -137,7 +137,7 @@ const scrolls = computed(() => !wrap)
   outline-offset: -2px;
 }
 
-.is-wrapped .rk-code-pre {
+.rk-code.is-wrapped > .rk-code-pre {
   overflow-x: visible;
   white-space: pre-wrap;
   word-break: break-word;

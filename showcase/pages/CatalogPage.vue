@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import { BaseBadge, BaseButton, BaseChip, BaseInput, EmptyState, ScrollArea } from '../../src/index'
@@ -65,6 +65,9 @@ function revealChip() {
   )
 }
 onMounted(revealChip)
+/* The header and the category row are one bar on this page: see `.cat-bar`. */
+onMounted(() => document.documentElement.classList.add('has-subbar'))
+onBeforeUnmount(() => document.documentElement.classList.remove('has-subbar'))
 watch(active, revealChip)
 
 const found = computed(() => {
@@ -252,10 +255,19 @@ function morph(event: MouseEvent) {
   inset-block: 0;
   inset-inline: calc(50% - 50vw);
   z-index: -1;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-hair) 70%, transparent);
-  background: color-mix(in oklab, var(--color-canvas) 93%, transparent);
+  /* The header's own ground, so the two read as one bar once the row sticks
+     under it; the header drops its rule here and this one draws it. */
+  border-bottom: var(--surface-border-width) solid var(--color-hair);
+  background: color-mix(in oklab, var(--color-canvas) 82%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+@media (max-width: 39.99rem) {
+  .cat-bar::before {
+    background: color-mix(in oklab, var(--color-canvas) 90%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
 }
 /* One scrolling row on every screen: twenty-one chips wrapped over three
    lines push the cards below the fold. */

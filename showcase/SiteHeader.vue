@@ -116,6 +116,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .sh.is-scrolled {
   border-bottom-color: var(--color-hair);
 }
+/* A page with a sticky row under the header draws the rule below that row. */
+:global(.has-subbar .sh.is-scrolled) {
+  border-bottom-color: transparent;
+}
 /* A sticky blur is re-sampled on every scroll frame. On a phone, where the
    GPU is smallest and the header is over text, a smaller radius over a more
    opaque fill reads the same at a fraction of the cost. */

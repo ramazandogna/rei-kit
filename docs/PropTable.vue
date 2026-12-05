@@ -271,7 +271,7 @@ const isProps = computed(() => section === 'props')
 }
 .pt-note :deep(code) {
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-cell);
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.875em;
   background: color-mix(in oklab, var(--color-ink) 8%, transparent);

@@ -201,7 +201,7 @@
   display: grid;
   width: min(100%, 36rem);
   margin: 0;
-  border-radius: 28px;
+  border-radius: var(--radius-shell);
   overflow: hidden;
   touch-action: pan-y;
   box-shadow:

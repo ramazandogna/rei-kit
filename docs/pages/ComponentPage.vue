@@ -452,7 +452,7 @@ watch(
 .pair-key {
   padding: 0 5px;
   border: 1px solid var(--color-hair);
-  border-radius: 4px;
+  border-radius: var(--radius-cell);
   font-size: 11px;
   color: var(--color-ink-soft);
 }

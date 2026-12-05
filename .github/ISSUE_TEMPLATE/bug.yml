@@ -51,5 +51,5 @@ body:
     id: where
     attributes:
       label: Where it happens
-      description: Browser and platform, and whether it also happens on the showcase site.
-      placeholder: 'Safari 18, iPhone — also on ramazandogna.github.io/rei-kit'
+      description: Browser and platform, and whether it also happens on the docs site.
+      placeholder: 'Safari 18, iPhone — also on rei-kit.vercel.app'

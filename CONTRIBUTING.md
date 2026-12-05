@@ -61,6 +61,25 @@ clone type-checks. Do not edit them by hand.
    `size`, `v-model`, `*Label` props for every built-in text, colour and radius
    roles instead of values.
 
+## Design rules
+
+The same rules hold in `src/` and in the docs site, because the site is the
+first app built on the kit. A theme changes the look by changing a token;
+a raw value in a component is a place where it cannot.
+
+| Concern | Use                                                                                                                                                                | Not                                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| Radius  | A role: `rounded-cell` (chips, keys), `rounded-control` (inputs, buttons), `rounded-card`, `rounded-shell` (sheets, stages), `rounded-pill` (pill-shaped controls) | `rounded-xl`, `border-radius: 8px` |
+| Circle  | `rounded-full`, only for something that is a circle at every theme (a dot, an avatar)                                                                              | `rounded-full` on a pill control   |
+| Colour  | A role token: `bg-surface`, `text-ink`, `text-ink-soft`, `bg-primary`, `text-on-primary`, `border-hair`                                                            | `text-white`, a hex value          |
+| Spacing | The 4px grid, with the 2px half-steps Tailwind has (`1.5`, `2.5`, `3.5`). A bordered chip may take 1px off its padding so its outer box lands on the grid          | 5px, 7px, 9px of padding           |
+| Type    | The site's scale (`--site-text-xs` … `--site-text-h1`); the kit's components inherit                                                                               | A new `font-size` per component    |
+| Motion  | `--duration-*` and `--ease-*` in the kit, `--site-dur-*` and `--site-ease-*` in the site; all of them collapse under `prefers-reduced-motion`                      | A literal `300ms ease`             |
+| Shadow  | `shadow-(--shadow-card)` and the other shadow tokens                                                                                                               | `shadow-lg`                        |
+
+`src/__tests__/appearance.spec.ts` fails when a component reads a radius the
+tokens do not declare.
+
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/), one change per commit.

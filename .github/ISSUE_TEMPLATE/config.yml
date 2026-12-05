@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Every component, live
-    url: https://ramazandogna.github.io/rei-kit/
+    url: https://rei-kit.vercel.app/
     about: The gallery is the documentation — every prop is generated from the source.
   - name: Reporting a vulnerability
     url: https://github.com/ramazandogna/rei-kit/security/advisories/new

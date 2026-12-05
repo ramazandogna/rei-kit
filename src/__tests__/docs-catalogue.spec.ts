@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 import * as kit from '../index'
@@ -276,6 +278,20 @@ describe('the benchmark the evidence section reads', () => {
 
         expect(printed, `${row.name} at ${total} is not in README.md`).toBe(true)
       }
+    }
+  })
+
+  it('is the same chart the README shows', async () => {
+    /* The chart is an SVG file, which reads nothing either: redrawn from
+       `results.json` here, it has to match what is committed. */
+    const chart = pathToFileURL(resolve('bench/chart.mjs')).href
+    const { render } = (await import(/* @vite-ignore */ chart)) as {
+      render: (data: typeof results, theme: string) => string
+    }
+
+    for (const theme of ['light', 'dark']) {
+      const committed = readFileSync(`.github/assets/size-${theme}.svg`, 'utf8')
+      expect(committed, `run: node bench/chart.mjs`).toBe(render(results, theme))
     }
   })
 

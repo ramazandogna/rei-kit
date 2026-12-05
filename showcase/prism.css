@@ -693,3 +693,39 @@
     transition: none;
   }
 }
+
+/* The intro (PrismHero `intro`): blurred and tiled, then clear, then the tour.
+   `veiled` is the first frame; `clearing` transitions the blur away while the
+   frosted tiles drop out one by one in a scattered order. */
+.prism-stage.is-intro-veiled .prism-layer,
+.prism-stage.is-intro-clearing .prism-layer {
+  transition: filter 1800ms var(--site-ease-out, ease-out);
+}
+.prism-stage.is-intro-veiled .prism-layer {
+  filter: blur(18px) saturate(1.3);
+}
+.prism-stage.is-intro-clearing .prism-layer {
+  filter: blur(0);
+}
+.prism-mosaic {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  pointer-events: none;
+}
+.prism-mosaic span {
+  background: color-mix(in oklab, var(--color-surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--color-ink) 8%, transparent);
+  transition:
+    opacity 700ms var(--site-ease-out, ease-out),
+    scale 700ms var(--site-ease-out, ease-out);
+}
+.prism-stage.is-intro-clearing .prism-mosaic span {
+  opacity: 0;
+  scale: 0.85;
+}

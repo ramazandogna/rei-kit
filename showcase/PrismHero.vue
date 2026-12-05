@@ -19,7 +19,7 @@ import './prism.css'
 
 /**
  * "Change one attribute." The Prism: one card cut into four strips, each in a
- * different material. Plays once per session from CSS alone, then rests.
+ * different material. Opens blurred behind a mosaic, clears, then tours.
  * Pure show: the seams move on their own and nothing on the stage is a control, so the
  * look is changed from the header and the dock, never by a stray tap here. Each strip carries
  * a fixed label that the curtain covers and reveals.
@@ -27,27 +27,30 @@ import './prism.css'
 const material = useMaterial()
 const palette = usePalette()
 
-const KEY = 'rei-prism-played'
-function played() {
-  try {
-    return sessionStorage.getItem(KEY) === '1'
-  } catch {
-    return false
-  }
-}
-/* A phone, or a reader who asked for less motion, gets the clearest still
-   frame (all four materials in equal parts) and starts the tour themselves. */
-const still =
-  reduceMotion() ||
-  (typeof matchMedia === 'function' && matchMedia('(max-width: 39.99rem)').matches)
-const rest = ref(still || played())
-onMounted(() => {
-  try {
-    sessionStorage.setItem(KEY, '1')
-  } catch {
-    // Replay is a convenience.
-  }
-})
+/* Only a reader who asked for less motion gets the still frame (all four
+   materials in equal parts) and starts the tour themselves. Everyone else,
+   phones included, gets the intro below and then the tour: a still frame of
+   four slices read as a broken layout, the moving one reads as the point. */
+const still = reduceMotion()
+/* The intro replaces the CSS first run, so the tour always starts from rest. */
+const rest = ref(true)
+
+/* The intro, once the loader has gone: the stage arrives blurred behind a
+   mosaic of frosted tiles, the blur clears while the tiles drop away in a
+   scattered order, and only then does the tour begin — so nobody opens the
+   page to a large thing already moving. */
+const MOSAIC_COLS = 6
+const MOSAIC_ROWS = 5
+const tiles = Array.from({ length: MOSAIC_COLS * MOSAIC_ROWS }, (_, i) => ({
+  i,
+  // A fixed scatter (not random), so server and client render the same.
+  delay: 200 + ((i * 7) % (MOSAIC_COLS * MOSAIC_ROWS)) * 40,
+}))
+const intro = ref<'off' | 'veiled' | 'clearing'>(still ? 'off' : 'veiled')
+/* A beat veiled, then about two seconds clearing, then the tour. */
+const VEIL_MS = 350
+const INTRO_MS = 2900
+let introStart: ReturnType<typeof setTimeout> | undefined
 
 const stage = useTemplateRef<HTMLElement>('stage')
 const hero = useTemplateRef<HTMLElement>('hero')
@@ -130,7 +133,12 @@ function tourTick() {
 function play() {
   if (tourTimer) return
   playing.value = true
-  tourTick()
+  /* The transition classes go on a frame before the first move. Added in the
+     same frame, a phone browser skipped the transition and the slices
+     appeared already at the first step instead of gliding from rest. */
+  stage.value?.classList.add('is-auto')
+  bands.value?.classList.add('is-auto')
+  requestAnimationFrame(() => requestAnimationFrame(tourTick))
   tourTimer = setInterval(tourTick, 2600)
 }
 function pause() {
@@ -156,9 +164,16 @@ onMounted(() => {
     seen = new IntersectionObserver(([entry]) => (onScreen = entry?.isIntersecting ?? true))
     seen.observe(stage.value)
   }
-  if (!still) tourStart = setTimeout(play, rest.value ? 900 : 3200)
+  if (!still) {
+    introStart = setTimeout(() => (intro.value = 'clearing'), VEIL_MS)
+    tourStart = setTimeout(() => {
+      intro.value = 'off'
+      play()
+    }, INTRO_MS)
+  }
 })
 onBeforeUnmount(() => {
+  clearTimeout(introStart)
   narrow?.removeEventListener('change', syncOrientation)
   narrow?.removeEventListener('change', layoutBands)
   layoutObserver?.disconnect()
@@ -292,7 +307,7 @@ const count = computed(() => COMPONENT_COUNT)
     </div>
 
     <div class="prism-wrap">
-      <figure ref="stage" class="prism-stage">
+      <figure ref="stage" class="prism-stage" :class="`is-intro-${intro}`">
         <figcaption class="sr-only">
           The same card shown in four materials: quiet, glass, brutal and soft.
         </figcaption>
@@ -307,6 +322,9 @@ const count = computed(() => COMPONENT_COUNT)
         >
           <PrismCard />
           <span class="prism-tag site-mono">{{ m }}</span>
+        </div>
+        <div v-if="intro !== 'off'" class="prism-mosaic" aria-hidden="true">
+          <span v-for="t in tiles" :key="t.i" :style="{ transitionDelay: `${t.delay}ms` }" />
         </div>
         <span
           v-for="(_, i) in SEAMS"

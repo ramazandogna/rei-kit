@@ -20,9 +20,9 @@ export interface RouteMeta {
 
 export const HOME_META: RouteMeta = {
   path: '',
-  title: 'rei-kit — accessible, AI-ready Vue 3 + Tailwind 4 library',
+  title: 'rei-kit — AI-friendly modern Vue UI kit for Vue 3 + Tailwind 4',
   description:
-    '123 accessible Vue 3 components for Tailwind CSS 4. TypeScript-first, AI-ready with llms.txt, 1.3 KB per button. Four materials, ten WCAG palettes, dark mode.',
+    'An AI-friendly, modern Vue UI kit: 123 accessible Vue 3 components for Tailwind CSS 4. JSDoc on every prop, llms.txt, TypeScript-first, 1.3 KB per button. Glass, brutal, soft and quiet materials, ten WCAG palettes, dark mode.',
   crumbs: [],
 }
 
@@ -30,7 +30,7 @@ export const STATIC_META: RouteMeta[] = [
   HOME_META,
   {
     path: 'components',
-    title: 'All 120 Vue 3 components — rei-kit',
+    title: 'All 123 Vue 3 components — rei-kit, the AI-friendly Vue UI kit',
     description:
       'Browse every rei-kit component by category: forms, overlays, navigation, data tables and charts, motion and app shells. Each one is accessible, typed and themed by role for Tailwind CSS 4.',
     crumbs: [{ name: 'Components', path: 'components' }],

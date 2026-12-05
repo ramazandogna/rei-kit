@@ -1,3 +1,6 @@
+# Search engines and AI crawlers are welcome: the docs are written to be read
+# by both. A short map for language models is at /llms.txt, every component
+# with its summary at /llms-full.txt.
 User-agent: *
 Allow: /
 

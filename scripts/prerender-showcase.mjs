@@ -19,7 +19,7 @@ import { fileURLToPath, URL } from 'node:url'
  * - one static page per component at `c/<Name>/`, with its summary, its real
  *   prop table as a `<table>` and its usage sample as `<pre>` — no
  *   JavaScript, so it is instant and indexable as-is,
- * - the list of all 120 names into the placeholder in `index.html`, so the
+ * - the list of every component name into the placeholder in `index.html`, so the
  *   shell a crawler gets before hydration names every part,
  * - `sitemap.xml`.
  *

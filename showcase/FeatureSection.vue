@@ -32,7 +32,7 @@ const BLOCKS = [
 
 const WEIGHTS = [
   { value: '1.3 KB', label: 'a BaseButton' },
-  { value: '3.7 KB', label: 'button + input + modal' },
+  { value: '3.6 KB', label: 'button + input + modal' },
   { value: '27.9 KB', label: 'same three in Element Plus' },
   { value: '54.9 KB', label: 'same three in PrimeVue' },
 ] as const
@@ -43,7 +43,7 @@ const WEIGHTS = [
     <h2 id="fs-title" class="fs-title">Sharp as a razor.<span> Light as a feather.</span></h2>
     <p class="fs-lead">
       {{ COMPONENT_COUNT }} components. A BaseButton costs 1.3 KB of JavaScript; a button, input and
-      modal 3.7 KB; all components 59.1 KB (minified, gzipped, Vue excluded). The core CSS is 24.7
+      modal 3.6 KB; all components 59.1 KB (minified, gzipped, Vue excluded). The core CSS is 25.0
       KB, paid once.
     </p>
 
@@ -65,7 +65,7 @@ const WEIGHTS = [
         <h3>Light, measured</h3>
         <p>
           In our bench, the same three components take 27.9 KB in Element Plus and 54.9 KB in
-          PrimeVue, against 3.7 KB here.
+          PrimeVue, against 3.6 KB here.
         </p>
       </article>
     </div>

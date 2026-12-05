@@ -67,6 +67,32 @@ without.
 
 ---
 
+## 4.5.0
+
+**Fourteen new components, and the fixes a review of every preview found.**
+
+What you gain:
+
+- `ChatMessage`, `ChatThread`, `PromptInput`, `LineChart`, `Sparkline` and
+  `PricingCard` from `rei-kit`; `BentoGrid`, `BentoCell` and `Dock` from
+  `rei-kit/web`; `AnimatedBeam`, `BorderBeam`, `HeroBackdrop`,
+  `SpotlightCard` and `TiltCard` from `rei-kit/motion`.
+- `BaseCheckbox` and `BaseRadioGroup` draw their own controls, so they follow
+  the material and match each other — in `DataTable`, `AuthForm` and every
+  form of yours.
+- `ErrorSummary` no longer throws the page on submit: it scrolls only as far
+  as it must.
+- `BaseChip variant="outline"` for a row of filters, and a chosen chip now
+  fills whatever its tone.
+- `BaseSheet` and `TourShell` close on a click outside the column.
+  `TransferList` keeps its width as items move.
+- For demos and tests: `OfflineBanner offline`, `InstallPrompt open`,
+  `InstallSettings state`.
+
+What you have to do: nothing. No prop was renamed or removed. Expect the
+checkbox and radio to look drawn rather than native, and a sheet's dim to
+cover the whole window on a wide screen.
+
 ## 4.1.1
 
 **Take this one if 4.1.0 told you to move `motion.css`.** It was wrong:

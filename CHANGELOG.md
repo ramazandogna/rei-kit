@@ -5,7 +5,9 @@ minor adds, a patch fixes, and neither changes what a component renders for
 the same input. A breaking change waits for a major and arrives with its
 reason here.
 
-## Unreleased — fourteen new parts, and every preview usable
+## 4.5.0 — 2026-12-05
+
+**Fourteen new parts, and every preview usable.**
 
 Fourteen components: `ChatMessage`, `ChatThread`, `PromptInput`,
 `LineChart`, `Sparkline` and `PricingCard` in `rei-kit`; `BentoGrid`,
@@ -47,7 +49,7 @@ Reviewing every preview on the redesigned site found these in the kit:
 No prop was renamed or removed. Hibi and Kakei pass their full gate against
 the packed tarball.
 
-## Unreleased — the first paint is a page, not raw text
+### The first paint is a page, not raw text
 
 The showcase is a client-rendered app whose shell carries real text so a
 crawler has something to read. That text had no classes — the stylesheet is
@@ -81,7 +83,7 @@ look at what a slow connection looks at. The first version of its theme check
 passed with the bootstrap deleted — the assertion retried until Vue mounted
 and set the class itself.
 
-## Unreleased — the prop playground is gone
+### The prop playground is gone
 
 **It made every component look broken, which is the opposite of what a
 documentation page is for.**

@@ -6,12 +6,10 @@ import {
   CopyButton,
   MATERIALS,
   PALETTES,
-  applyMaterial,
   applyPalette,
   useMaterial,
   usePalette,
 } from '../src/index'
-import type { Material } from '../src/index'
 import { HeroBackdrop } from '../src/motion/index'
 import { HOME_H1 } from './home-content'
 import { COMPONENT_COUNT } from './site'
@@ -22,7 +20,9 @@ import './prism.css'
 /**
  * "Change one attribute." The Prism: one card cut into four strips, each in a
  * different material. Plays once per session from CSS alone, then rests.
- * Seams drag (pointer and keyboard); a strip switches the site. Each strip carries a fixed label that the curtain covers and reveals.
+ * Pure show: the seams move on their own and nothing on the stage is a control, so the
+ * look is changed from the header and the dock, never by a stray tap here. Each strip carries
+ * a fixed label that the curtain covers and reveals.
  */
 const material = useMaterial()
 const palette = usePalette()
@@ -53,9 +53,7 @@ const stage = useTemplateRef<HTMLElement>('stage')
 const hero = useTemplateRef<HTMLElement>('hero')
 const bands = useTemplateRef<HTMLElement>('bands')
 const pos = ref([25, 50, 75])
-const dragging = ref(0)
 const vertical = ref(false)
-const GAP = 8
 
 function syncOrientation() {
   vertical.value = typeof matchMedia === 'function' && matchMedia('(max-width: 39.99rem)').matches
@@ -65,14 +63,6 @@ syncOrientation()
    visit to `/` left one more listener on the media query list. */
 const narrow = typeof matchMedia === 'function' ? matchMedia('(max-width: 39.99rem)') : undefined
 
-function setSeam(i: number, value: number) {
-  const lo = i === 0 ? GAP : pos.value[i - 1]! + GAP
-  const hi = i === 2 ? 100 - GAP : pos.value[i + 1]! - GAP
-  const next = [...pos.value]
-  next[i] = Math.min(hi, Math.max(lo, value))
-  pos.value = next
-  paint()
-}
 function paint() {
   const el = stage.value
   if (!el) return
@@ -107,13 +97,6 @@ function layoutBands() {
   })
 }
 let layoutObserver: ResizeObserver | undefined
-
-function pct(event: PointerEvent | MouseEvent) {
-  const r = stage.value!.getBoundingClientRect()
-  return vertical.value
-    ? ((event.clientY - r.top) / r.height) * 100
-    : ((event.clientX - r.left) / r.width) * 100
-}
 
 /* The tour: once the intro has played, the seams glide on their own so each
    material takes the stage in turn — no dragging needed, which is what a
@@ -159,12 +142,6 @@ function toggleTour() {
   if (playing.value) pause()
   else play()
 }
-function takeOver() {
-  if (tourStart) clearTimeout(tourStart)
-  pause()
-  stage.value?.classList.remove('is-auto')
-  bands.value?.classList.remove('is-auto')
-}
 onMounted(() => {
   narrow?.addEventListener('change', syncOrientation)
   narrow?.addEventListener('change', layoutBands)
@@ -191,56 +168,6 @@ onBeforeUnmount(() => {
   if (tourStart) clearTimeout(tourStart)
   pause()
 })
-
-function down(i: number, event: PointerEvent) {
-  /* A finger on a phone is scrolling the page, not grabbing a seam. */
-  if (event.pointerType === 'touch') return
-  event.preventDefault()
-  takeOver()
-  dragging.value = i + 1
-  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
-}
-function move(i: number, event: PointerEvent) {
-  if (dragging.value === i + 1) setSeam(i, pct(event))
-}
-function up() {
-  dragging.value = 0
-}
-function key(i: number, event: KeyboardEvent) {
-  const along = vertical.value ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight']
-  const k = event.key
-  let next: number | undefined
-  const step = event.shiftKey ? 10 : 2
-  if (k === along[0]) next = pos.value[i]! - step
-  else if (k === along[1]) next = pos.value[i]! + step
-  else if (k === 'Home') next = -100
-  else if (k === 'End') next = 200
-  if (next === undefined) return
-  event.preventDefault()
-  takeOver()
-  setSeam(i, next)
-}
-function reset() {
-  const el = stage.value
-  if (!el) return
-  el.classList.add('is-reset')
-  pos.value = [25, 50, 75]
-  paint()
-  setTimeout(() => el.classList.remove('is-reset'), 400)
-}
-
-function pick(m: Material, origin?: { x: number; y: number }) {
-  seam(() => {
-    material.value = m
-    applyMaterial(m)
-  }, origin)
-}
-function clickStage(event: MouseEvent) {
-  if ((event.target as HTMLElement).closest('.prism-seam')) return
-  const p = pct(event)
-  const i = p < pos.value[0]! ? 0 : p < pos.value[1]! ? 1 : p < pos.value[2]! ? 2 : 3
-  pick(MATERIALS[i]!, { x: event.clientX, y: event.clientY })
-}
 
 const pie = (swatch: readonly string[]) =>
   `conic-gradient(from -45deg, ${swatch[0]} 0 25%, ${swatch[1]} 0 50%, ${swatch[2]} 0 75%, ${swatch[3]} 0)`
@@ -361,11 +288,11 @@ const count = computed(() => COMPONENT_COUNT)
         </div>
         <RouterLink to="/components" class="prism-link focus-ring">Browse components →</RouterLink>
       </div>
-      <p class="prism-hint">Tap a strip to wear it · ⌘K to search</p>
+      <p class="prism-hint">⌘K to search</p>
     </div>
 
     <div class="prism-wrap">
-      <figure ref="stage" class="prism-stage" @click="clickStage">
+      <figure ref="stage" class="prism-stage">
         <figcaption class="sr-only">
           The same card shown in four materials: quiet, glass, brutal and soft.
         </figcaption>
@@ -382,24 +309,11 @@ const count = computed(() => COMPONENT_COUNT)
           <span class="prism-tag site-mono">{{ m }}</span>
         </div>
         <span
-          v-for="(pair, i) in SEAMS"
+          v-for="(_, i) in SEAMS"
           :key="i"
           class="prism-seam"
-          :class="{ 'is-drag': dragging === i + 1 }"
           :data-n="i + 1"
-          role="separator"
-          tabindex="0"
-          :aria-orientation="vertical ? 'horizontal' : 'vertical'"
-          :aria-label="`Seam between ${pair[0]} and ${pair[1]}`"
-          aria-valuemin="8"
-          aria-valuemax="92"
-          :aria-valuenow="Math.round(pos[i]!)"
-          @pointerdown="down(i, $event)"
-          @pointermove="move(i, $event)"
-          @pointerup="up"
-          @pointercancel="up"
-          @keydown="key(i, $event)"
-          @dblclick="reset"
+          aria-hidden="true"
         />
       </figure>
 

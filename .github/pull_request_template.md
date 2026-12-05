@@ -5,12 +5,13 @@
 
 ## Checks
 
-- [ ] `pnpm check` passes locally (format, lint, three type-checks, tests, build, size)
+- [ ] `pnpm check` passes locally (format, lint, three type-checks, tests, build, public API, size)
 - [ ] Commit messages follow Conventional Commits (see CONTRIBUTING.md)
 - [ ] If it changes behaviour: a test that fails without the change
 - [ ] If it adds a component: an export, a line in `public-api.spec.ts`, a sample in
       `docs/examples/` and a behaviour test (see CONTRIBUTING.md)
-- [ ] If an app can notice it: entries in `CHANGELOG.md` and `PATCHNOTES.md`
+- [ ] If an app can notice it: a `CHANGELOG.md` entry, with what to do under `### Upgrading`
+- [ ] If the public API changed: `pnpm api:update` and the `api/surface.json` diff committed
 - [ ] No English defaults, no colour literals, and every hand-drawn control has a focus ring
 
 <!-- The last one is enforced by tests, but knowing why beats being told:

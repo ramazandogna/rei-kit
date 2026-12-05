@@ -5,6 +5,22 @@ minor adds, a patch fixes, and neither changes what a component renders for
 the same input. A breaking change waits for a major and arrives with its
 reason here.
 
+## Unreleased
+
+- **`LineChart`**: `min` above `max` flips the axis, for a measure where less
+  is better. It always worked; it is now documented and tested.
+- **Release safety.** `api/surface.json` records the public surface of the
+  built package, and CI fails on an unrecorded change; a breaking one needs a
+  major version, and a tag whose bump is too small is not published. Every
+  pull request also installs the packed tarball into a fixture app and builds
+  it. The external-app check is advisory and no longer blocks anything.
+- `PATCHNOTES.md` is folded into this file: each release's "what you have to
+  do" is now its `### Upgrading` section.
+
+### Upgrading
+
+Nothing.
+
 ## 4.7.0 — 2026-12-05
 
 **Fixes found by using the parts the way an app does, and a fifth radius role.**
@@ -38,6 +54,13 @@ reason here.
 
 Every fix has a test that fails without it.
 
+### Upgrading
+
+Nothing. One visible change: under `brutal`, pill
+controls (chips, the floating button, tab pills, close buttons) are now
+square like everything else in that material. To keep them round there, set
+`--radius-pill: 9999px` on `[data-material='brutal']`.
+
 ## 4.6.0 — 2026-12-05
 
 **Three parts for long pages: where you are, and the way back.**
@@ -63,6 +86,10 @@ Every fix has a test that fails without it.
   reduced motion and system text colour in forced colours; holds on hover.
 
 Size: all components 60.2 KB of JS (+1.1 KB), core CSS 25.8 KB (+0.8 KB).
+
+### Upgrading
+
+Nothing. Additive only.
 
 ## 4.5.0 — 2026-12-05
 
@@ -167,6 +194,12 @@ to use, and it is proven to run.
 The package itself is unchanged; this is the documentation site only. Kept
 from the same work: the component filter in the API reference, and the
 summary line now renders its backticks as code instead of printing them.
+
+### Upgrading
+
+Nothing. No prop was renamed or removed. Expect the
+checkbox and radio to look drawn rather than native, and a sheet's dim to
+cover the whole window on a wide screen.
 
 ## 4.4.0 — 2026-10-04
 
@@ -326,6 +359,11 @@ stylesheet has the material's rule *later* in both orders, so the first
 measurement said there was nothing wrong. Only the computed value tells the
 truth.
 
+### Upgrading
+
+Nothing if you import `rei-kit/mobile.css` or
+`rei-kit/web.css` — a preset orders its own parts and is not asked.
+
 ## 4.0.0 — 2026-10-03
 
 **Two components were painting a surface with its parts, and ignored the
@@ -375,6 +413,18 @@ shipped to anybody. The showcase now runs it in the kit's own suite, so a
 rule that would report somebody else's workspace reports the kit's site
 first.
 
+### Upgrading
+
+Look at a segmented control in whichever material
+you use, and at the tour shell if you have one. If you want either without
+the material's edge, set its own hook: `[--control-border-width:0px]`.
+
+And if you have ever written `bg-surface` or `bg-canvas` in your own
+components without `surface`, `control` or `canvas` beside it, this is worth
+a search: three apps in this family were doing it, and every one of those
+elements is a surface that stopped following the page. A bare `border-hair`
+is fine — that is the divider token doing its job.
+
 ## 3.7.0 — 2026-10-03
 
 **`checkStyling` learned the one that only an app had found.**
@@ -394,6 +444,17 @@ wolf is worse than no check, so there is now a case for each half.
 
 It also reads both shapes, which the hand-written copy did not: the roles in
 the `:where` block were never compared there at all.
+
+### Upgrading
+
+Run the check. If it names a role, add it to your
+own `.dark` block with the value you meant:
+
+```css
+.dark {
+  --color-muted: #12303a;
+}
+```
 
 ## 3.6.0 — 2026-10-03
 
@@ -424,6 +485,11 @@ written in. A caller who has taken the surface and the control's classes has
 taken the floor with them, so the kit stops asserting it rather than overrule
 them. Keep the control at 16px or more.
 
+### Upgrading
+
+Nothing. A field you pass no `controlClass` to
+renders exactly what it did.
+
 ## 3.5.0 — 2026-10-03
 
 **`rei-kit/check` — the install's own wiring, asserted by your test suite.**
@@ -452,6 +518,10 @@ separately.
 It takes two strings and touches nothing else: no file reading, no DOM, no
 build. The entry exists so a test can import it without an app bundling it.
 
+### Upgrading
+
+Nothing, unless you want the check.
+
 ## 3.4.0 — 2026-10-03
 
 **A field can be focused by the screen that owns it.**
@@ -470,6 +540,10 @@ this."* It can now.
 
 `ErrorSummary` has exposed `focus` since it existed; this is the same need
 from the other end, and the grouped shape an addon produces is reached too.
+
+### Upgrading
+
+Nothing.
 
 ## 3.3.0 — 2026-10-03
 
@@ -502,6 +576,11 @@ now, like everything else. Nothing in the package changed; the site did, and
 `browser/direction.spec.ts` presses the key in both directions so it cannot
 come back.
 
+### Upgrading
+
+Nothing. Without the prop, `CopyButton` renders
+exactly what it did.
+
 ## 3.2.1 — 2026-10-02
 
 **`animate-pulse-soft` was below AA in three palettes, and the check that
@@ -527,6 +606,15 @@ named cases every time.
 safe, but `ink-soft` is secondary text sitting near the floor by design and
 any fade takes it under. The showcase was doing this — the pulse was on the
 words — and now breathes the indicator beside them instead.
+
+### Upgrading
+
+Look at anywhere you put `animate-pulse-soft` on
+text and move it onto the indicator instead — a dot, a badge, something with
+its own ground. 0.88 keeps `ink` safe, but `ink-soft` sits near the contrast
+floor by design and any fade at all takes it under, so this is a rule rather
+than a number. The pulse itself is slightly shallower than it was; nothing
+else moves.
 
 ## 3.2.0 — 2026-10-02
 
@@ -561,6 +649,11 @@ seven of them had Turkish in them. Three of those were right to keep — a
 list of languages names each in its own, and a person or a country keeps its
 name.
 
+### Upgrading
+
+Nothing. Left out, `fieldId` behaves as before and
+each field generates its own id.
+
 ## 3.1.0 — 2026-10-02
 
 **`BaseInput` takes something attached to it.**
@@ -582,6 +675,11 @@ What goes in a slot is the app's, including whether a reader hears it: a `₺`
 beside a field labelled "Amount" is decoration and belongs behind
 `aria-hidden`, while a unit that is the only place "kilograms" appears
 belongs in the label instead. The kit cannot tell those apart.
+
+### Upgrading
+
+Nothing. `variant="unstyled"` has no surface to
+attach an addon to and does not grow one.
 
 ## 3.0.0 — 2026-09-29
 
@@ -647,6 +745,17 @@ Every control is derived from the same generated catalogue the prop table
 reads, so a component that grows a variant grows a button for it without
 anybody adding one, and the playground cannot offer a prop the component
 does not have.
+
+### Upgrading
+
+1. **Search for `class` and `style` on those three components.** A layout
+   class (`mt-*`, `mb-*`, `col-span-*`, `flex-1`) was already landing in the
+   wrong place and now lands in the right one — leave it. A class meant for
+   the input itself (`w-32`, `text-center`, `font-mono`) now applies to the
+   field, and has to move.
+2. **Nothing for the radii.** One corner changes: a `variant="link"` button
+   goes from 2px to 3px. The other four shapes are byte-for-byte what they
+   were.
 
 ## 2.25.0 — 2026-09-22
 
@@ -730,6 +839,12 @@ coloured. Nothing moves position, nothing changes size.
 
   `pnpm check` 1,333 → 1,443 tests. `pnpm test:browser` 7 passing of 28 →
   42 of 42.
+
+### Upgrading
+
+**Action required:** none in code. Look at any screen where you use
+`BaseBadge`, `BaseChip` or a coloured `PriceCard` icon, and regenerate
+visual baselines if you keep them.
 
 ## 2.24.0 — 2026-09-21
 
@@ -858,6 +973,12 @@ screen and four that did not.
   `BarChart` from the file the benchmark writes, and a test fails if that
   file names a version other than the one being published.
 
+### Upgrading
+
+**Action required:** none. Nothing renders differently for the same input in
+a left-to-right page with an unconstrained scroll area — and if yours was
+constrained, it now behaves the way you wrote it.
+
 ## 2.23.0 — 2026-09-21
 
 **The direction was never only a stylesheet.**
@@ -957,6 +1078,13 @@ field the kit had been shipping half of since it shipped `AuthForm`.
   that hit the timeout took the next hundred with it, under a message
   naming none of the components involved. Runs are now chained rather than
   raced. This is a test-suite change with no effect on the package.
+
+### Upgrading
+
+**Action required:** none, and nothing changes in a left-to-right app — the
+1148 tests that existed before this release still pass unaltered. If you
+support an RTL locale and were working around the old behaviour, remove the
+workaround.
 
 ## 2.22.0 — 2026-09-21
 
@@ -1069,6 +1197,12 @@ had been paying for and never receiving.
   `focusTarget`.** The `tabindex="-1"` trick is the same one in all three,
   and each fails the same invisible way without it.
 
+### Upgrading
+
+**Action required:** if you set `dir` yourself, you can stop. If your app is
+left-to-right only, you will see an explicit `dir="ltr"` appear on `<html>`
+and nothing else change.
+
 ## 2.21.0 — 2026-09-21
 
 **Two parts that were already in the codebase, one of them twice.**
@@ -1105,6 +1239,12 @@ had been paying for and never receiving.
   read from one internal `useVirtualWindow`. The refactor is arithmetic,
   not render: the combobox's own tests pass unchanged.
 
+### Upgrading
+
+**Action required:** none. `BaseTable`, `DataTable` and `CodeBlock` scroll
+through `ScrollArea` now; their focus stop became conditional, so a table of
+links no longer costs a Tab press for nothing.
+
 ## 2.20.0 — 2026-09-21
 
 **A year at a glance.**
@@ -1124,6 +1264,11 @@ had been paying for and never receiving.
 
   It was found the way the others were: Hibi had written the whole thing by
   hand in a file that already imports the kit.
+
+### Upgrading
+
+**Action required:** none. If you have a year heatmap of your own, this
+replaces it.
 
 ## 2.19.0 — 2026-09-21
 
@@ -1174,6 +1319,10 @@ had been paying for and never receiving.
   inert element cannot take focus — and that was worth writing once. Both
   components moved with their own tests unchanged.
 
+### Upgrading
+
+**Action required:** none.
+
 ## 2.18.1 — 2026-09-21
 
 **Two ARIA faults, and the check that can see them.**
@@ -1208,6 +1357,11 @@ had been paying for and never receiving.
   combobox with its list down — still need a real browser and each
   component's own behaviour test.
 
+### Upgrading
+
+**Action required:** none. Nothing moves and the pointer behaves exactly as
+before — both were keyed off a class, never off the attribute.
+
 ## 2.18.0 — 2026-09-20
 
 **A command menu that reads the request, not the string.**
@@ -1225,6 +1379,10 @@ had been paying for and never receiving.
   Found by using it: the showcase now runs its own command palette over all
   ninety-two components, and two-word searches were the first thing that
   failed.
+
+### Upgrading
+
+**Action required:** none. Anything that matched before still matches.
 
 ## 2.17.0 — 2026-09-20
 
@@ -1260,6 +1418,10 @@ had been paying for and never receiving.
   current step and steps ahead; a stepper drawn from history implies the
   reader can move through it.
 
+### Upgrading
+
+**Action required:** none.
+
 ## 2.16.0 — 2026-09-20
 
 **A colour, as a hex value.**
@@ -1292,6 +1454,10 @@ had been paying for and never receiving.
   forbids a hex in a component, and it is right to: black is as much a
   choice as any other. An unreadable value is handed to the native control
   empty, and what it shows then is the platform's decision.
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.15.0 — 2026-09-20
 
@@ -1326,6 +1492,10 @@ had been paying for and never receiving.
   bubble, so the tooltip is never lost, only still. Updates are held to one
   per frame, since `pointermove` fires far faster than the screen redraws.
 
+### Upgrading
+
+**Action required:** none.
+
 ## 2.14.0 — 2026-09-20
 
 **A mega menu, and it is not a menu.**
@@ -1358,6 +1528,10 @@ had been paying for and never receiving.
   suite: hovering the button opened the panel and the click that followed
   closed it again, so on a machine with a mouse the panel could not be
   opened by clicking at all. A test now does both halves in that order.
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.13.0 — 2026-09-20
 
@@ -1399,6 +1573,11 @@ renders anything.
   jsdom or on a server: the keyboard would have thrown where the test suite
   runs and where a page is prerendered.
 
+### Upgrading
+
+**Action required:** none. A combobox that asks for none of this is
+unchanged.
+
 ## 2.12.0 — 2026-09-20
 
 **A column that reads as one column.**
@@ -1420,6 +1599,10 @@ renders anything.
 - **`align: 'center'`** on a table column, alongside `start` and `end`. A
   status or an icon column belongs in the middle of its width, and writing
   that by hand was the thing the prop existed to prevent.
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.11.0 — 2026-09-20
 
@@ -1454,6 +1637,10 @@ renders anything.
   chosen, in `BaseListbox` and `BaseTree`. An option that is available says
   nothing about being disabled.
 
+### Upgrading
+
+**Action required:** none.
+
 ## 2.10.0 — 2026-09-20
 
 ### Added
@@ -1470,6 +1657,10 @@ renders anything.
   which reads as a selection — and in `TransferList` that made a just-moved
   item look chosen while the button beside it stayed disabled. The highlight
   now needs focus; the tick and the tint, which mean chosen, do not.
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.9.0 — 2026-09-20
 
@@ -1516,6 +1707,10 @@ building them.
   listbox: `multiple` always hands back an array, and only a single choice
   can be nothing.
 
+### Upgrading
+
+**Action required:** none.
+
 ## 2.8.0 — 2026-09-20
 
 **The desk-sized parts.** A table of real data, a list to choose from, and
@@ -1559,6 +1754,10 @@ everything the app can do behind one shortcut.
 - Size budgets rise with the numbers that moved them: the whole bundle to
   36.7 KB (budget 40), the core stylesheet to 16.7 (18), the presets to 19.3
   (21).
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.7.0 — 2026-09-20
 
@@ -1609,6 +1808,10 @@ one decision.
 - The all-components size budget rises from 32 to 37 KB: the ten add 2.9 KB
   together, about 0.3 KB each.
 
+### Upgrading
+
+**Action required:** none.
+
 ## 2.6.0 — 2026-09-20
 
 **Dates.** A calendar, and the field that opens one.
@@ -1650,6 +1853,10 @@ one decision.
 - The size budgets rise: the calendar's styles take the core stylesheet from
   13.9 to 14.4 KB (budget 16), and the two components take the whole bundle
   to 31.2 KB (budget 32).
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.5.0 — 2026-09-19
 
@@ -1696,6 +1903,10 @@ onClick } })` puts a button on the toast. The toast is dismissed first,
 Every one ships with a copyable sample in TypeScript and JavaScript, is
 clean under `strictTemplates`, renders on a server, and is driven by the
 keyboard in its tests.
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.4.1 — 2026-09-19
 
@@ -1757,6 +1968,13 @@ brand.**
   every frame between two integers is a fraction. It now counts with as many
   decimals as the value has, unless `format` says otherwise.
 
+### Upgrading
+
+**Action required:** none. `BaseInput`'s `v-model` now takes the type of
+whatever you bind — a string ref, a number ref, or a form library's
+`string | undefined` — and all three apps built on the kit pass their full
+checks against it unchanged.
+
 ## 2.3.1 — 2026-09-19
 
 **Documentation you can copy from.** No change to what the package renders
@@ -1791,6 +2009,10 @@ and the model types of `BaseInput`, `BaseTextarea` and `BaseRadioGroup`
 report errors. The kit's templates type-check under the default settings
 this repository uses. Tightening those types is recorded for a later
 release.
+
+### Upgrading
+
+**Action required:** none. Documentation only.
 
 ## 2.3.0 — 2026-09-19
 
@@ -1837,6 +2059,11 @@ to an app that uses all of them.
   and the showcase's link preview is checked against the package by a test.
   It said 53 in five places.
 
+### Upgrading
+
+**Action required:** none. On the presets the utilities are already there.
+On the individual imports, add `@import 'rei-kit/motion.css';` to use them.
+
 ## 2.2.0 — 2026-09-19
 
 **Two lines to install.**
@@ -1870,6 +2097,12 @@ to an app that uses all of them.
   finding the components would have passed every check. The first version of
   the check passed too: Tailwind was finding the classes in this repository's
   `src/` on its own.
+
+### Upgrading
+
+**Action required:** none. Your current imports keep working. To switch,
+replace them, `@source` included, with the preset line and keep your
+`@theme` after it.
 
 ## 2.1.0 — 2026-09-19
 
@@ -1912,6 +2145,10 @@ proof.
   is released first now.
 - **`BaseModal` trapped Tab but not a screen reader's virtual cursor**, which
   walks past keydown handlers. It makes the page inert as well.
+
+### Upgrading
+
+**Action required:** none.
 
 ## 2.0.0 — 2026-09-19
 
@@ -2020,6 +2257,22 @@ look if you need to.
   `SectionHeading` wanted a tone object, so no heading on it had a tone. It is
   in the gate and in CI now.
 
+### Upgrading
+
+**Action required — a short look, not a migration.** Nothing is removed or
+renamed, but the default look moved, which is why this is a major:
+
+- `warning` and `positive` buttons have dark text (white failed contrast)
+- dark mode has a lighter `primary`, `accent`, `negative` and `warning`
+- `negative` is a shade deeper, cards have a faint shadow, `StatCard` has a fill
+- an app test that asserts a kit component's exact classes may need updating
+
+To keep a 1.x value, override the token: `--shadow-card: none`,
+`--color-on-warning: #fff`, and so on.
+
+**To take it:** `pnpm add rei-kit@^2.0.0`. A `^1` range will not move on its
+own — that is semver doing its job.
+
 ## 1.0.3 — 2026-09-13
 
 No code changes. This release exists to make the published provenance true
@@ -2055,6 +2308,10 @@ already shipped costs more than it looks like it will.
   Each overlay now says what it is for and when to reach for it, the sheet says
   in as many words that its width is deliberate, and every demo names the
   keyboard behaviour worth testing.
+
+### Upgrading
+
+Nothing changes in the package.
 
 ## 1.0.1 — 2026-09-12
 
@@ -2099,6 +2356,10 @@ The showcase is a documentation site now rather than a long page.
   on a 390px screen is a menu with a page attached to it. It closes when you
   choose something, and while closed its links are `visibility: hidden` rather
   than merely off screen, so a Tab press cannot reach what nobody can see.
+
+### Upgrading
+
+Nothing changes in the package.
 
 ## 1.0.0 — 2026-09-12
 
@@ -2168,6 +2429,11 @@ them.
   component positioned absolutely needs a box of a fixed height and the table
   was inside it.
 
+### Upgrading
+
+`pnpm add rei-kit@^1.0.0`. Nothing is removed and nothing is
+renamed; if you are on 0.20.x this is a version bump and no more.
+
 ## 0.20.0 — 2026-09-12
 
 The three things standing between this and 1.0.0, and they were all the same
@@ -2229,6 +2495,10 @@ thing: a kit you cannot see, cannot read, and cannot finish a form with.
 - **The README contradicted itself** — a stale table from an earlier release sat
   four lines under the live one, answering the same question two ways.
 
+### Upgrading
+
+`pnpm add rei-kit@^0.20.0`. Nothing is removed.
+
 ## 0.19.0 — 2026-09-12
 
 The controls a kit is expected to have. Found by auditing the package the way
@@ -2281,6 +2551,10 @@ somebody installing it cold would read it, rather than by a consumer asking.
   utilities. Somebody reading the package cold met two different answers to the
   same question within four lines.
 
+### Upgrading
+
+`pnpm add rei-kit@^0.19.0`. Nothing is removed.
+
 ## 0.18.2 — 2026-09-12
 
 ### Fixed
@@ -2289,6 +2563,10 @@ somebody installing it cold would read it, rather than by a consumer asking.
   `title` slot and left the prop mandatory, so using the slot was a type error
   and the only way through it was passing both — the prop then rendered nowhere.
   It is optional now; pass exactly one.
+
+### Upgrading
+
+Take this with 0.18.1 if you use the slot.
 
 ## 0.18.1 — 2026-09-12
 
@@ -2303,6 +2581,10 @@ somebody installing it cold would read it, rather than by a consumer asking.
   Caught by a full-page screenshot comparison: the phone frames matched exactly
   and the wide ones came up 12px and 24px shorter, which is a heading that
   stopped growing.
+
+### Upgrading
+
+Nothing.
 
 ## 0.18.0 — 2026-09-12
 
@@ -2372,6 +2654,11 @@ the component, and the answer is the design below.
   accordion went unused for exactly that reason. Shipping the list without the
   row was the actual mistake.
 
+### Upgrading
+
+`pnpm add rei-kit@^0.18.0`. Nothing is removed, so nothing
+breaks.
+
 ## 0.17.2 — 2026-09-12
 
 ### Fixed
@@ -2389,6 +2676,11 @@ the component, and the answer is the design below.
 
   Verified the way the bug was found: by screenshot, not by test.
 
+### Upgrading
+
+Nothing. If you worked around 0.17.0 with a wrapper, you can
+drop it.
+
 ## 0.17.1 — 2026-09-12
 
 ### Fixed
@@ -2405,6 +2697,11 @@ sm:flex"` lost, and the bar appeared on a phone on top of the call to action.
   Found by comparing screenshots before and after adoption. It is invisible to
   types, to tests, and to a rendered-DOM comparison — the markup was right, and
   only the cascade was wrong.
+
+### Upgrading
+
+Nothing, unless you shipped 0.17.0 with a responsive class on
+`NavLinks` — in which case take this and drop the wrapper you needed.
 
 ## 0.17.0 — 2026-09-12
 
@@ -2463,6 +2760,11 @@ rule asks for, and they did not survive it:
 A kit that ships a component nobody reached for is a kit guessing at a shape,
 and `BaseRadioGroup` is already one standing reminder of that.
 
+### Upgrading
+
+`pnpm add rei-kit@^0.17.0`. Nothing is removed, so nothing
+breaks.
+
 ## 0.16.1 — 2026-09-12
 
 ### Fixed
@@ -2476,6 +2778,10 @@ and `BaseRadioGroup` is already one standing reminder of that.
   Caught by comparing the rendered DOM before and after the extraction, which is
   the only thing that would have caught it — it is invisible to types, to tests
   that do not look, and to anyone using a mouse.
+
+### Upgrading
+
+Nothing, unless you shipped 0.16.0 — in which case take this.
 
 ## 0.16.0 — 2026-09-12
 
@@ -2546,6 +2852,11 @@ to 300 lines each and kept in step by hand.
   `<Transition>` is actually told to do nothing: an unnamed one still runs a
   default `v-*` animation. Both apps derived this in the same three lines.
 
+### Upgrading
+
+`pnpm add rei-kit@^0.16.0`. Nothing is removed, so nothing
+breaks.
+
 ## 0.15.0 — 2026-09-12
 
 The auth pack. A sign-in screen written four times across three apps.
@@ -2614,6 +2925,13 @@ is that anything carrying one stays in the app that owns it. With `fieldErrors`
 shipped, what remains in each app is fourteen lines that state its own password
 policy — which is a thing worth being able to read in the app.
 
+### Upgrading
+
+`pnpm add rei-kit@^0.15.0`. Nothing is removed, so nothing
+breaks. If you are replacing a vee-validate login view, `validate` plus
+`fieldErrors` does what `useForm` and `toTypedSchema` were doing and you can
+drop both packages.
+
 ## 0.14.1 — 2026-09-10
 
 ### Fixed
@@ -2629,6 +2947,11 @@ policy — which is a thing worth being able to read in the app.
 
   An app that already styles its own slide transition is unaffected: a scoped
   rule outranks an unscoped one.
+
+### Upgrading
+
+Nothing, unless your guide's slides had no animation, in which
+case they now have one.
 
 ## 0.14.0 — 2026-09-10
 
@@ -2665,6 +2988,10 @@ The rest of what the two phone apps had written twice.
   somebody who tapped "Not now" and changed their mind has nowhere to go. It
   renders nothing where installing is neither possible nor already done, since
   a settings group that says "you cannot install this" is worse than silence.
+
+### Upgrading
+
+Nothing.
 
 ## 0.13.0 — 2026-09-10
 
@@ -2709,6 +3036,10 @@ in step.
   `open` and emits `update`. That split is honest anyway: whether an update is
   waiting is the app's business, what the card looks like is the kit's.
 
+### Upgrading
+
+Nothing. Both are new entries; the main barrel is unchanged.
+
 ## 0.12.1 — 2026-09-10
 
 ### Changed
@@ -2723,6 +3054,10 @@ in step.
   div it exists to remove is one you skip, which is what all three apps did.
 
   Found immediately after 0.12.0 by trying to adopt it.
+
+### Upgrading
+
+Nothing, unless you were styling `> div` inside a plain card.
 
 ## 0.12.0 — 2026-09-10
 
@@ -2758,6 +3093,11 @@ having.
   wrapper. Both read `--measure-page`, so they cannot disagree. The component
   stays for the case where the container _is_ the element.
 
+### Upgrading
+
+Nothing, but the default padding changed from `px-5 py-4` to
+`p-4`. Nothing was using it, which is the point.
+
 ## 0.11.3 — 2026-09-10
 
 ### Added
@@ -2772,6 +3112,10 @@ having.
   `secondary`, and `chip-on` was `border-primary bg-primary text-white`, which
   is `secondary` pressed. The whole `:class="on ? 'chip-on' : 'chip-off'"`
   becomes `:pressed="on"`, and the button gains the `aria-pressed` it never had.
+
+### Upgrading
+
+Nothing.
 
 ## 0.11.2 — 2026-09-10
 
@@ -2790,6 +3134,11 @@ having.
   against soft — which is the difference between a control waiting to be used
   and one that is merely available.
 
+### Upgrading
+
+Nothing, unless you were relying on a quiet _text_ button
+staying flat on hover — use `link` for that.
+
 ## 0.11.1 — 2026-09-10
 
 ### Added
@@ -2807,6 +3156,10 @@ having.
 
   As an icon it tints its own fill rather than borrowing the neutral one: a red
   glyph on a grey wash reads as two different states at once.
+
+### Upgrading
+
+Nothing.
 
 ## 0.11.0 — 2026-09-10
 
@@ -2856,6 +3209,10 @@ as a specification rather than as app code, three answers fell out.
   and is not found is not much better than one that does not exist, which is
   what the showcase is for.
 
+### Upgrading
+
+Nothing.
+
 ## 0.10.1 — 2026-09-10
 
 ### Changed
@@ -2868,6 +3225,10 @@ as a specification rather than as app code, three answers fell out.
   the same reason.
 
   A type parameter widened: nothing that compiles today stops compiling.
+
+### Upgrading
+
+Nothing. The type only widened.
 
 ## 0.10.0 — 2026-09-10
 
@@ -2885,6 +3246,10 @@ as a specification rather than as app code, three answers fell out.
   This is the second of the two completeness tests the kit writes down for a
   primitive — _can the app take the behaviour without the appearance?_ — and
   the form controls were failing it while the button had already been fixed.
+
+### Upgrading
+
+Nothing. `default` is what you have.
 
 ## 0.9.1 — 2026-09-10
 
@@ -2911,6 +3276,10 @@ as a specification rather than as app code, three answers fell out.
   `url`, `date`, `time` and `datetime-local` join the four it had. The missing
   ones were the ones being hand-written: `date` and `search` three times each
   and `url` twice, in files that already imported this component.
+
+### Upgrading
+
+Nothing.
 
 ## 0.9.0 — 2026-09-10
 
@@ -2960,6 +3329,30 @@ tempting to keep `tokens.css` importing both for compatibility, and that was
 refused — the split would then exist only in the documentation, and the wide
 app would go on downloading a phone.
 
+### Upgrading
+
+**Action required — one line.**
+
+`tokens.css` no longer contains the phone shell. Add the shell your app is:
+
+```css
+@import 'rei-kit/tokens.css';
+@import 'rei-kit/shell/mobile.css'; /* phone-shaped: shell-frame, page-slide, the screen slide */
+@import 'rei-kit/shell/web.css'; /* a site: .shell column, a short fade between pages */
+```
+
+If you skip it the shell disappears on the first screen — this fails loudly,
+not quietly.
+
+**You gain** `shell/web.css`, which did not exist. `.shell` is the page's column
+as a class, for the places where `PageContainer` is awkward: a `<header>` whose
+bar spans the window while its contents line up with the text, a `<footer>`, a
+hero that paints edge to edge. Plus a short page fade.
+
+Why: `tokens.css` was shipping a 430px column, a full-viewport height and an
+iOS sheet curve to a wide course site, which downloaded them in order to ignore
+them — and had no counterpart of its own to reach for.
+
 ## 0.8.0 — 2026-09-10
 
 ### Added
@@ -3001,6 +3394,10 @@ app would go on downloading a phone.
   raw `<button>` with no `focus-visible` rule, so closing a sheet from the
   keyboard was invisible. The kit was breaking its own rule in its own source.
 
+### Upgrading
+
+Add `ToastHost` once at your app root. Everything else is opt-in.
+
 ## 0.7.1 — 2026-09-10
 
 ### Fixed
@@ -3015,6 +3412,11 @@ app would go on downloading a phone.
 
   `unstyled` still imposes no transition: an app painting its own surface
   animates it too.
+
+### Upgrading
+
+Nothing. Hovers get smoother; `unstyled` still imposes no
+transition of its own.
 
 ## 0.7.0 — 2026-09-10
 
@@ -3060,6 +3462,11 @@ demand.**
   surface is the app's and should be. What was being rewritten alongside it
   every time — usually without a focus ring — was not.
 
+### Upgrading
+
+Nothing. All three are additive and every default is what you
+already had.
+
 ## 0.6.1 — 2026-09-09
 
 ### Added
@@ -3081,6 +3488,10 @@ demand.**
 Deliberately **not** added: a `positive` fill. Hibi's install button is green,
 but it is the only one, in one app — the rule is two, and a kit that grows on
 one call site grows on a guess.
+
+### Upgrading
+
+Nothing.
 
 ## 0.6.0 — 2026-09-09
 
@@ -3121,6 +3532,10 @@ to make at all, which is the actual reason those files were hand-written.
 
 Additive throughout.
 
+### Upgrading
+
+Nothing.
+
 ## 0.5.3 — 2026-09-09
 
 ### Changed
@@ -3134,6 +3549,10 @@ Additive throughout.
   you write yourself instead, which is exactly what those apps had done.
 
   Widening a type parameter, so nothing that compiles today stops compiling.
+
+### Upgrading
+
+Nothing. The type only widened.
 
 ## 0.5.2 — 2026-09-09
 
@@ -3151,6 +3570,11 @@ Additive throughout.
 
   Caught by trying to adopt 0.5.1 rather than by reading it, which is the
   argument for adopting in the same session as releasing.
+
+### Upgrading
+
+Nothing, unless you already adopted `size="sm"` from 0.5.1 and
+wanted the shorter control — you now get a taller one. Nothing else moves.
 
 ## 0.5.1 — 2026-09-09
 
@@ -3181,6 +3605,10 @@ Additive throughout.
   design system component whose type scale depends on the host page is not one.
   `md` is `text-base`, which is what the two apps forcing 16px were already
   getting, so nothing moves in them.
+
+### Upgrading
+
+Nothing. `md` is the default and is what you have.
 
 ## 0.5.0 — 2026-09-09
 
@@ -3243,6 +3671,11 @@ itself.
 
 Additive throughout: no existing export changed name, props or behaviour.
 
+### Upgrading
+
+Nothing. Every addition is additive, and `BaseInput` — now
+built on `FormField` — has the same props, behaviour and markup it had.
+
 ## 0.4.4 — 2026-09-06
 
 ### Added
@@ -3254,6 +3687,10 @@ Additive throughout: no existing export changed name, props or behaviour.
   until it is wanted and wrong for one half of a choice: "Save draft" beside
   "Publish" read as a caption rather than a button, in every consumer that
   tried it.
+
+### Upgrading
+
+Nothing. Existing variants are untouched.
 
 ## 0.4.3 — 2026-09-06
 
@@ -3271,6 +3708,10 @@ Additive throughout: no existing export changed name, props or behaviour.
   today stops compiling — but a strict consumer can now bind a value it might
   not have, which is the ordinary case and was the blocked one.
 
+### Upgrading
+
+Nothing. This only widens what a prop accepts.
+
 ## 0.4.2 — 2026-09-06
 
 ### Added
@@ -3283,6 +3724,10 @@ Additive throughout: no existing export changed name, props or behaviour.
   width became a token in 0.4.1: a part is not reusable if reaching for it
   costs a design decision somebody made on purpose.
 
+### Upgrading
+
+Nothing. Without the slot the marker is what it was.
+
 ## 0.4.1 — 2026-09-06
 
 ### Fixed
@@ -3293,6 +3738,16 @@ Additive throughout: no existing export changed name, props or behaviour.
   could not replace it. Same mistake as a hex inside a component, one axis
   over. The measures are now tokens (`--measure-page`, `--measure-reading`),
   overridden in the consuming app's `@theme` like every colour role.
+
+### Upgrading
+
+Nothing, unless you want a different measure:
+
+```css
+@theme {
+  --measure-page: 1120px;
+}
+```
 
 ## 0.4.0 — 2026-09-06
 
@@ -3343,6 +3798,14 @@ from used ~32 each. Two causes, and this release addresses both.
 
 Additive throughout: no existing export changed name, props or behaviour.
 
+### Upgrading
+
+Nothing. Every addition is additive, and no existing export
+changed name, props or behaviour.
+
+If you have a hand-rolled error boundary, this is the one to delete — keep your
+icon and your sentence in the `fallback` slot and let the kit do the catching.
+
 ## 0.3.1 — 2026-09-05
 
 ### Fixed
@@ -3377,6 +3840,10 @@ Additive throughout: no existing export changed name, props or behaviour.
 - **`PriceCard`** — a pricing tier with every string handed in: name, price,
   cadence, features, the call to action and whether it is the featured one.
   Nothing about money, currency or plan names lives in the kit.
+
+### Upgrading
+
+Nothing.
 
 ## 0.2.4 — 2026-09-04
 
@@ -3433,6 +3900,10 @@ consuming app can take this without reading anything.
   environment. jsdom cannot prove this: it supplies the very `document` a server
   lacks, so the suite passed all four of the bugs above.
 
+### Upgrading
+
+Nothing.
+
 ## 0.2.1 — 2026-09-01
 
 ### Fixed
@@ -3474,3 +3945,9 @@ the token stylesheet.
 The package name carries earlier `0.0.x` history from an abandoned React and
 Storybook experiment. Nothing from it survives; the library was restarted as a
 Vue 3 library and shares no code with those versions.
+
+### Upgrading
+
+Three CSS lines and a `@source`. See the README — leaving any
+of them out fails quietly, and the components come out unstyled.
+

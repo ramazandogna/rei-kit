@@ -1,0 +1,8 @@
+{
+  "BaseButton alone": 1.3,
+  "Button + Input + Modal": 3.7,
+  "every component": 60.8,
+  "core only": 26.2,
+  "mobile.css preset": 28.6,
+  "web.css preset": 28.3
+}

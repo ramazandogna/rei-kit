@@ -13,6 +13,7 @@ import {
 import { HeroBackdrop } from '../src/motion/index'
 import { HOME_H1 } from './home-content'
 import { COMPONENT_COUNT } from './site'
+import { SIZE, kb } from './sizes'
 import PrismCard, { prismAmount } from './PrismCard.vue'
 import { reduceMotion, seam } from './seam'
 import './prism.css'
@@ -291,7 +292,7 @@ const count = computed(() => COMPONENT_COUNT)
       </h1>
       <p class="prism-sub">
         {{ count }} accessible Vue 3 components for Tailwind CSS 4. Four materials, ten WCAG-checked
-        palettes and dark mode, from the same markup. A button costs 1.3 KB.
+        palettes and dark mode, from the same markup. A button costs {{ kb(SIZE.button) }}.
       </p>
       <div class="prism-actions">
         <div class="prism-install surface">

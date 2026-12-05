@@ -1,4 +1,5 @@
 import { DOC_PAGES } from './docs.ts'
+import { SIZE, kb } from './sizes.ts'
 
 /**
  * Title, description and breadcrumb for every route that is not a component
@@ -21,8 +22,7 @@ export interface RouteMeta {
 export const HOME_META: RouteMeta = {
   path: '',
   title: 'rei-kit — AI-friendly modern Vue UI kit for Vue 3 + Tailwind 4',
-  description:
-    'An AI-friendly, modern Vue UI kit: 123 accessible Vue 3 components for Tailwind CSS 4. JSDoc on every prop, llms.txt, TypeScript-first, 1.3 KB per button. Glass, brutal, soft and quiet materials, ten WCAG palettes, dark mode.',
+  description: `An AI-friendly, modern Vue UI kit: 123 accessible Vue 3 components for Tailwind CSS 4. JSDoc on every prop, llms.txt, TypeScript-first, ${kb(SIZE.button)} per button. Glass, brutal, soft and quiet materials, ten WCAG palettes, dark mode.`,
   crumbs: [],
 }
 

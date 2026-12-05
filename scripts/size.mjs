@@ -158,6 +158,15 @@ for (const [index, { name, budget, imports, source }] of CSS_CASES.entries()) {
 
 const over = rows.filter(({ size, budget }) => size / 1024 > budget)
 
+/* The site quotes these numbers; it reads them from here rather than from
+   prose that drifts. Written on every run, so a size that moves shows up as
+   a diff to commit with the change that moved it. */
+const measured = Object.fromEntries(rows.map(({ name, size }) => [name, Number(kb(size))]))
+writeFileSync(
+  resolve(ROOT, 'showcase/sizes.generated.json'),
+  `${JSON.stringify(measured, null, 2)}\n`,
+)
+
 console.log('\nsize, gzip level 9, Vue excluded:\n')
 for (const { name, kind, size, budget } of rows) {
   const mark = size / 1024 > budget ? '✗' : '✓'

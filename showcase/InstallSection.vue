@@ -28,7 +28,7 @@ const JS = TS.replace(' lang="ts"', '')
 
     <ol class="is-steps">
       <li id="install-step-1">
-        <h3 class="site-h3">Install</h3>
+        <h3 class="site-h3">Add the package</h3>
         <InstallCommand kind="add" args="rei-kit" />
       </li>
       <li id="install-step-2">
@@ -41,7 +41,7 @@ const JS = TS.replace(' lang="ts"', '')
       </li>
     </ol>
 
-    <RouterLink to="/docs/install" class="is-link">Full guide →</RouterLink>
+    <RouterLink to="/docs/install" class="is-link">Read the full install guide →</RouterLink>
   </section>
 </template>
 

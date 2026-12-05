@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { Accessibility, Bot, Code2, Feather, SlidersHorizontal } from 'lucide-vue-next'
 
+import bench from '../bench/results.json'
 import { COMPONENT_COUNT } from './site'
+import { SIZE, kb } from './sizes'
 
 /**
  * The feature blocks under the hero. Every number is measured: `pnpm size`
@@ -30,11 +32,18 @@ const BLOCKS = [
   },
 ] as const
 
+/** JavaScript of the same three components in another kit, from the bench. */
+const threeIn = (kit: string) =>
+  (bench.suites.find((suite) => suite.id === 'three')?.rows.find((row) => row.name.startsWith(kit))
+    ?.js ?? 0) / 1024
+const ELEMENT = threeIn('element-plus')
+const PRIME = threeIn('primevue')
+
 const WEIGHTS = [
-  { value: '1.3 KB', label: 'a BaseButton' },
-  { value: '3.6 KB', label: 'button + input + modal' },
-  { value: '27.9 KB', label: 'same three in Element Plus' },
-  { value: '54.9 KB', label: 'same three in PrimeVue' },
+  { value: kb(SIZE.button), label: 'a BaseButton' },
+  { value: kb(SIZE.trio), label: 'button + input + modal' },
+  { value: kb(ELEMENT), label: 'same three in Element Plus' },
+  { value: kb(PRIME), label: 'same three in PrimeVue' },
 ] as const
 </script>
 
@@ -42,9 +51,10 @@ const WEIGHTS = [
   <section id="why" class="fs site-page" aria-labelledby="fs-title">
     <h2 id="fs-title" class="fs-title">Sharp as a razor.<span> Light as a feather.</span></h2>
     <p class="fs-lead">
-      {{ COMPONENT_COUNT }} components. A BaseButton costs 1.3 KB of JavaScript; a button, input and
-      modal 3.6 KB; all components 60.2 KB (minified, gzipped, Vue excluded). The core CSS is 25.8
-      KB, paid once.
+      {{ COMPONENT_COUNT }} components. A BaseButton costs {{ kb(SIZE.button) }} of JavaScript; a
+      button, input and modal together cost {{ kb(SIZE.trio) }}, and every component
+      {{ kb(SIZE.all) }} (minified, gzipped, Vue excluded). The core CSS is {{ kb(SIZE.css) }}, paid
+      once.
     </p>
 
     <ul class="fs-weights surface" aria-label="Measured JavaScript cost, minified and gzipped">
@@ -64,8 +74,8 @@ const WEIGHTS = [
         <span class="fs-icon" aria-hidden="true"><Feather class="size-5" /></span>
         <h3>Light, measured</h3>
         <p>
-          In our bench, the same three components take 27.9 KB in Element Plus and 54.9 KB in
-          PrimeVue, against 3.6 KB here.
+          In our bench, the same three components take {{ kb(ELEMENT) }} in Element Plus and
+          {{ kb(PRIME) }} in PrimeVue, against {{ kb(SIZE.trio) }} here.
         </p>
       </article>
     </div>

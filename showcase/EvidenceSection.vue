@@ -5,6 +5,7 @@ import { BarChart, BaseCard, BaseTable, DonutChart, SectionHeading } from '../sr
 import { BaseDisclosure } from '../src/web/index'
 import type { Column } from '../src/index'
 import bench from '../bench/results.json'
+import { SIZE, kb as kilobytes } from './sizes'
 import { NEUTRAL } from './tones'
 
 /**
@@ -220,7 +221,9 @@ const GUARDS = [
     </BaseCard>
 
     <BaseCard class="mt-6">
-      <h3 id="evidence-css" class="text-ink text-lg font-semibold">Where the flat 23 KB goes</h3>
+      <h3 id="evidence-css" class="text-ink text-lg font-semibold">
+        Where the flat {{ kilobytes(SIZE.preset) }} goes
+      </h3>
       <p class="text-ink-soft mt-2 max-w-[58ch] text-sm leading-relaxed">
         Nearly all of it is one file: every component's styles, shipped whole. That is what an app
         using three components carries — and what an app using ninety never pays again.

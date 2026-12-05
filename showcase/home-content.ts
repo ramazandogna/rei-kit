@@ -6,6 +6,8 @@
  * drift. Plain data and erasable TypeScript only, so Node can import it.
  * Every claim here is backed by the README, the tests or bench/results.json.
  */
+import { SIZE, kb } from './sizes.ts'
+
 export const HOME_H1 = 'Accessible Vue 3 component library for Tailwind CSS 4'
 
 export interface Faq {
@@ -36,14 +38,14 @@ export const FAQ: Faq[] = [
   },
   {
     q: 'How big is it, and is it tree-shakeable?',
-    a: 'Each component is its own tree-shakeable module with no runtime dependencies. In the repository’s bench (minified and gzipped, Vue excluded), a button costs 1.3 KB of JavaScript, a button, an input and a modal 3.6 KB, and all components together 60.2 KB; the shared core CSS is 25.8 KB, paid once whatever you import.',
+    a: `Each component is its own tree-shakeable module with no runtime dependencies. Measured minified and gzipped, with Vue excluded, a button costs ${kb(SIZE.button)} of JavaScript, a button, an input and a modal together ${kb(SIZE.trio)}, and every component ${kb(SIZE.all)}. The shared core CSS is ${kb(SIZE.css)}, paid once whatever you import.`,
   },
   {
     q: 'Is rei-kit AI-ready?',
     a: 'Yes. Every component page has an AI prompt tab with a ready-to-paste prompt, and the site publishes llms.txt and llms-full.txt listing every component and its usage. Fully typed props give AI coding tools such as Copilot, Cursor and Claude an exact contract, so the code they write matches the real API.',
   },
   {
-    q: 'What license is it under?',
+    q: 'What licence is it under?',
     a: 'MIT. It is free for personal and commercial use, and the source is on GitHub.',
   },
   {

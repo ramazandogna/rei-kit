@@ -95,7 +95,7 @@ const COLUMNS = computed<{ title: string; links: FooterLink[] }[]>(() => [
       {
         label: 'Kakehashi',
         note: m.value.chrome.footer.kakehashiNote,
-        to: 'https://github.com/ramazandogna/kakehashi-nihongo',
+        to: 'https://kakehashi-nihongo.vercel.app/',
         icon: Languages,
       },
       {

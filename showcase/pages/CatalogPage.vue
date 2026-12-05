@@ -133,12 +133,14 @@ function morph(event: MouseEvent) {
       >
         <div ref="chips" class="cat-chips" role="group" aria-label="Filter by category">
           <BaseChip
+            variant="outline"
             :label="`All ${found.length}`"
             :selected="active === null"
             @select="choose(null)"
           />
           <BaseChip
             v-for="g in all"
+            variant="outline"
             :key="g.id"
             :label="`${g.category} ${g.items.length}`"
             :selected="active === g.category"
@@ -238,12 +240,22 @@ function morph(event: MouseEvent) {
   position: sticky;
   top: 56px;
   z-index: 5;
-  /* Inside the page column, so the row ends where the cards end. */
+  /* The chips stay in the page column, so the row ends where the cards end;
+     the ground behind them runs edge to edge like the header's, rather than
+     a box with corners floating over the cards. */
   padding-block: 10px;
   scroll-margin-top: 56px;
-  background: color-mix(in oklab, var(--color-canvas) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+}
+.cat-bar::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-hair) 70%, transparent);
+  background: color-mix(in oklab, var(--color-canvas) 93%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 /* One scrolling row on every screen: twenty-one chips wrapped over three
    lines push the cards below the fold. */

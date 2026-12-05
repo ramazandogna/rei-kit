@@ -81,7 +81,9 @@ const themeScript = `<script>
         var t = localStorage.getItem('rei-theme')
         if (t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
         var p = localStorage.getItem('rei-palette')
-        if (p && p !== 'rei') document.documentElement.dataset.palette = p
+        if (!p) localStorage.setItem('rei-palette', (p = 'nord'))
+        if (p === 'rei') delete document.documentElement.dataset.palette
+        else document.documentElement.dataset.palette = p
         var m = localStorage.getItem('rei-material')
         if (m && m !== 'quiet') document.documentElement.dataset.material = m
       } catch (error) {}
@@ -128,7 +130,7 @@ function page(component) {
   const url = `${site}c/${component.name}/`
 
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-palette="nord">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

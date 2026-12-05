@@ -20,8 +20,9 @@ test.describe('before the app mounts', () => {
     await page.goto('/')
 
     const body = page.locator('body')
-    /* Not white: the canvas colour, painted by the inline rules. */
-    await expect(body).toHaveCSS('background-color', 'rgb(244, 250, 248)')
+    /* Not white: the canvas colour, painted by the inline rules — nord's,
+       which the site wears until a reader picks another palette. */
+    await expect(body).toHaveCSS('background-color', 'rgb(236, 239, 244)')
 
     const title = page.locator('.boot h1')
     await expect(title).toBeVisible()

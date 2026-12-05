@@ -35,7 +35,7 @@ import { useDialogShell } from '../composables/use-dialog-shell'
  * asking. `top` and `bottom` are there for a command bar or a filter strip,
  * and they are the same component because the contract is identical.
  */
-const open = defineModel<boolean>({ required: true })
+const open = defineModel<boolean>({ default: false })
 
 const {
   title,

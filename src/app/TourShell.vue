@@ -59,7 +59,7 @@ const {
   teleportTo?: string | undefined
 }>()
 
-const open = defineModel<boolean>({ required: true })
+const open = defineModel<boolean>({ default: false })
 
 const emit = defineEmits<{ next: []; back: []; dismiss: []; goTo: [position: number] }>()
 

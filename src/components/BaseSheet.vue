@@ -7,7 +7,7 @@ import { useVisualViewport } from '../composables/use-visual-viewport'
 import { inertOutside } from '../utils/inert'
 import { ensureSheetRoot } from '../utils/sheet-root'
 
-const open = defineModel<boolean>({ required: true })
+const open = defineModel<boolean>({ default: false })
 const {
   title,
   subtitle = '',

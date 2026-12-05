@@ -1,73 +1,130 @@
 # Contributing to rei-kit
 
-Everything here is for somebody changing the package. If you are using it,
-the [README](./README.md) and
-[the documentation site](https://rei-kit.vercel.app/) are the
-whole story.
+This file is for people changing the package. If you are using it, the
+[README](./README.md) and [the documentation site](https://rei-kit.vercel.app/)
+cover everything.
+
+## Set up
+
+You need Node `^22.18.0` or `>=24.12.0` and pnpm 10 (`corepack enable` picks the
+version pinned in `package.json`).
+
+```sh
+pnpm install
+pnpm docs        # the documentation site at http://localhost:5173
+pnpm check       # everything CI runs; run it before every commit
+```
 
 ## Commands
 
-| Command               | What it does                                          |
-| --------------------- | ----------------------------------------------------- |
-| `pnpm dev`            | Rebuild on change, for use with a linked app          |
-| `pnpm build`          | Type-check, then build                                |
-| `pnpm check`          | Everything CI runs: format, lint, types, tests, build |
-| `pnpm showcase`       | The showcase, in dev mode                             |
-| `pnpm showcase:build` | The showcase, built (`SHOWCASE_BASE` for a subpath)   |
-| `pnpm test:unit`      | Vitest, watch mode                                    |
-| `pnpm lint`           | oxlint + ESLint, with `--fix`                         |
+| Command           | What it does                                                         |
+| ----------------- | -------------------------------------------------------------------- |
+| `pnpm docs`       | The documentation site in dev mode                                   |
+| `pnpm docs:build` | The site, built and prerendered into `dist-docs/` (what Vercel runs) |
+| `pnpm dev`        | Rebuild the package on change, for a linked app                      |
+| `pnpm build`      | Type-check, then build the package into `dist/`                      |
+| `pnpm check`      | Format, lint, three type-checks, unit tests, build and size budgets  |
+| `pnpm test:unit`  | Vitest in watch mode                                                 |
+| `pnpm test:e2e`   | Build the site, then run the Playwright specs in `e2e/` against it   |
+| `pnpm lint`       | oxlint, then ESLint, both with `--fix`                               |
+| `pnpm format`     | Prettier over `src/` and `docs/`                                     |
+| `pnpm palettes`   | Regenerate the palettes from `src/palettes/palettes.source.json`     |
 
-## Not breaking the apps that use it
+## Where things are
 
-Four layers, cheapest first.
+| Path             | What it holds                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/`           | The package. One folder per entry point: `components/` (`rei-kit`), `web/`, `app/`, `pwa/`, `motion/`, `supabase/`, `check/` |
+| `src/styles/`    | All CSS: tokens, materials, palettes, shells, motion                                                                         |
+| `src/__tests__/` | Vitest specs, including the guards that keep the public API, the docs and the copy honest                                    |
+| `docs/`          | The documentation site (Vue + Vite), deployed to Vercel                                                                      |
+| `docs/examples/` | One usage sample per component. Type-checked, shown on the site and copied into each export's JSDoc                          |
+| `e2e/`           | Playwright specs against the built site: contrast, focus, direction, console, stored looks                                   |
+| `scripts/`       | Node scripts that build, generate and measure: props, examples, palettes, prerender, size                                    |
+| `bench/`         | The size benchmark against other Vue kits. Its `results.json` feeds the comparison on the site                               |
+| `.github/`       | CI, the npm release, the consumer check, issue and PR templates                                                              |
 
-**Pinned ranges.** A consumer depends on `^0.4.0`, which at 0.x means
-`>=0.4.0 <0.5.0` — publishing 0.5.0 upgrades nobody. Apps move on their own
-schedule, and a release can never reach an app that has not asked for it. The
-cost is the mirror image: an app that never asks never moves. Two of these
-three sat two minors behind, so `PATCHNOTES.md` exists to make taking one a
-short read.
+Files ending in `.generated.json` are written by a script and committed so a fresh
+clone type-checks. Do not edit them by hand.
 
-**The public API test.** `src/__tests__/public-api.spec.ts` lists every export
-by name. The kit compiles perfectly well without an export nothing here calls,
-so removing one is invisible to every other test; this one fails loudly and
-asks whether the version should be a major.
+## Adding a component
 
-**The SSR test.** `src/__tests__/ssr.spec.ts` renders in the **node**
-environment, not jsdom — jsdom supplies the very `document` a server lacks, and
-passed all four of the SSR bugs 0.2.2 fixed.
+`pnpm check` names what is missing, but this is the list:
 
-**The consumer check.** `.github/workflows/consumer.yml` packs the tarball npm
-would serve and installs it into **all three** apps, running each one's full
-gate — format, lint, types, tests, production build. Kakehashi's build is
-`vite-ssg build`, so that job is also the real prerender.
+1. The component in the folder of its entry point, exported from that folder's
+   `index.ts`, with a JSDoc comment on the export and on every prop.
+2. Its name in `src/__tests__/public-api.spec.ts`.
+3. A usage sample in `docs/examples/<Name>.vue`, then `pnpm docs:examples` to copy
+   it into the JSDoc.
+4. A behaviour test: what it does, not that it renders.
+5. It follows [the conventions](https://rei-kit.vercel.app/docs/conventions/):
+   `size`, `v-model`, `*Label` props for every built-in text, colour and radius
+   roles instead of values.
 
-That last one is the important one: the kit's own tests never import it the way
-an app does.
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/), one change per commit.
+
+```
+type(scope): what changed, in the imperative
+
+Why it changed, when the subject cannot say it.
+```
+
+- **type**: `feat` (a new component, prop or behaviour), `fix`, `perf`,
+  `refactor`, `docs` (the site or a Markdown file), `test`, `build`, `ci`,
+  `chore`.
+- **scope** (optional): the component or area — `feat(BaseTabs): …`,
+  `fix(tokens): …`, `perf(docs): …`.
+- The subject is lowercase, has no full stop and stays under about 72
+  characters.
+- A breaking change gets a `!` after the type and a `BREAKING CHANGE:` footer
+  that says what an app has to do.
+- Run `pnpm check` before committing; CI runs the same command and nothing
+  else.
+
+## Versions
+
+rei-kit follows [Semantic Versioning](https://semver.org/). The only place a
+version is written is `package.json`; the build passes it to the code as
+`VERSION`, and the site's header shows its major (`v4`) while the footer shows
+the full number.
+
+| Release | When                                                                                                                                    |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| major   | An export, prop, slot, event or CSS custom property is removed or renamed, or a default changes so that a working app breaks            |
+| minor   | Something is added: a component, a prop, a variant, a token. A visible change an app may want to know about also goes here, with a note |
+| patch   | A fix that changes nothing an app relies on                                                                                             |
+
+`src/__tests__/public-api.spec.ts` fails when an export disappears, which is the
+moment to ask whether the release is a major.
 
 ## Releasing
 
-Pushing a `v*` tag runs the full check and publishes to npm. Nothing publishes
-from a branch, so `main` can move without shipping.
+A `v*` tag is a release: `.github/workflows/release.yml` runs `pnpm check`,
+publishes to npm with provenance and cuts the GitHub Release from the matching
+`CHANGELOG.md` section. Nothing publishes from a branch.
 
-```sh
-cd bench && npm run bench && cd ..   # the site's comparison table reads this
-pnpm version minor
-git push --follow-tags
-```
+1. Write the release in `CHANGELOG.md` under `## <version> (<date>)`: what changed
+   and why.
+2. Write it in `PATCHNOTES.md`: what an app gains and what it has to do to take it.
+3. If a component's size could have moved, re-run the benchmark, because the
+   site reads it and a test fails when it names another version:
+   `cd bench && npm run bench && cd ..`
+4. `pnpm version <major|minor|patch>`, then `git push --follow-tags`.
 
-The benchmark step is not optional and not a courtesy: `showcase-catalogue.spec.ts`
-fails when `bench/results.json` names a version other than the one being
-published, because the evidence section on the site reads that file. A
-comparison table nobody re-ran is a claim about a build nobody ships.
+## Not breaking the apps that use it
 
-Then write the release into `PATCHNOTES.md` — what a consumer gains, and what
-they have to do to take it.
+- **The public API test** lists every export by name, so removing one fails
+  loudly.
+- **The SSR test** (`src/__tests__/ssr.spec.ts`) renders every component in the
+  Node environment, where there is no `document`.
+- **The consumer check** (`.github/workflows/consumer.yml`) packs the tarball npm
+  would serve, installs it into the apps built on the kit and runs each app's
+  full gate, so the package is tested the way an app imports it.
 
 ## Taking part
 
 Issues and pull requests are welcome at
-[github.com/ramazandogna/rei-kit](https://github.com/ramazandogna/rei-kit).
-A change that adds a component needs its sample, its row in `AGENTS.md`, a
-behaviour test and a doc comment above its export — `pnpm check` tells you
-which of those is missing before a reviewer has to.
+[github.com/ramazandogna/rei-kit](https://github.com/ramazandogna/rei-kit). For
+feedback, requests and suggestions, write to doganrmzn40[@]gmail[.]com.

@@ -6,9 +6,10 @@
 ## Checks
 
 - [ ] `pnpm check` passes locally (format, lint, three type-checks, tests, build, size)
+- [ ] Commit messages follow Conventional Commits (see CONTRIBUTING.md)
 - [ ] If it changes behaviour: a test that fails without the change
-- [ ] If it adds a component: an export, a line in `public-api.spec.ts`, a row in
-      `AGENTS.md`, a sample in `showcase/examples/`, a behaviour test, a showcase demo
+- [ ] If it adds a component: an export, a line in `public-api.spec.ts`, a sample in
+      `docs/examples/` and a behaviour test (see CONTRIBUTING.md)
 - [ ] If an app can notice it: entries in `CHANGELOG.md` and `PATCHNOTES.md`
 - [ ] No English defaults, no colour literals, and every hand-drawn control has a focus ring
 

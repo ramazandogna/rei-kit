@@ -539,3 +539,39 @@ html body {
 :root {
   --site-text-display: clamp(48px, 7vw, 104px);
 }
+
+/* The kit's PageContents on long pages (`SiteContents.vue`): its lines end
+   32px left of where the content starts (the page column's edge plus its
+   padding), pinned below the header. The open list is as wide as the space
+   left of the lines, so it never reaches over the content; below 96rem that
+   space is too narrow for a readable list, and the contents are not shown.
+   Hidden (and out of the tab order) until the page adds `is-shown`. */
+.rk-contents.site-contents {
+  --site-content-start: calc((100vw - var(--site-page)) / 2 + 1.5rem);
+  --rk-contents-width: min(15.5rem, calc(var(--site-content-start) - 2rem - 1.5rem));
+  display: none;
+  position: fixed;
+  z-index: 40;
+  top: 9rem;
+  left: calc(var(--site-content-start) - 2rem);
+  translate: -100% 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    visibility var(--duration-base);
+}
+@media (min-width: 96rem) {
+  .rk-contents.site-contents {
+    display: block;
+  }
+}
+.rk-contents.site-contents.is-shown {
+  opacity: 1;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-contents.site-contents {
+    transition: none;
+  }
+}

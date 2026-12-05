@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 
+import type { ContentsItem } from '../../src/web/index'
 import AiFriendlySection from '../AiFriendlySection.vue'
 import FaqSection from '../FaqSection.vue'
 import FeatureSection from '../FeatureSection.vue'
 import InstallSection from '../InstallSection.vue'
 import LooksSection from '../LooksSection.vue'
 import PrismHero from '../PrismHero.vue'
+import SiteContents from '../SiteContents.vue'
 
 /** Curated, not exhaustive: Prism, the three axes, what is new, install, FAQ. */
 
@@ -14,10 +16,48 @@ import PrismHero from '../PrismHero.vue'
    a chat thread and four effects. As its own chunk it no longer sits between
    the first byte and the hero's paint (LCP); it streams in right after. */
 const NewSection = defineAsyncComponent(() => import('../NewSection.vue'))
+
+const SECTIONS: ContentsItem[] = [
+  { id: 'why', label: 'Why rei-kit' },
+  { id: 'looks', label: 'Materials and palettes' },
+  { id: 'new', label: 'Effects' },
+  { id: 'install', label: 'Install' },
+  { id: 'install-step-1', label: '1. Install', level: 2 },
+  { id: 'install-step-2', label: '2. Import the styles', level: 2 },
+  { id: 'install-step-3', label: '3. Use a component', level: 2 },
+  { id: 'ai', label: 'AI-friendly' },
+  { id: 'faq', label: 'FAQ' },
+]
+
+/* The contents join the page once the hero is behind the reader: over the
+   hero they would be a second navigation competing with the first look. */
+const afterHero = ref<HTMLElement | null>(null)
+const pastHero = ref(false)
+let frame = 0
+function measure() {
+  frame = 0
+  const top = afterHero.value?.getBoundingClientRect().top
+  pastHero.value = top !== undefined && top < window.innerHeight * 0.5
+}
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(measure)
+}
+onMounted(() => {
+  measure()
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+})
+onBeforeUnmount(() => {
+  if (frame) cancelAnimationFrame(frame)
+  window.removeEventListener('scroll', schedule)
+  window.removeEventListener('resize', schedule)
+})
 </script>
 
 <template>
   <PrismHero />
+  <div ref="afterHero" aria-hidden="true" />
+  <SiteContents :items="SECTIONS" :shown="pastHero" />
   <FeatureSection class="home-defer" />
   <LooksSection class="home-defer" />
   <NewSection class="home-defer" />

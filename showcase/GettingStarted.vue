@@ -163,7 +163,7 @@ const pie = (swatch: readonly string[]) =>
       <SectionHeading :tone="NEUTRAL" label="Get started" />
       <h2 class="landing-title">From an empty folder to your first screen.</h2>
       <p class="gs-lead">
-        rei-kit sits on top of two things you install first: a Vue app and Tailwind CSS. Five steps,
+        rei-kit sits on top of two things you install first: a Vue app and Tailwind CSS. Six steps,
         about three minutes. Every command follows the package manager you pick, and every sample
         switches between TypeScript and JavaScript — the kit ships its own types, so TypeScript gets
         autocomplete and checking, and JavaScript works the same without them.
@@ -171,7 +171,7 @@ const pie = (swatch: readonly string[]) =>
     </div>
 
     <!-- Requirements -->
-    <div class="gs-req">
+    <div id="requirements" class="gs-req">
       <div class="surface rounded-card p-5">
         <h3 class="gs-h3">What it runs on</h3>
         <dl class="mt-3 grid gap-2.5">
@@ -198,7 +198,7 @@ const pie = (swatch: readonly string[]) =>
 
     <!-- Steps -->
     <ol class="gs-steps">
-      <li class="gs-step">
+      <li id="step-create" class="gs-step">
         <div class="gs-step-copy">
           <h3 class="gs-h3">Create a Vue app</h3>
           <p>
@@ -210,7 +210,7 @@ const pie = (swatch: readonly string[]) =>
         <InstallCommand kind="create" :args="`my-app --template ${TEMPLATE}`" />
       </li>
 
-      <li class="gs-step">
+      <li id="step-tailwind" class="gs-step">
         <div class="gs-step-copy">
           <h3 class="gs-h3">Add Tailwind CSS 4</h3>
           <p>The kit's styles are Tailwind utilities, so Tailwind builds them into your CSS.</p>
@@ -224,7 +224,7 @@ const pie = (swatch: readonly string[]) =>
         </div>
       </li>
 
-      <li class="gs-step">
+      <li id="step-kit" class="gs-step">
         <div class="gs-step-copy">
           <h3 class="gs-h3">Add rei-kit</h3>
           <p>With the icon set a few components draw with. No other runtime dependencies.</p>
@@ -232,7 +232,7 @@ const pie = (swatch: readonly string[]) =>
         <InstallCommand kind="add" args="rei-kit lucide-vue-next" />
       </li>
 
-      <li class="gs-step">
+      <li id="step-styles" class="gs-step">
         <div class="gs-step-copy">
           <h3 class="gs-h3">Import the styles</h3>
           <p>
@@ -244,7 +244,7 @@ const pie = (swatch: readonly string[]) =>
         <CodeBlock :code="STYLES" file="src/style.css" lang="css" />
       </li>
 
-      <li class="gs-step">
+      <li id="step-use" class="gs-step">
         <div class="gs-step-copy">
           <h3 class="gs-h3">Use a component</h3>
           <p>
@@ -255,7 +255,7 @@ const pie = (swatch: readonly string[]) =>
         <CodeBlock :code="FIRST_TS" :js="FIRST_JS" file="src/App.vue" />
       </li>
 
-      <li class="gs-step">
+      <li id="step-screen" class="gs-step">
         <div class="gs-step-copy">
           <h3 class="gs-h3">Build a screen, not a component</h3>
           <p>
@@ -456,8 +456,13 @@ const pie = (swatch: readonly string[]) =>
   border: 1px solid var(--color-hair);
   border-radius: var(--radius-card);
   overflow: hidden;
-  max-height: 32rem;
-  overflow-y: auto;
+}
+
+/* The sample is written as a whole page, so its root asks for the full
+   viewport height. Inside the frame it is as tall as its form and no taller:
+   the frame never scrolls on its own, it stays put while the page moves. */
+.gs-screen-live :deep(main) {
+  min-height: 0;
 }
 
 .gs-steps {
@@ -475,11 +480,12 @@ const pie = (swatch: readonly string[]) =>
   counter-increment: step;
 }
 
-@media (min-width: 56rem) {
-  .gs-step {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 2rem;
-    align-items: start;
+/* Each step reads top to bottom: what to do, then the code for it, indented
+   under the text so the number stands alone in its gutter. */
+@media (min-width: 40rem) {
+  .gs-step > :not(.gs-step-copy) {
+    margin-inline-start: 2.75rem;
+    max-width: calc(100% - 2.75rem);
   }
 }
 

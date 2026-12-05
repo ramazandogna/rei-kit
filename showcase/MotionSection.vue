@@ -9,6 +9,7 @@ import {
   CountUp,
   NumberTicker,
   TextRotate,
+  TextShimmer,
   TypeWriter,
 } from '../src/motion/index'
 import CodeBlock from './CodeBlock.vue'
@@ -91,6 +92,15 @@ ${SCRIPT_END}
 >
   Every look.
 </h1>`,
+  'motion-text-shimmer': `<script setup lang="ts">
+import { TextShimmer } from 'rei-kit/motion'
+${SCRIPT_END}
+
+<template>
+  <p class="text-4xl font-bold tracking-tight">
+    <TextShimmer :duration="3">rei-kit</TextShimmer>
+  </p>
+</template>`,
   'motion-attention': `<!-- the dot breathes, not the words -->
 <span><span class="text-positive animate-pulse-soft" aria-hidden="true">●</span> Live</span>
 <Bell class="animate-wiggle" />
@@ -127,7 +137,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </p>
 
     <!-- NumberTicker -->
-    <article :id="part('motion-ticker').id" class="sc-part">
+    <article id="motion-ticker" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-ticker').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-ticker').pitch" />
@@ -152,7 +162,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </article>
 
     <!-- CountUp -->
-    <article :id="part('motion-count').id" class="sc-part">
+    <article id="motion-count" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-count').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-count').pitch" />
@@ -179,7 +189,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </article>
 
     <!-- TextRotate -->
-    <article :id="part('motion-rotate').id" class="sc-part">
+    <article id="motion-rotate" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-rotate').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-rotate').pitch" />
@@ -198,7 +208,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </article>
 
     <!-- TypeWriter -->
-    <article :id="part('motion-type').id" class="sc-part">
+    <article id="motion-type" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-type').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-type').pitch" />
@@ -214,7 +224,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </article>
 
     <!-- BaseReveal -->
-    <article :id="part('motion-reveal').id" class="sc-part">
+    <article id="motion-reveal" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-reveal').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-reveal').pitch" />
@@ -238,7 +248,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </article>
 
     <!-- BaseMarquee -->
-    <article :id="part('motion-marquee').id" class="sc-part">
+    <article id="motion-marquee" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-marquee').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-marquee').pitch" />
@@ -254,7 +264,7 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
     </article>
 
     <!-- text-shimmer -->
-    <article :id="part('motion-shimmer').id" class="sc-part">
+    <article id="motion-shimmer" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-shimmer').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-shimmer').pitch" />
@@ -275,8 +285,25 @@ const part = (id: MotionPartId) => MOTION_PARTS.find((p) => p.id === id)!
       </div>
     </article>
 
+    <!-- TextShimmer -->
+    <article id="motion-text-shimmer" class="sc-part">
+      <header class="sc-part-head">
+        <h3 class="sc-part-name">{{ part('motion-text-shimmer').title }}</h3>
+        <PartPitch class="sc-part-pitch" :text="part('motion-text-shimmer').pitch" />
+      </header>
+      <div class="sc-part-row">
+        <BaseCard>
+          <p class="text-4xl font-bold tracking-tight">
+            <TextShimmer :duration="3">rei-kit</TextShimmer>
+          </p>
+          <p class="text-ink-soft mt-3 text-xs">The wordmark in this site's footer.</p>
+        </BaseCard>
+        <CodeBlock :code="CODE['motion-text-shimmer']" />
+      </div>
+    </article>
+
     <!-- Attention effects -->
-    <article :id="part('motion-attention').id" class="sc-part">
+    <article id="motion-attention" class="sc-part">
       <header class="sc-part-head">
         <h3 class="sc-part-name">{{ part('motion-attention').title }}</h3>
         <PartPitch class="sc-part-pitch" :text="part('motion-attention').pitch" />

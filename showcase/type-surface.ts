@@ -58,6 +58,7 @@ export type {
   AccordionItem,
   CommandGroup,
   CommandItem,
+  ContentsItem,
   Crumb,
   DataColumn,
   DockItem,

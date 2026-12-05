@@ -309,6 +309,36 @@
     ]
   },
   {
+    "name": "BackToTop",
+    "entry": "rei-kit/web",
+    "summary": "A round \"back to top\" button that also says how far down the page the reader is: the percentage sits in the middle, and the ring around it fills as the page scrolls. Hover or focus swaps the number for an arrow.",
+    "slots": [],
+    "emits": [],
+    "props": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "What it does, e.g. \"Back to top\". Already translated. Read as the button's name.",
+        "default": ""
+      },
+      {
+        "name": "for",
+        "required": false,
+        "type": "string",
+        "description": "The `id` to move focus to once at the top, usually the page's `<main>`. Without the `#`.",
+        "default": ""
+      },
+      {
+        "name": "threshold",
+        "required": false,
+        "type": "number",
+        "description": "Pixels scrolled before it appears. `0` keeps it visible.",
+        "default": "240"
+      }
+    ]
+  },
+  {
     "name": "BarChart",
     "entry": "rei-kit",
     "summary": "A row of values, compared.",
@@ -4634,6 +4664,56 @@
     ]
   },
   {
+    "name": "PageContents",
+    "entry": "rei-kit/web",
+    "summary": "The contents of a long page, out of the way: a column of short lines — long for a section, short for a sub-section, the current one longer and in the primary colour — that opens into a titled list on hover or focus.",
+    "slots": [],
+    "emits": [
+      {
+        "name": "change",
+        "payload": "[id: string]",
+        "description": "The current entry changed, by scrolling or by a click."
+      }
+    ],
+    "props": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly ContentsItem[]",
+        "description": "The sections, in page order.",
+        "default": ""
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string",
+        "description": "The list's title and the navigation's name, e.g. \"On this page\". Already translated.",
+        "default": ""
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "type": "number",
+        "description": "Where the reading line sits, as a fraction of the viewport height from the top.",
+        "default": "0.35"
+      },
+      {
+        "name": "mode",
+        "required": false,
+        "type": "'rail' | 'button'",
+        "description": "`rail`: lines that open on hover or focus. `button`: a button that opens the list, for narrow gutters.",
+        "default": "'rail'"
+      },
+      {
+        "name": "opens",
+        "required": false,
+        "type": "'start' | 'end'",
+        "description": "Which way the rail's list opens: toward the reading direction (`end`) or against it (`start`).",
+        "default": "'end'"
+      }
+    ]
+  },
+  {
     "name": "PageHeader",
     "entry": "rei-kit",
     "summary": "The bar at the top of a screen: a title with room either side of it.",
@@ -5822,6 +5902,35 @@
         "required": false,
         "type": "boolean",
         "description": "Holds the current word. For a pause button, or a section out of view.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "name": "TextShimmer",
+    "entry": "rei-kit/motion",
+    "summary": "Text whose colour moves while the words stay put: a band of the palette's primary and accent sweeps across the letters and back, like light along a polished edge. For a wordmark or one short phrase, not a paragraph.",
+    "slots": [
+      {
+        "name": "default",
+        "payload": "() => unknown",
+        "description": "The text. Keep it short: a word or a phrase."
+      }
+    ],
+    "emits": [],
+    "props": [
+      {
+        "name": "duration",
+        "required": false,
+        "type": "number",
+        "description": "Seconds for one sweep across. It sweeps back in the same time.",
+        "default": "3"
+      },
+      {
+        "name": "paused",
+        "required": false,
+        "type": "boolean",
+        "description": "Holds the colour where it is.",
         "default": "false"
       }
     ]

@@ -45,7 +45,7 @@ const JS_CASES = [
     // what a virtual list usually costs as a dependency), 41.4 at 2.14
     // (the mega menu), 42.0 at 2.15 (the slider field and the tooltip's
     // pointer tracking -- 0.5 KB, most of it the field).
-    budget: 60, // 52.2 KB at batch 1 of the UI overhaul (5 effect components). Was: // 50.3 KB at 4.3.0: BaseCheckboxGroup, 0.4 KB for the control every app was writing by hand.
+    budget: 61, // 60.2 KB at 4.6.0: PageContents, BackToTop and TextShimmer, about 1.1 KB together. 52.2 KB at batch 1 of the UI overhaul (5 effect components). Was: // 50.3 KB at 4.3.0: BaseCheckboxGroup, 0.4 KB for the control every app was writing by hand.
     code: ['index', 'web', 'app', 'pwa', 'motion']
       .map((entry) => `import * as ${entry} from '${dist(`${entry}.js`)}'\nconsole.log(${entry})`)
       .join('\n'),
@@ -64,7 +64,7 @@ const CSS_CASES = [
     // Raised with the number that moved it: 12.1 KB at 2.2, 14.4 at 2.6
     // (the calendar), 16.6 at 2.8 (the data table and the command menu),
     // 18.0 at 2.14 (the mega menu's panel and columns).
-    budget: 25, // 24.7 KB: BaseCheckbox draws its own box instead of the browser's. 24.2 KB after dropping scoped hashes (R4). Was 25.5; 23.0 KB with batch-1 component CSS. Was 21: // 20.0 KB at 2.22.0: the error summary, and logical properties
+    budget: 26.3, // 25.8 KB at 4.6.0: PageContents, BackToTop and TextShimmer, 0.8 KB of CSS. 24.7 KB: BaseCheckbox draws its own box instead of the browser's. 24.2 KB after dropping scoped hashes (R4). Was 25.5; 23.0 KB with batch-1 component CSS. Was 21: // 20.0 KB at 2.22.0: the error summary, and logical properties
     // are longer to spell than the physical ones they replaced.
     imports: ['tokens.css', 'shell/mobile.css', 'styles.css'],
     source: true,
@@ -73,13 +73,13 @@ const CSS_CASES = [
      at 2.16 (the colour picker's well, hex field and swatches). */
   {
     name: 'mobile.css preset',
-    budget: 27.5, // 27.2 KB: drawn checkbox and radio. 23.1 KB at 2.23.1: the two charts.
+    budget: 28.7, // 28.2 KB at 4.6.0: PageContents, BackToTop, TextShimmer. 27.2 KB: drawn checkbox and radio. 23.1 KB at 2.23.1: the two charts.
     imports: ['mobile.css'],
     source: false,
   },
   {
     name: 'web.css preset',
-    budget: 27.3, // 27.0 KB: drawn checkbox and radio. 22.8 KB at 2.23.1: the two charts.
+    budget: 28.4, // 27.9 KB at 4.6.0: PageContents, BackToTop, TextShimmer. 27.0 KB: drawn checkbox and radio. 22.8 KB at 2.23.1: the two charts.
     imports: ['web.css'],
     source: false,
   },

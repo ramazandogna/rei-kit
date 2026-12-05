@@ -26,6 +26,13 @@ export const MOTION_PARTS = [
       'Swaps a word in the middle of a sentence. Holds still while hovered, and does not move at all for readers who asked for less.',
   },
   {
+    id: 'motion-text-shimmer',
+    label: 'TextShimmer',
+    title: 'TextShimmer — colour that moves, letters that do not',
+    pitch:
+      'A band of the palette’s primary and accent sweeps across a wordmark and back. The words never move, so it reads at every frame; it holds still on hover and for readers who asked for less motion.',
+  },
+  {
     id: 'motion-type',
     label: 'TypeWriter',
     title: 'TypeWriter — a line that types itself',

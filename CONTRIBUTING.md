@@ -2,7 +2,7 @@
 
 Everything here is for somebody changing the package. If you are using it,
 the [README](./README.md) and
-[the documentation site](https://ramazandogna.github.io/rei-kit/) are the
+[the documentation site](https://rei-kit.vercel.app/) are the
 whole story.
 
 ## Commands

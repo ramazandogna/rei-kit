@@ -8,6 +8,20 @@
  */
 export const NAV_PARTS = [
   {
+    id: 'nav-contents',
+    label: 'PageContents',
+    title: 'PageContents — the contents of a long page, out of the way',
+    pitch:
+      'A column of short lines beside the page — long for a section, short for a sub-section — that opens into a titled list on hover or focus. The current section is lit as you scroll, including the short last ones a reading line never reaches, and a click moves focus to the section as well as the view.',
+  },
+  {
+    id: 'nav-top',
+    label: 'BackToTop',
+    title: 'BackToTop — how far down, and the way back up',
+    pitch:
+      'A round button with the percentage read in the middle and a ring that fills as the page scrolls. It appears after a few screens, and given the id of your main it moves focus back to the top too, so a keyboard is not left at the bottom of the page.',
+  },
+  {
     id: 'nav-skip',
     label: 'SkipLink',
     title: 'SkipLink — past the header, in one press',

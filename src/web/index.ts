@@ -466,3 +466,34 @@ export { default as BentoCell } from './BentoCell.vue'
  */
 export { default as Dock } from './Dock.vue'
 export type { DockItem } from './Dock.vue'
+/**
+ * A round "back to top" button that shows how far down the page the reader
+ * is, as a number and a ring that fills while scrolling.
+ *
+ * @example
+ * ```vue
+ * <!-- Scroll the page: the ring fills, and hovering swaps the number for an arrow. -->
+ * <div class="flex items-center gap-4">
+ *   <BackToTop label="Back to top" :threshold="0" />
+ *   <p class="text-ink-soft text-sm">Usually fixed in a corner with a class.</p>
+ * </div>
+ * ```
+ */
+export { default as BackToTop } from './BackToTop.vue'
+/**
+ * The contents of a long page as a column of short lines that opens into a
+ * titled list on hover or focus, with the current section lit as you scroll.
+ *
+ * @example
+ * ```vue
+ * <!-- Hover or focus the lines to open the list. -->
+ * <div class="flex gap-8">
+ *   <PageContents :items="sections" label="On this page" />
+ *   <div class="text-ink-soft flex flex-col gap-3 text-sm">
+ *     <p v-for="s in sections" :id="s.id" :key="s.id">{{ s.label }}</p>
+ *   </div>
+ * </div>
+ * ```
+ */
+export { default as PageContents } from './PageContents.vue'
+export type { ContentsItem } from './PageContents.vue'

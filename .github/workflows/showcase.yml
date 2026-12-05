@@ -1,16 +1,18 @@
-name: Showcase
+name: Showcase redirect
 
-# The storefront. A component nobody can see is a component nobody uses, and
-# the kit's newest consumer hand-wrote 737 class attributes against a package
-# that already had most of what it needed -- partly because there was no way to
-# look at it without cloning the repository.
+# The documentation site is deployed by Vercel now, from main, at
+# https://rei-kit.vercel.app/ (see vercel.json). GitHub Pages only keeps the
+# old address alive: every page under ramazandogna.github.io/rei-kit/ sends
+# the reader to the same path on the new one. `404.html` is what Pages serves
+# for any path it does not have, so one file covers every old link.
 #
-# Published from main rather than from a tag: the showcase describes what the
-# package is, not what the last release was, and a gallery that lags the code
-# is how a reader ends up trusting something that is no longer true.
+# It runs only when the redirect itself changes, or by hand.
 on:
   push:
     branches: [main]
+    paths:
+      - .github/pages-redirect/**
+      - .github/workflows/showcase.yml
   workflow_dispatch:
 
 concurrency:
@@ -25,45 +27,19 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      # The prop tables are generated from the source by `showcase:build`, so
-      # the page cannot document a component the package no longer ships.
-      - name: Build the showcase
-        run: pnpm showcase:build
-        env:
-          SHOWCASE_BASE: /rei-kit/
-
-      # Needs Pages switched on once, by hand:
-      #   Settings -> Pages -> Build and deployment -> Source: GitHub Actions
-      #
-      # Until that is done this step fails with a 404, which reads like a
-      # missing file rather than a missing switch. `enablement: true` was tried
-      # and cannot help: turning Pages on needs a token with admin rights, and
-      # the one a workflow is given does not have them whatever `permissions`
-      # says.
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist-showcase
+          path: .github/pages-redirect
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
-
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4

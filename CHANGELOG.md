@@ -5,6 +5,32 @@ minor adds, a patch fixes, and neither changes what a component renders for
 the same input. A breaking change waits for a major and arrives with its
 reason here.
 
+## 4.6.0 — 2026-12-05
+
+**Three parts for long pages: where you are, and the way back.**
+
+- **`PageContents`** (`rei-kit/web`) — the contents of a long page as a
+  column of short lines that opens into a titled list on hover or focus.
+  The current section is the deepest one under a reading line, and at the
+  bottom of the page the last one on screen, because short final sections
+  never reach that line. A click scrolls (instantly under reduced motion)
+  and moves focus to the section, and the chosen entry stays lit while the
+  scroll passes the others. `mode="button"` opens the same list from a
+  button for gutters too narrow for it; `opens="start"` grows the list into
+  a left gutter instead of over the page. The current entry is bold ink on
+  a deeper wash, not primary text: a role on a wash of itself fails
+  contrast in several palettes.
+- **`BackToTop`** (`rei-kit/web`) — a round button with the percentage read
+  in the middle and a ring that fills as the page scrolls; hover or focus
+  swaps the number for an arrow. Hidden, and out of the tab order, until
+  `threshold` pixels have scrolled. Given `for`, it moves focus to that
+  element at the top, so a keyboard is not stranded at the bottom.
+- **`TextShimmer`** (`rei-kit/motion`) — a band of the primary and accent
+  sweeps across a word and back while the letters stay put. Plain ink for
+  reduced motion and system text colour in forced colours; holds on hover.
+
+Size: all components 60.2 KB of JS (+1.1 KB), core CSS 25.8 KB (+0.8 KB).
+
 ## 4.5.0 — 2026-12-05
 
 **Fourteen new parts, and every preview usable.**

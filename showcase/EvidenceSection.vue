@@ -220,7 +220,7 @@ const GUARDS = [
     </BaseCard>
 
     <BaseCard class="mt-6">
-      <h3 class="text-ink text-lg font-semibold">Where the flat 23 KB goes</h3>
+      <h3 id="evidence-css" class="text-ink text-lg font-semibold">Where the flat 23 KB goes</h3>
       <p class="text-ink-soft mt-2 max-w-[58ch] text-sm leading-relaxed">
         Nearly all of it is one file: every component's styles, shipped whole. That is what an app
         using three components carries — and what an app using ninety never pays again.
@@ -237,7 +237,9 @@ const GUARDS = [
     </BaseCard>
 
     <BaseCard class="mt-6">
-      <h3 class="text-ink text-lg font-semibold">It does not claim to be accessible</h3>
+      <h3 id="evidence-a11y" class="text-ink text-lg font-semibold">
+        It does not claim to be accessible
+      </h3>
       <p class="text-ink-soft mt-2 max-w-[58ch] text-sm leading-relaxed">
         It has checks that go red instead, and each was verified by breaking the thing it guards.
         Three of the 1,333, to show what kind of thing they are:

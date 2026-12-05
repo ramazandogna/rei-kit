@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-palette="nord">
+<html lang="en" data-palette="nord" data-material="glass">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,9 +10,9 @@
     <title>rei-kit — accessible Vue 3 + Tailwind 4 component library</title>
     <meta
       name="description"
-      content="120 accessible Vue 3 components for Tailwind CSS 4. Four materials and ten WCAG-checked palettes, light and dark, each switched with one attribute. TypeScript, SSR-safe, no runtime dependencies, MIT."
+      content="123 accessible Vue 3 components for Tailwind CSS 4. Four materials and ten WCAG-checked palettes, light and dark, each switched with one attribute. TypeScript, SSR-safe, no runtime dependencies, MIT."
     />
-    <link rel="canonical" href="https://ramazandogna.github.io/rei-kit/" />
+    <link rel="canonical" href="https://rei-kit.vercel.app/" />
     <meta name="theme-color" content="#26667f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -20,13 +20,13 @@
          a bare URL in every chat window it was pasted into. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="rei-kit" />
-    <meta property="og:url" content="https://ramazandogna.github.io/rei-kit/" />
+    <meta property="og:url" content="https://rei-kit.vercel.app/" />
     <meta property="og:title" content="rei-kit — accessible Vue 3 + Tailwind 4 component library" />
     <meta
       property="og:description"
-      content="120 accessible components, four materials and ten WCAG-checked palettes — each switched with one attribute."
+      content="123 accessible components, four materials and ten WCAG-checked palettes — each switched with one attribute."
     />
-    <meta property="og:image" content="https://ramazandogna.github.io/rei-kit/og.png" />
+    <meta property="og:image" content="https://rei-kit.vercel.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -40,9 +40,9 @@
     />
     <meta
       name="twitter:description"
-      content="120 accessible components, four materials and ten WCAG-checked palettes — each switched with one attribute."
+      content="123 accessible components, four materials and ten WCAG-checked palettes — each switched with one attribute."
     />
-    <meta name="twitter:image" content="https://ramazandogna.github.io/rei-kit/og.png" />
+    <meta name="twitter:image" content="https://rei-kit.vercel.app/og.png" />
 
     <script type="application/ld+json">
       {
@@ -50,31 +50,31 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://ramazandogna.github.io/rei-kit/#website",
+            "@id": "https://rei-kit.vercel.app/#website",
             "name": "rei-kit",
             "alternateName": "rei-kit Vue 3 component library",
-            "url": "https://ramazandogna.github.io/rei-kit/",
+            "url": "https://rei-kit.vercel.app/",
             "inLanguage": "en",
-            "publisher": { "@id": "https://ramazandogna.github.io/rei-kit/#author" }
+            "publisher": { "@id": "https://rei-kit.vercel.app/#author" }
           },
           {
             "@type": "Person",
-            "@id": "https://ramazandogna.github.io/rei-kit/#author",
+            "@id": "https://rei-kit.vercel.app/#author",
             "name": "Ramazan Dogan",
             "url": "https://github.com/ramazandogna"
           },
           {
             "@type": "SoftwareSourceCode",
-            "@id": "https://ramazandogna.github.io/rei-kit/#code",
+            "@id": "https://rei-kit.vercel.app/#code",
             "name": "rei-kit",
-            "description": "120 accessible Vue 3 and Tailwind 4 components; four materials and ten WCAG-checked palettes, each switched with one attribute.",
+            "description": "123 accessible Vue 3 and Tailwind 4 components; four materials and ten WCAG-checked palettes, each switched with one attribute.",
             "codeRepository": "https://github.com/ramazandogna/rei-kit",
             "programmingLanguage": ["TypeScript", "Vue"],
             "runtimePlatform": "Vue 3",
             "license": "https://opensource.org/licenses/MIT",
-            "url": "https://ramazandogna.github.io/rei-kit/",
-            "author": { "@id": "https://ramazandogna.github.io/rei-kit/#author" },
-            "isPartOf": { "@id": "https://ramazandogna.github.io/rei-kit/#website" },
+            "url": "https://rei-kit.vercel.app/",
+            "author": { "@id": "https://rei-kit.vercel.app/#author" },
+            "isPartOf": { "@id": "https://rei-kit.vercel.app/#website" },
             "keywords": "vue component library, vue 3 tailwind components, tailwind 4 vue ui kit, accessible vue components, vue design system themes, vue glassmorphism components, neobrutalism vue, wcag"
           },
           {
@@ -83,7 +83,7 @@
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Web",
             "url": "https://www.npmjs.com/package/rei-kit",
-            "author": { "@id": "https://ramazandogna.github.io/rei-kit/#author" },
+            "author": { "@id": "https://rei-kit.vercel.app/#author" },
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
           }
         ]
@@ -327,14 +327,24 @@
           ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
         )
           document.documentElement.classList.add('dark')
-        /* The site wears nord until a reader picks something else. The kit's
-           own default stays rei; this is the docs site's choice, not the kit's. */
+        /* The site wears nord and glass until a reader picks something else.
+           The kit's own defaults stay rei and quiet; this is the docs site's
+           choice, not the kit's. */
+        /* Once per browser: a reader who opened the site before nord and
+           glass were its defaults had the old ones stored and kept them. */
+        if (localStorage.getItem('rei-site-defaults') !== '2') {
+          localStorage.setItem('rei-palette', 'nord')
+          localStorage.setItem('rei-material', 'glass')
+          localStorage.setItem('rei-site-defaults', '2')
+        }
         var p = localStorage.getItem('rei-palette')
         if (!p) localStorage.setItem('rei-palette', (p = 'nord'))
         if (p === 'rei') delete document.documentElement.dataset.palette
         else document.documentElement.dataset.palette = p
         var m = localStorage.getItem('rei-material')
-        if (m && m !== 'quiet') document.documentElement.dataset.material = m
+        if (!m) localStorage.setItem('rei-material', (m = 'glass'))
+        if (m === 'quiet') delete document.documentElement.dataset.material
+        else document.documentElement.dataset.material = m
       } catch (error) {
         /* Private mode: the page simply opens in its defaults. */
       }

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import {
+  ArrowUp,
   ArrowUpRight,
   BookOpen,
+  Building2,
   Bug,
   Dices,
   Github,
@@ -16,7 +18,7 @@ import type { Component } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import { MATERIALS, PALETTES, PageContainer, VERSION } from '../src/index'
-import { BaseMarquee } from '../src/motion/index'
+import { TextShimmer } from '../src/motion/index'
 import AuthorCredit from './AuthorCredit.vue'
 import { COMPONENT_COUNT } from './site'
 
@@ -26,8 +28,8 @@ import { COMPONENT_COUNT } from './site'
  *
  * Every number in it is read from the package, like the ones in the hero,
  * so the footer cannot promise a component count the kit does not have. The
- * wordmark runs on the kit's own `BaseMarquee`, which pauses on hover and
- * stands still for a reader who asked for less motion.
+ * wordmark wears the kit's own `TextShimmer`: the colour sweeps, the letters
+ * stay put, and it is plain ink for a reader who asked for less motion.
  */
 interface FooterLink {
   label: string
@@ -66,12 +68,18 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       {
         label: 'Kakehashi',
         note: 'A Japanese course',
-        to: 'https://rakunmedya.com/',
+        to: 'https://github.com/ramazandogna/kakehashi-nihongo',
         icon: Languages,
       },
       {
+        label: 'Rakun Medya',
+        note: 'An agency website',
+        to: 'https://rakunmedya.com/',
+        icon: Building2,
+      },
+      {
         label: 'Around the Table',
-        note: 'A social study game',
+        note: 'Study game website',
         to: 'https://ramazandogna.github.io/around-to-table_study/',
         icon: Dices,
       },
@@ -81,7 +89,14 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 const external = (to: string) => to.startsWith('http')
 const MAJOR = VERSION.split('.')[0]
-const WORDS = 4
+
+/* The footer's own way back up: the floating `BackToTop` is hidden on small
+   screens, this one is always here at the end of the page. */
+function toTop() {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })
+  document.getElementById('top')?.focus({ preventScroll: true })
+}
 </script>
 
 <template>
@@ -91,12 +106,7 @@ const WORDS = 4
         <div class="sf-brand">
           <RouterLink to="/" class="sf-mark focus-ring" aria-label="rei-kit, home">
             <span class="sc-logo sf-logo" aria-hidden="true">零</span>
-            <BaseMarquee class="sf-word" :duration="16" gap="1rem" aria-hidden="true">
-              <template v-for="n in WORDS" :key="n">
-                <span>rei-kit</span>
-                <span class="sf-dot" />
-              </template>
-            </BaseMarquee>
+            <TextShimmer class="sf-word" :duration="3.5" aria-hidden="true">rei-kit</TextShimmer>
           </RouterLink>
           <p class="sf-tagline">
             One kit, every look. {{ COMPONENT_COUNT }} components, {{ MATERIALS.length }} materials,
@@ -133,7 +143,13 @@ const WORDS = 4
 
       <div class="sf-bottom">
         <AuthorCredit />
-        <span class="sf-ver site-mono" :title="`v${VERSION}`">v{{ MAJOR }}</span>
+        <div class="sf-end">
+          <button type="button" class="sf-top focus-ring" @click="toTop">
+            Back to top
+            <ArrowUp class="sf-top-icon" aria-hidden="true" />
+          </button>
+          <span class="sf-ver site-mono" :title="`v${VERSION}`">v{{ MAJOR }}</span>
+        </div>
       </div>
     </PageContainer>
   </footer>
@@ -143,7 +159,9 @@ const WORDS = 4
 .sf {
   border-top: 1px solid var(--surface-border-color);
   background: color-mix(in oklab, var(--color-surface) 60%, transparent);
-  padding: 4rem 0 2rem;
+  /* The bottom leaves room for the appearance dock and the floating
+     back-to-top button, so neither sits on the last row. */
+  padding: 4rem 0 6.5rem;
 }
 
 .sf-grid {
@@ -183,21 +201,10 @@ const WORDS = 4
 }
 
 .sf-word {
-  width: min(16rem, 60vw);
-  height: 2.25rem;
-  align-items: center;
-  font-size: 1.875rem;
+  font-size: 2rem;
   line-height: 2.25rem;
   font-weight: 700;
-  letter-spacing: -0.035em;
-  color: var(--color-ink);
-}
-
-.sf-dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  letter-spacing: -0.04em;
 }
 
 .sf-tagline {
@@ -298,6 +305,47 @@ const WORDS = 4
   padding-top: 1.5rem;
 }
 
+.sf-end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sf-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.sf-top-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3125rem;
+  border: 1px solid var(--color-hair);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  transition:
+    translate var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sf-top:hover {
+  color: var(--color-ink);
+}
+
+.sf-top:hover .sf-top-icon {
+  translate: 0 -2px;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .sf-ver {
   border: 1px solid var(--color-hair);
   border-radius: 9999px;
@@ -306,8 +354,7 @@ const WORDS = 4
   color: var(--color-ink-soft);
 }
 
-/* Room for the floating Contents button a phone gets, so it never sits on the
-   last line of the page. */
+/* More room on smaller screens, where the dock and the tab bar stack up. */
 @media (max-width: 63.99rem) {
   .sf {
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));

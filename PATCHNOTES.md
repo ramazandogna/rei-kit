@@ -67,6 +67,23 @@ without.
 
 ---
 
+## 4.6.0
+
+**Three new components for long pages.**
+
+What you gain:
+
+- `PageContents` from `rei-kit/web`: a "On this page" rail that lights the
+  current section and opens into a list; `mode="button"` for narrow
+  screens, `opens="start"` for a left gutter.
+- `BackToTop` from `rei-kit/web`: a round button showing how far down the
+  page the reader is, with a ring that fills; `for` returns focus to your
+  `<main>`.
+- `TextShimmer` from `rei-kit/motion`: a colour sweep across a wordmark;
+  still for reduced motion.
+
+What you have to do: nothing. Additive only.
+
 ## 4.5.0
 
 **Fourteen new components, and the fixes a review of every preview found.**

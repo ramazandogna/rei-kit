@@ -97,9 +97,7 @@ async function audit(page: Page, material: string, palette: string, dark: boolea
     /* Let a mount-time transition finish before axe samples the frame; under load
        a row read mid-fade is what made this flake. */
     await page.waitForTimeout(200)
-    found.push(
-      ...(await contrast(page)).map((entry) => `${path}: ${entry}`),
-    )
+    found.push(...(await contrast(page)).map((entry) => `${path}: ${entry}`))
   }
   return found
 }

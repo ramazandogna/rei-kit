@@ -3,11 +3,12 @@ import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 
 import { ToastHost } from '../src/index'
+import { BackToTop } from '../src/web/index'
 import MobileTabBar from './MobileTabBar.vue'
 import SiteHeader from './SiteHeader.vue'
 import { seamKey } from './seam'
 
-/* The palette carries the whole catalogue (the props of 120 components), so
+/* The palette carries the whole catalogue (the props of 123 components), so
    it is neither imported nor mounted until somebody asks for it: ⌘K, `/` or
    the header button. On a fast connection the chunk is fetched when the
    main thread is idle, so the first open does not wait on the network. */
@@ -77,8 +78,25 @@ onBeforeUnmount(() => {
     <SiteFooter />
     <MobileTabBar :look-open="lookOpen" @look="lookOpen = !lookOpen" />
     <AppearanceDock v-model:sheet="lookOpen" />
+    <BackToTop class="site-totop" label="Back to top" for="top" :threshold="600" />
     <ToastHost close-label="Close" />
     <CommandPalette v-if="paletteMounted" v-model="findOpen" />
     <span v-if="seamKey" :key="seamKey" class="seam-line" aria-hidden="true" />
   </div>
 </template>
+
+<style scoped>
+/* Bottom right, clear of the appearance dock in the middle and, on a phone,
+   above the tab bar. */
+.site-totop {
+  position: fixed;
+  z-index: 40;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+}
+@media (max-width: 39.99rem) {
+  .site-totop {
+    inset-block-end: calc(56px + 1rem + env(safe-area-inset-bottom));
+  }
+}
+</style>

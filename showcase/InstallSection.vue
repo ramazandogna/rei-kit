@@ -27,15 +27,15 @@ const JS = TS.replace(' lang="ts"', '')
     <h2 id="install-h" class="site-h2">Install rei-kit in three steps.</h2>
 
     <ol class="is-steps">
-      <li>
+      <li id="install-step-1">
         <h3 class="site-h3">Install</h3>
         <InstallCommand kind="add" args="rei-kit" />
       </li>
-      <li>
+      <li id="install-step-2">
         <h3 class="site-h3">Import the styles</h3>
         <CodeBlock :code="CSS" lang="css" file="main.css" />
       </li>
-      <li>
+      <li id="install-step-3">
         <h3 class="site-h3">Use a component</h3>
         <CodeBlock :code="TS" :js="JS" file="App.vue" />
       </li>

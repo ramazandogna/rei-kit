@@ -833,6 +833,28 @@ const OWN: Record<string, string> = {
           r(26 + i * 40, 66, 30, 3, H, 2),
       )
       .join(''),
+  PageContents:
+    r(70, 10, 76, 70, H + ';opacity:.25', 6) +
+    r(78, 20, 50, 4, H, 2) +
+    r(78, 32, 58, 4, H, 2) +
+    r(78, 44, 44, 4, H, 2) +
+    r(78, 56, 54, 4, H, 2) +
+    r(20, 20, 20, 3, H, 1.5) +
+    r(26, 32, 12, 3, H, 1.5) +
+    r(20, 44, 30, 3, P, 1.5) +
+    r(26, 56, 12, 3, H, 1.5) +
+    r(20, 68, 20, 3, H, 1.5),
+  BackToTop:
+    r(18, 14, 70, 4, H, 2) +
+    r(18, 26, 86, 4, H, 2) +
+    r(18, 38, 62, 4, H, 2) +
+    r(18, 50, 78, 4, H, 2) +
+    c(126, 58, 18, S) +
+    p(
+      'M126 40a18 18 0 0 1 17 23',
+      'fill:none;stroke:var(--color-primary);stroke-width:3;stroke-linecap:round',
+    ) +
+    p('M126 66V51m-6 6l6-6 6 6', stkP),
   SkipLink:
     r(14, 8, 52, 20, P, 10) +
     r(22, 16, 24, 4, ON, 2) +
@@ -1097,6 +1119,10 @@ const OWN: Record<string, string> = {
     r(32, 49, 60, 4, ON, 2) +
     r(24, 64, 84, 14, 'fill:var(--color-hair);opacity:.35', 4) +
     p('M138 44a10 10 0 1 1-4 8m4-8l-1-6m1 6l-6 1', stk(2, 'var(--color-primary)')),
+  TextShimmer:
+    `<defs><linearGradient id="art-shimmer" x1="0" x2="1"><stop offset=".2" style="stop-color:var(--color-ink)"/><stop offset=".5" style="stop-color:var(--color-primary)"/><stop offset=".8" style="stop-color:var(--color-ink)"/></linearGradient></defs>` +
+    text(80, 54, 26, 'rei-kit', 'fill:url(#art-shimmer);font-weight:700') +
+    r(40, 66, 80, 3, H + ';opacity:.5', 1.5),
   TypeWriter:
     r(26, 20, 108, 4, I, 2) +
     r(26, 32, 90, 4, I, 2) +
@@ -1324,6 +1350,8 @@ export const HINT: Record<string, string> = {
   SettingsRow: 'One settings line',
   SkeletonList: 'Loading rows',
   SkipLink: 'Jump past the header',
+  PageContents: 'Contents rail that follows',
+  BackToTop: 'Scroll ring, back to top',
   SliderField: 'Slide or type a value',
   Sparkline: 'Tiny inline trend',
   SpotlightCard: 'Glow follows the pointer',
@@ -1332,6 +1360,7 @@ export const HINT: Record<string, string> = {
   TabShell: 'Phone shell with tabs',
   TagsInput: 'Type to create tags',
   TextRotate: 'Cycling words',
+  TextShimmer: 'Colour sweeps across text',
   TiltCard: 'Card tilts toward pointer',
   TimePicker: 'Time of day field',
   ToastHost: 'Where toasts appear',

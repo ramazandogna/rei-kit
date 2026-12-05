@@ -18,6 +18,11 @@ import { expect, test } from '@playwright/test'
  */
 test.describe('a token set on one element', () => {
   test.beforeEach(async ({ page }) => {
+    /* The site opens in glass; these radii are quiet's, the kit's default. */
+    await page.addInitScript(() => {
+      localStorage.setItem('rei-site-defaults', '2')
+      localStorage.setItem('rei-material', 'quiet')
+    })
     await page.goto('/docs/theming')
   })
 

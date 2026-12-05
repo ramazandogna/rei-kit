@@ -1,18 +1,18 @@
 # rei-kit
 
 **One kit. Every look.** An accessible **Vue 3 + Tailwind 4 component
-library**: 120 components for Vue 3 and Tailwind CSS 4.
+library**: 123 components for Vue 3 and Tailwind CSS 4.
 Change the **material** with one attribute and the **palette** with another —
 every component follows, and none of them knows your brand.
 
 [![npm](https://img.shields.io/npm/v/rei-kit?color=%23227c70&label=npm)](https://www.npmjs.com/package/rei-kit)
 [![license](https://img.shields.io/npm/l/rei-kit?color=%23227c70)](https://github.com/ramazandogna/rei-kit/blob/main/LICENSE)
 [![types](https://img.shields.io/npm/types/rei-kit?color=%23227c70)](https://www.npmjs.com/package/rei-kit)
-[![showcase](https://img.shields.io/badge/showcase-live-%23227c70)](https://ramazandogna.github.io/rei-kit/)
+[![showcase](https://img.shields.io/badge/showcase-live-%23227c70)](https://rei-kit.vercel.app/)
 
-**[Try every material and palette live →](https://ramazandogna.github.io/rei-kit/)**
+**[Try every material and palette live →](https://rei-kit.vercel.app/)**
 
-[![The same card in four materials and four palettes](https://raw.githubusercontent.com/ramazandogna/rei-kit/main/showcase/public/og.png)](https://ramazandogna.github.io/rei-kit/)
+[![The same card in four materials and four palettes](https://raw.githubusercontent.com/ramazandogna/rei-kit/main/showcase/public/og.png)](https://rei-kit.vercel.app/)
 
 ```sh
 pnpm add rei-kit
@@ -116,7 +116,7 @@ go red, and several of them exist nowhere else:
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`direction-styles.spec.ts`**   | One case per file, reading each stylesheet for a property that picks a side — `padding-left` where `padding-inline-start` was meant — and for a one-sided gradient with no right-to-left counterpart. It found 61 on its first run.          |
 | **`direction-keys.spec.ts`**     | One case per control, pressing **ArrowLeft in a right-to-left document** and asserting it went *forward*. Ten components were walking backwards through themselves. It type-checks, it renders, it passes axe, and only an Arabic reader sees it. |
-| **`examples-axe.spec.ts`**       | axe on all 120 usage examples, **and again with each one opened** — a menu, a dialog, a combobox list is exactly where the ARIA lives and where a closed-state audit says nothing.                                                           |
+| **`examples-axe.spec.ts`**       | axe on all 123 usage examples, **and again with each one opened** — a menu, a dialog, a combobox list is exactly where the ARIA lives and where a closed-state audit says nothing.                                                           |
 | **`focus.spec.ts`**              | Reads every component for a focus ring. A missing one compiles, renders and passes every other check.                                                                                                                                       |
 | **`public-api.spec.ts`**         | Names every runtime export of all six entries. A kit compiles fine without an export nothing inside it calls.                                                                                                                               |
 | **`type-surface.ts`**            | Re-exports every published type and is type-checked twice, because a test cannot see types — they are gone by the time one runs.                                                                                                            |
@@ -125,7 +125,7 @@ go red, and several of them exist nowhere else:
 | **`consumer.yml`**               | Packs the real tarball, installs it into all three apps and runs each one's whole gate. The only check that imports the package the way an app does.                                                                                         |
 | **`pnpm size`**                  | Six budgets. The build fails when one grows past its line, and raising it has to say why in the commit.                                                                                                                                     |
 
-**2,121 tests across 78 files**, and every guard added is verified by being
+**2,153 tests across 79 files**, and every guard added is verified by being
 broken first — the commit says what failed when it was removed. That habit
 is what found the two cases in `anchored-panel.spec.ts` that were passing
 with the feature deleted, and the comment in `BasePopover` that had
@@ -198,7 +198,7 @@ app, and the case *least* favourable to this kit:
 
 | Kit                  |         JS |         CSS |       Total |
 | -------------------- | ---------: | ----------: | ----------: |
-| **rei-kit 4.5.0**    | **3.6 KB** | **27.3 KB** | **30.9 KB** |
+| **rei-kit 4.6.0**    | **3.6 KB** | **28.2 KB** | **31.8 KB** |
 | element-plus 2.14.6  |    27.3 KB |      6.0 KB |     33.3 KB |
 | naive-ui 2.45.3      |    51.2 KB |           — |     51.2 KB |
 | primevue 5.0.1       |    53.6 KB |           — |     53.6 KB |
@@ -210,7 +210,7 @@ a data table, a tooltip and a card. A screen rather than a demo:
 
 | Kit                  |         JS |         CSS |        Total |
 | -------------------- | ---------: | ----------: | -----------: |
-| **rei-kit 4.5.0**    | **8.6 KB** | **27.3 KB** | **35.9 KB**  |
+| **rei-kit 4.6.0**    | **8.6 KB** | **28.2 KB** | **36.8 KB**  |
 | element-plus 2.14.6  |    90.1 KB |     14.0 KB |    104.1 KB  |
 | naive-ui 2.45.3      |   132.4 KB |           — |    132.4 KB  |
 | primevue 5.0.1       |   135.8 KB |           — |    135.8 KB  |
@@ -218,14 +218,14 @@ a data table, a tooltip and a card. A screen rather than a demo:
 | ant-design-vue 4.2.6 |   195.4 KB |           — |    195.4 KB  |
 
 **The slope is the point, not the total.** Seven more components cost this kit
-**4.9 KB**, because the stylesheet does not move and only the JavaScript grows.
+**5.0 KB**, because the stylesheet does not move and only the JavaScript grows.
 The kits that put their styles in the JavaScript have no flat part at all, so
-the same seven cost them **60 to 125 KB**. A quarter smaller at three
-components; **3.3× smaller at ten**.
+the same seven cost them **60 to 125 KB**. The smallest even at three
+components; **2.8× smaller at ten**.
 
 That is the trade, stated rather than left to be inferred: rei-kit's CSS
-column is the entire `mobile.css` preset — all 120 components, four materials,
-ten palettes — and it is the same 23.1 KB whether an app imports three
+column is the entire `mobile.css` preset — all 123 components, four materials,
+ten palettes — and it is the same 28.2 KB whether an app imports three
 components or every one of them. An app using very little of the kit carries
 stylesheet it does not need; an app using a screenful stops paying anything
 much for the next one. Which is why the three-component table above is the one
@@ -271,7 +271,7 @@ Each claim here is enforced by something that fails, not by a promise.
 
 |              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Components   | 120 (`AuthForm`, `BaseTable`, `BaseCombobox`, `BaseSlider`, `TabShell`, `BaseModal`, `BaseTabs`, `BaseTooltip`, `BasePagination`, `BaseBreadcrumb`, `BaseDisclosure`, `BaseAccordion`, `NavLinks`, `OfflineBanner`, `FabButton`, `BaseButton`, `BaseCard`, `BaseInput`, `BaseSelect`, `BaseTextarea`, `BaseCheckbox`, `BaseSwitch`, `BaseRadioGroup`, `BaseMenu`, `BaseAvatar`, `BaseSpinner`, `BaseAlert`, `BaseBadge`, `BaseSheet`, `ProgressBar`, `PriceCard`, `ToastHost`, `TabBar`, `GoogleButton`, `LocaleLinks`, `LocaleSheet`, `AuthShell`, `TourShell`, `InstallPrompt`, `UpdatePrompt`, `InstallSettings`, `SkeletonList`, `PageContainer`, `ErrorBoundary`, etc.) |
+| Components   | 123 (`AuthForm`, `BaseTable`, `BaseCombobox`, `BaseSlider`, `TabShell`, `BaseModal`, `BaseTabs`, `BaseTooltip`, `BasePagination`, `BaseBreadcrumb`, `BaseDisclosure`, `BaseAccordion`, `NavLinks`, `OfflineBanner`, `FabButton`, `BaseButton`, `BaseCard`, `BaseInput`, `BaseSelect`, `BaseTextarea`, `BaseCheckbox`, `BaseSwitch`, `BaseRadioGroup`, `BaseMenu`, `BaseAvatar`, `BaseSpinner`, `BaseAlert`, `BaseBadge`, `BaseSheet`, `ProgressBar`, `PriceCard`, `ToastHost`, `TabBar`, `GoogleButton`, `LocaleLinks`, `LocaleSheet`, `AuthShell`, `TourShell`, `InstallPrompt`, `UpdatePrompt`, `InstallSettings`, `SkeletonList`, `PageContainer`, `ErrorBoundary`, etc.) |
 | Composables  | 14 (`useToast`, `useTheme`, `useMaterial`, `usePalette`, `useToday`, `useMediaQuery`, `useOnline`, `useInstall`, `useSnooze`, `useThemeSync`, `useVisualViewport`, `useDragScroll`, `useDebouncedCallback`, `useAnnounce`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Utilities    | 48 functions and 5 constants (`applyTheme`, `applyMaterial`, `applyPalette`, `MATERIALS`, `PALETTES`, `formatDate`, `fieldErrors`, `toAuthMessageKey`, `createAuthGuard`, `createQueryDefaults`, `createWriteReport`, `toRedirectPath`, `Supabase error mapper`, i18n runtime, etc.)                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Entry Points | `rei-kit`, `rei-kit/app`, `rei-kit/web`, `rei-kit/pwa`, `rei-kit/motion`, `rei-kit/supabase`, `rei-kit/mobile.css`, `rei-kit/web.css`, and each stylesheet on its own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -342,7 +342,7 @@ const toast = useToast()
 **TypeScript or JavaScript.** The package ships its own declarations, so
 TypeScript gets autocomplete and checking with no `@types` package, and every
 prop's type shows in the editor. In JavaScript the same code works — drop
-`lang="ts"`. [Every component has a copyable sample in both](https://ramazandogna.github.io/rei-kit/#api).
+`lang="ts"`. [Every component has a copyable sample in both](https://rei-kit.vercel.app/components/).
 
 **Runs on** Vue 3.5+, Tailwind CSS 4, Vite 5.2+ (or any bundler Tailwind 4
 supports), and the browsers Tailwind 4 targets: Safari 16.4+, Chrome 111+,
@@ -625,9 +625,9 @@ the app knows the answer:
 pnpm showcase
 ```
 
-**→ [ramazandogna.github.io/rei-kit](https://ramazandogna.github.io/rei-kit/)**
-— published from `main` by `.github/workflows/showcase.yml`, which needs Pages
-switched on once under **Settings → Pages → Source: GitHub Actions**.
+**→ [rei-kit.vercel.app](https://rei-kit.vercel.app/)**
+— deployed by Vercel from `main` (`vercel.json`). The old GitHub Pages address
+redirects there, path included (`.github/workflows/showcase.yml`).
 
 Every component, live, with its props. A page that wires the kit exactly the
 way this README says to, so a broken install shows up there before it ships. A

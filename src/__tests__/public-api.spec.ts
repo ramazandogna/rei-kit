@@ -185,6 +185,8 @@ const WEB_API = [
   'BaseToolbar',
   'BaseTooltip',
   'SkipLink',
+  'BackToTop',
+  'PageContents',
   'BaseTree',
   'CommandMenu',
   'DataTable',
@@ -246,6 +248,7 @@ const MOTION_API = [
   'CountUp',
   'NumberTicker',
   'TextRotate',
+  'TextShimmer',
   'TypeWriter',
 ].sort()
 

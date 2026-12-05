@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import { BaseCard, BaseSwitch, BaseButton, BaseInput } from '../../src/index'
+import { PageContents } from '../../src/web/index'
 import pkg from '../../package.json'
 import AxesSection from '../AxesSection.vue'
 import CodeBlock from '../CodeBlock.vue'
@@ -57,30 +58,6 @@ const RTL_CODE = `import { horizontalStep, textDirection } from 'rei-kit'
 // Arrow keys mean "next" only where the writing does.
 const step = horizontalStep(event.key, event.target)
 const dir = textDirection('ar') // 'rtl'`
-
-/* The right rail: the page's own sections, the current one highlighted. */
-const current = ref('')
-let io: IntersectionObserver | undefined
-async function observe() {
-  io?.disconnect()
-  await nextTick()
-  const items = page.value?.sections ?? []
-  current.value = items[0]?.id ?? ''
-  if (typeof IntersectionObserver === 'undefined') return
-  io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) if (e.isIntersecting) current.value = e.target.id
-    },
-    { rootMargin: '-72px 0px -60% 0px' },
-  )
-  for (const s of items) {
-    const el = document.getElementById(s.id)
-    if (el) io.observe(el)
-  }
-}
-watch(slug, observe)
-onMounted(observe)
-onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
@@ -98,6 +75,7 @@ onBeforeUnmount(() => io?.disconnect())
           >
         </li>
       </ul>
+      <PageContents :key="slug" class="docs-contents" :items="page.sections" label="On this page" />
     </nav>
 
     <article class="docs-body">
@@ -194,20 +172,6 @@ onBeforeUnmount(() => io?.disconnect())
         >
       </nav>
     </article>
-
-    <aside class="docs-rail" aria-label="On this page">
-      <p class="site-eyebrow">On this page</p>
-      <ul>
-        <li v-for="s in page.sections" :key="s.id">
-          <RouterLink
-            :to="{ path: route.path, hash: `#${s.id}` }"
-            class="docs-rail-link"
-            :class="{ 'is-current': current === s.id }"
-            >{{ s.label }}</RouterLink
-          >
-        </li>
-      </ul>
-    </aside>
   </div>
 </template>
 
@@ -271,9 +235,6 @@ onBeforeUnmount(() => io?.disconnect())
   gap: 16px;
   max-width: 22rem;
 }
-.docs-rail {
-  display: none;
-}
 .docs-pn {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -307,29 +268,16 @@ onBeforeUnmount(() => io?.disconnect())
     flex-direction: column;
   }
 }
-@media (min-width: 80rem) {
-  .docs {
-    grid-template-columns: 15rem minmax(0, 1fr) 13rem;
-  }
-  .docs-rail {
+.docs-contents {
+  display: none;
+}
+@media (min-width: 64rem) {
+  /* Under the page links, its lines starting where their text starts, so the
+     sidebar keeps one left edge. */
+  .docs-contents {
     display: block;
-    position: sticky;
-    top: 80px;
-    align-self: start;
-  }
-  .docs-rail ul {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: var(--site-text-sm);
-  }
-  .docs-rail-link {
-    color: var(--color-ink-soft);
-  }
-  .docs-rail-link.is-current {
-    color: var(--color-primary);
-    font-weight: 600;
+    margin-top: 24px;
+    margin-inline-start: 10px;
   }
 }
 </style>

@@ -28,8 +28,12 @@ test('the selected segment wears the material like every other control', async (
 
   const wear = async (material: string) => {
     await page.evaluate((m) => {
+      /* Stored too, or the appearance controls mounting late re-apply the
+         stored material over this one. */
+      localStorage.setItem('rei-material', m)
       document.documentElement.dataset['material'] = m
     }, material)
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important }' })
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
 
     return { segment: await depth('.stage label:has(input:checked) span') }
@@ -40,8 +44,12 @@ test('the selected segment wears the material like every other control', async (
     await page.goto('/c/BaseTextarea')
     await page.locator('.stage textarea.control').waitFor()
     await page.evaluate((m) => {
+      /* Stored too, or the appearance controls mounting late re-apply the
+         stored material over this one. */
+      localStorage.setItem('rei-material', m)
       document.documentElement.dataset['material'] = m
     }, material)
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important }' })
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
     return depth('.stage textarea.control')
   }

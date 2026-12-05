@@ -7,12 +7,14 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import { BaseBadge, BaseCard, BaseKbd, CopyButton } from '../../src/index'
 import { BaseBreadcrumb } from '../../src/web/index'
+import type { ContentsItem } from '../../src/web/index'
 import { a11yFor } from '../a11y'
 import { ENTRY_LABEL, REPO, entryByName, neighboursOf, plain, sourcePath } from '../catalog'
 import examples from '../examples.generated.json'
 import PartPitch from '../PartPitch.vue'
 import PropTable from '../PropTable.vue'
 import { siblingsOf } from '../siblings'
+import SiteContents from '../SiteContents.vue'
 import StageFrame from '../StageFrame.vue'
 import { BASICS_PARTS } from '../basics-parts'
 import { DESK_PARTS } from '../desk-parts'
@@ -82,6 +84,15 @@ const importLine = computed(() =>
 )
 const a11y = computed(() => a11yFor(name.value))
 const siblings = computed(() => siblingsOf(name.value))
+const contents = computed<ContentsItem[]>(() => [
+  { id: 'preview', label: 'Preview' },
+  { id: 'h-api', label: 'API' },
+  { id: 'h-props', label: 'Props', level: 2 as const },
+  ...(entry.value?.slots.length ? [{ id: 'h-slots', label: 'Slots', level: 2 as const }] : []),
+  ...(entry.value?.emits.length ? [{ id: 'h-emits', label: 'Emits', level: 2 as const }] : []),
+  { id: 'h-a11y', label: 'Accessibility' },
+  ...(siblings.value ? [{ id: 'h-which', label: 'Which one?' }] : []),
+])
 const crumbs = computed(() => [
   { label: 'Components', to: '/components' },
   { label: entry.value?.category ?? '' },
@@ -131,8 +142,11 @@ watch(
       <PartPitch v-if="pitch" class="cpage-pitch" :text="pitch" />
     </header>
 
+    <SiteContents :key="`contents-${entry.name}`" :items="contents" />
+
     <StageFrame
       v-if="example && sample"
+      id="preview"
       :key="entry.name"
       :name="entry.name"
       :example="example"
@@ -164,14 +178,15 @@ watch(
 
     <section class="cpage-sec" aria-labelledby="h-api">
       <h2 id="h-api" class="site-h3">API</h2>
+      <h3 id="h-props" class="sr-only">Props</h3>
       <PropTable :name="entry.name" open />
 
       <template v-if="entry.slots.length">
-        <h3 class="cpage-sub">Slots</h3>
+        <h3 id="h-slots" class="cpage-sub">Slots</h3>
         <PropTable :name="entry.name" section="slots" open />
       </template>
       <template v-if="entry.emits.length">
-        <h3 class="cpage-sub">Emits</h3>
+        <h3 id="h-emits" class="cpage-sub">Emits</h3>
         <PropTable :name="entry.name" section="emits" open />
       </template>
     </section>

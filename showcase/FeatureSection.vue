@@ -39,11 +39,11 @@ const WEIGHTS = [
 </script>
 
 <template>
-  <section class="fs site-page" aria-labelledby="fs-title">
+  <section id="why" class="fs site-page" aria-labelledby="fs-title">
     <h2 id="fs-title" class="fs-title">Sharp as a razor.<span> Light as a feather.</span></h2>
     <p class="fs-lead">
       {{ COMPONENT_COUNT }} components. A BaseButton costs 1.3 KB of JavaScript; a button, input and
-      modal 3.6 KB; all components 59.1 KB (minified, gzipped, Vue excluded). The core CSS is 25.0
+      modal 3.6 KB; all components 60.2 KB (minified, gzipped, Vue excluded). The core CSS is 25.8
       KB, paid once.
     </p>
 

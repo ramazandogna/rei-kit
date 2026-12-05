@@ -7,7 +7,7 @@ import { DOC_PAGES } from './docs.ts'
  * static `index.html` each route is served from. Plain data and erasable
  * TypeScript only, so Node can import it without a build step.
  */
-export const SITE_URL = 'https://ramazandogna.github.io/rei-kit/'
+export const SITE_URL = 'https://rei-kit.vercel.app/'
 
 export interface RouteMeta {
   /** Path relative to the site root, without a leading slash: '' for home. */
@@ -22,7 +22,7 @@ export const HOME_META: RouteMeta = {
   path: '',
   title: 'rei-kit — accessible, AI-ready Vue 3 + Tailwind 4 library',
   description:
-    '120 accessible Vue 3 components for Tailwind CSS 4. TypeScript-first, AI-ready with llms.txt, 1.3 KB per button. Four materials, ten WCAG palettes, dark mode.',
+    '123 accessible Vue 3 components for Tailwind CSS 4. TypeScript-first, AI-ready with llms.txt, 1.3 KB per button. Four materials, ten WCAG palettes, dark mode.',
   crumbs: [],
 }
 

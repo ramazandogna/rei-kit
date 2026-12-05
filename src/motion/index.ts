@@ -81,6 +81,18 @@ export { default as TextRotate } from './TextRotate.vue'
  */
 export { default as TypeWriter } from './TypeWriter.vue'
 /**
+ * Text whose colour sweeps across and back while the letters stay put — for
+ * a wordmark or one short phrase.
+ *
+ * @example
+ * ```vue
+ * <p class="text-4xl font-bold tracking-tight sm:text-5xl">
+ *   <TextShimmer :duration="3">rei-kit</TextShimmer>
+ * </p>
+ * ```
+ */
+export { default as TextShimmer } from './TextShimmer.vue'
+/**
  * Content that fades or rises into place as it scrolls into view.
  *
  * @example

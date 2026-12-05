@@ -15,6 +15,15 @@ import { expect, test } from '@playwright/test'
  * in two materials rather than by reading the source for class names, which
  * would pass on any spelling that happened to look right.
  */
+/* The site opens in glass; these measurements are written against quiet, the
+   kit's own default, so the page starts there. */
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('rei-site-defaults', '2')
+    localStorage.setItem('rei-material', 'quiet')
+  })
+})
+
 test('a control written by hand changes with the material too', async ({ page }) => {
   const depth = async (selector: string) =>
     page
@@ -27,8 +36,14 @@ test('a control written by hand changes with the material too', async ({ page })
 
   const wear = async (material: string) => {
     await page.evaluate((m) => {
+      /* Stored as well as set: the site's appearance controls mount a moment
+         after the page and apply the stored material, which used to undo the
+         one set here about one run in three. Transitions off, so the value
+         read is the one at rest. */
+      localStorage.setItem('rei-material', m)
       document.documentElement.dataset['material'] = m
     }, material)
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important }' })
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
 
     return { own: await depth('.stage input.control') }
@@ -40,8 +55,14 @@ test('a control written by hand changes with the material too', async ({ page })
     await page.goto('/c/BaseTextarea')
     await page.locator('.stage textarea.control').waitFor()
     await page.evaluate((m) => {
+      /* Stored as well as set: the site's appearance controls mount a moment
+         after the page and apply the stored material, which used to undo the
+         one set here about one run in three. Transitions off, so the value
+         read is the one at rest. */
+      localStorage.setItem('rei-material', m)
       document.documentElement.dataset['material'] = m
     }, material)
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important }' })
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
     return depth('.stage textarea.control')
   }

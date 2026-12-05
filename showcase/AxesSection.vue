@@ -70,7 +70,7 @@ const pie = (swatch: readonly string[]) =>
     </div>
 
     <!-- ─────────────────────────── Materials ─────────────────────────── -->
-    <h3 class="axes-sub">Materials</h3>
+    <h3 id="axes-materials" class="axes-sub">Materials</h3>
     <div class="axes-materials">
       <button
         v-for="m in MATERIALS"
@@ -107,7 +107,7 @@ const pie = (swatch: readonly string[]) =>
     </div>
 
     <!-- ─────────────────────────── Palettes ─────────────────────────── -->
-    <h3 class="axes-sub">Palettes</h3>
+    <h3 id="axes-palettes" class="axes-sub">Palettes</h3>
     <p class="axes-note">
       Seven well-known open palettes by their official values, and three of the kit's own. The
       on-colour for every filled role is chosen by measurement, and every text pairing in both modes
@@ -142,7 +142,7 @@ const pie = (swatch: readonly string[]) =>
     </div>
 
     <!-- ─────────────────────────── Live ─────────────────────────── -->
-    <h3 class="axes-sub">All three, live</h3>
+    <h3 id="axes-live-h" class="axes-sub">All three, live</h3>
     <div class="axes-live">
       <div class="surface-raised rounded-card flex flex-col gap-4 p-5">
         <div class="grid grid-cols-2 gap-3">

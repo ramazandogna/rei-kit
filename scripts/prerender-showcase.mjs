@@ -34,7 +34,7 @@ const out = fileURLToPath(new URL('./dist-showcase/', root))
    changes between a local build and Pages, while the canonical origin is a
    fact about where this site lives and must not. */
 const base = process.env['SHOWCASE_BASE'] ?? '/'
-const site = process.env['SHOWCASE_SITE'] ?? 'https://ramazandogna.github.io/rei-kit/'
+const site = process.env['SHOWCASE_SITE'] ?? 'https://rei-kit.vercel.app/'
 
 /* The route table the app itself uses for its head tags (plain TypeScript,
    which Node 22 imports natively), so the static file and the hydrated page
@@ -81,12 +81,21 @@ const themeScript = `<script>
       try {
         var t = localStorage.getItem('rei-theme')
         if (t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+        /* Once per browser: a reader who opened the site before nord and
+           glass were its defaults had the old ones stored and kept them. */
+        if (localStorage.getItem('rei-site-defaults') !== '2') {
+          localStorage.setItem('rei-palette', 'nord')
+          localStorage.setItem('rei-material', 'glass')
+          localStorage.setItem('rei-site-defaults', '2')
+        }
         var p = localStorage.getItem('rei-palette')
         if (!p) localStorage.setItem('rei-palette', (p = 'nord'))
         if (p === 'rei') delete document.documentElement.dataset.palette
         else document.documentElement.dataset.palette = p
         var m = localStorage.getItem('rei-material')
-        if (m && m !== 'quiet') document.documentElement.dataset.material = m
+        if (!m) localStorage.setItem('rei-material', (m = 'glass'))
+        if (m === 'quiet') delete document.documentElement.dataset.material
+        else document.documentElement.dataset.material = m
       } catch (error) {}
     </script>`
 
@@ -131,7 +140,7 @@ function page(component) {
   const url = `${site}c/${component.name}/`
 
   return `<!doctype html>
-<html lang="en" data-palette="nord">
+<html lang="en" data-palette="nord" data-material="glass">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -202,7 +211,7 @@ ${ldJson([
     ${propRows(component.props)}
     <h2>About rei-kit</h2>
     <p>
-      rei-kit is an accessible Vue 3 and Tailwind CSS 4 component library: 120 components, themed by
+      rei-kit is an accessible Vue 3 and Tailwind CSS 4 component library: 123 components, themed by
       role rather than by colour on three independent axes — ten WCAG-checked palettes, four
       materials and light or dark, each switched with one attribute. Typed, tested, SSR-safe, no
       runtime dependencies, MIT.

@@ -36,8 +36,8 @@ test('the showcase loads with nothing in the console', async ({ page }) => {
 
 test('every section the nav offers is really on the page', async ({ page }) => {
   /* The other half of the same fault: a link whose target never rendered
-     scrolls nowhere and says nothing. The in-page nav is now the "On this
-     page" rail of each docs page. */
+     scrolls nowhere and says nothing. The in-page nav is the kit's
+     `PageContents` under the docs links of each page. */
   const missing: string[] = []
   let total = 0
 
@@ -51,8 +51,8 @@ test('every section the nav offers is really on the page', async ({ page }) => {
     'check',
   ]) {
     await page.goto(`/docs/${slug}`)
-    const rail = page.locator('.docs-rail-link')
-    await rail.first().waitFor()
+    const rail = page.locator('.docs-contents .rk-contents-item')
+    await rail.first().waitFor({ state: 'attached' })
     const targets = await rail.evaluateAll((links) =>
       links.map((link) => link.getAttribute('href')!.split('#')[1] ?? '').filter(Boolean),
     )

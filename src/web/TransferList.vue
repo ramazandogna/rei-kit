@@ -114,8 +114,12 @@ function remove() {
 <style>
 .rk-transfer {
   display: grid;
+  /* Its own width, not its content's: inside a flex row it shrank to fit, so
+     moving one long name across resized both lists. */
+  width: 100%;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
+  /* Top, so the two headings stay level when the lists differ in length. */
+  align-items: start;
   gap: 0.75rem;
 }
 
@@ -131,6 +135,7 @@ function remove() {
 }
 
 .rk-transfer-middle {
+  align-self: center;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

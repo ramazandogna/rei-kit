@@ -73,13 +73,13 @@ const CSS_CASES = [
      at 2.16 (the colour picker's well, hex field and swatches). */
   {
     name: 'mobile.css preset',
-    budget: 27.2, // 23.1 KB at 2.23.1: the two charts.
+    budget: 27.5, // 27.2 KB: drawn checkbox and radio. 23.1 KB at 2.23.1: the two charts.
     imports: ['mobile.css'],
     source: false,
   },
   {
     name: 'web.css preset',
-    budget: 26.9, // 22.8 KB at 2.23.1: the two charts.
+    budget: 27.3, // 27.0 KB: drawn checkbox and radio. 22.8 KB at 2.23.1: the two charts.
     imports: ['web.css'],
     source: false,
   },

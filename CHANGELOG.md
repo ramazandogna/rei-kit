@@ -22,7 +22,11 @@ Reviewing every preview on the redesigned site found these in the kit:
 - **`BaseCheckbox` draws its own box.** It was the browser's checkbox tinted
   with `accent-color`, the one control in the kit that ignored the material.
   Same markup and props; a hint or error now lines up under the label, and
-  forced colours keep the tick visible.
+  forced colours keep the tick visible. `BaseRadioGroup` draws its radios
+  the same way, so the two are one family everywhere they appear —
+  `DataTable`, `AuthForm`, `BaseCheckboxGroup` and every form an app builds.
+- **`BaseListbox`**: a description on the chosen row measured 4.4:1 in
+  solarized dark. It now sits halfway between `ink-soft` and `ink`.
 - **`BaseSheet` closes on a click outside the column.** On a wide screen the
   dim stopped at the 430px column and a click beside it did nothing.
 - **`TourShell` emits `dismiss` on a click outside the column.**

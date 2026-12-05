@@ -69,7 +69,7 @@ const describedBy = computed(() => {
         :name="id"
         :value="option.value"
         :disabled="option.disabled"
-        class="accent-primary focus-visible:outline-primary size-4 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="rk-radio focus-visible:outline-primary size-[1.125rem] shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
       />
       <span class="text-ink text-sm">{{ option.label }}</span>
     </label>
@@ -78,3 +78,60 @@ const describedBy = computed(() => {
     <p v-else-if="hint" :id="hintId" class="text-ink-soft text-xs">{{ hint }}</p>
   </fieldset>
 </template>
+
+<style scoped>
+/* Drawn rather than tinted, the same family as BaseCheckbox: the browser's
+   radio ignores the material and differs from one platform to the next. */
+.rk-radio {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  border: 1.5px solid var(--color-ink-soft);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.rk-radio:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.rk-radio:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.rk-radio::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 9999px;
+  background: var(--color-on-primary);
+  transform: scale(0);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.rk-radio:checked::after {
+  transform: scale(1);
+}
+
+/* Forced colours drop backgrounds, so a filled ring would read as empty. */
+@media (forced-colors: active) {
+  .rk-radio:checked {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .rk-radio::after {
+    background: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-radio,
+  .rk-radio::after {
+    transition: none;
+  }
+}
+</style>

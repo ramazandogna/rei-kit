@@ -257,6 +257,12 @@ function onKeydown(event: KeyboardEvent) {
   color: var(--color-ink-soft);
 }
 
+/* ink-soft is tuned for the plain ground; on the chosen row's tint it fell to
+   4.4:1 in solarized dark. Halfway to ink keeps it quieter than the label. */
+.rk-listbox-option.is-chosen .rk-listbox-description {
+  color: color-mix(in oklab, var(--color-ink) 50%, var(--color-ink-soft));
+}
+
 .rk-listbox-empty {
   padding: 1rem;
 }

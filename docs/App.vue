@@ -6,6 +6,7 @@ import { ToastHost } from '../src/index'
 import { BackToTop } from '../src/web/index'
 import MobileTabBar from './MobileTabBar.vue'
 import SiteHeader from './SiteHeader.vue'
+import { splitLocale } from './i18n'
 import { seamKey } from './seam'
 
 /* The palette carries the whole catalogue (the props of 123 components), so
@@ -69,7 +70,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <main id="top" class="site-main" tabindex="-1">
       <!-- The path, never the full path: a query is a filter on the same page,
            and keying on it remounted the catalogue on every letter typed. -->
-      <RouterView :key="route.path.startsWith('/docs') ? 'docs' : route.path" />
+      <RouterView :key="splitLocale(route.path).rest.startsWith('/docs') ? 'docs' : route.path" />
     </main>
 
     <SiteFooter />

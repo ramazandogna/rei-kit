@@ -134,7 +134,7 @@ specificity are resolved by Tailwind's output order rather than by you.
 | **`consumer.yml`**             | Packs the real tarball, installs it into three apps and runs each one's whole gate.                                                    |
 | **`pnpm size`**                | Six budgets. The build fails when one grows past its line.                                                                             |
 
-**2,180 tests across 81 files**, and every guard added is verified by being
+**2,191 tests across 82 files**, and every guard added is verified by being
 broken first.
 
 ### Built to standards

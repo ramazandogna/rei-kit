@@ -39,13 +39,21 @@ const site = process.env['SHOWCASE_SITE'] ?? 'https://rei-kit.vercel.app/'
 /* The route table the app itself uses for its head tags (plain TypeScript,
    which Node 22 imports natively), so the static file and the hydrated page
    carry the same title and description. */
-const { STATIC_META, NOT_FOUND_META, HOME_META } = await import(
+const { STATIC_META, NOT_FOUND_META, HOME_META, routeMetas, alternates } = await import(
   new URL('./docs/head-meta.ts', root).href
 )
 
-/* The FAQ and h1 the app's home renders, so the static copy and the
-   FAQPage JSON-LD say exactly what the hydrated page says. */
-const { FAQ } = await import(new URL('./docs/home-content.ts', root).href)
+/* Every language the site speaks, with its dictionary: the FAQ and h1 the
+   app's home renders, so the static copy and the FAQPage JSON-LD say
+   exactly what the hydrated page says, in the page's own language. */
+const { LOCALES } = await import(new URL('./docs/i18n/locales.ts', root).href)
+const dictionaries = new Map()
+for (const locale of LOCALES) {
+  const { default: dict } = await import(new URL(`./docs/i18n/${locale.code}/index.ts`, root).href)
+  dictionaries.set(locale.code, dict)
+}
+const english = dictionaries.get('en')
+const FAQ = english.home.faq
 const { signHtml } = await import(new URL('./docs/signature.ts', root).href)
 /* The rules every component follows, the same table the Conventions page shows. */
 const { CONVENTIONS } = await import(new URL('./docs/conventions.ts', root).href)
@@ -282,30 +290,35 @@ writeFileSync(
 
 /* Home-only crawlable copy: the same claims the app's sections make, as
    headings a non-JS crawler can rank. Other routes drop the marker. */
-const homeBlock = `<section class="boot-index">
-        <h2>Why rei-kit</h2>
-        <p>A Vue 3 UI kit for Tailwind CSS 4 that themes by role, not by colour: one set of ${catalogue.length} typed components and three independent axes. It is an npm package you update, with no runtime dependencies, SSR-safe for Nuxt and Vite.</p>
-        <h2>Four materials: quiet, glassmorphism, neobrutalism and soft</h2>
-        <p>Set <code>data-material</code> on the root and every surface changes together: flat quiet cards, frosted glassmorphism, hard-edged neobrutalism or soft shadows. No component props change. <a href="${base}themes/">Preview the materials</a>.</p>
-        <h2>Ten WCAG-checked palettes, light and dark</h2>
-        <p>Set <code>data-palette</code> to pick one of ten palettes; each is checked for WCAG AA contrast in light and dark mode. <a href="${base}docs/theming/">Theming docs</a>.</p>
-        <h2>Accessible Vue components by default</h2>
-        <p>Keyboard support, focus management and ARIA labelling follow WAI-ARIA patterns; motion respects <code>prefers-reduced-motion</code>. <a href="${base}docs/accessibility/">Accessibility docs</a>.</p>
-        <h2>Install rei-kit in three steps</h2>
-        <p><code>pnpm add rei-kit</code>, import <code>tailwindcss</code> and the kit's <code>tokens.css</code>, <code>materials.css</code> and <code>palettes.css</code>, then use a component.</p>
-        <h2>Frequently asked questions</h2>
-        ${FAQ.map((f) => `<h3>${escape(f.q)}</h3>\n        <p>${escape(f.a)}</p>`).join('\n        ')}
+function homeBlock(dict, prefix) {
+  const c = dict.meta.crawl
+  const at = (path) => `${base}${prefix ? `${prefix}/` : ''}${path}/`
+  return `<section class="boot-index">
+        <h2>${escape(c.whyTitle)}</h2>
+        <p>${escape(c.why(catalogue.length))}</p>
+        <h2>${escape(c.materialsTitle)}</h2>
+        <p>${escape(c.materials)} <a href="${at('themes')}">${escape(c.materialsLink)}</a>.</p>
+        <h2>${escape(c.palettesTitle)}</h2>
+        <p>${escape(c.palettes)} <a href="${at('docs/theming')}">${escape(c.palettesLink)}</a>.</p>
+        <h2>${escape(c.a11yTitle)}</h2>
+        <p>${escape(c.a11y)} <a href="${at('docs/accessibility')}">${escape(c.a11yLink)}</a>.</p>
+        <h2>${escape(c.installTitle)}</h2>
+        <p>${escape(c.install)}</p>
+        <h2>${escape(dict.home.faqTitle)}</h2>
+        ${dict.home.faq.map((f) => `<h3>${escape(f.q)}</h3>\n        <p>${escape(f.a)}</p>`).join('\n        ')}
         </section>`
+}
 
-const faqLd = {
+const faqLd = (dict, url, lang) => ({
   '@type': 'FAQPage',
-  '@id': `${site}#faq`,
-  mainEntity: FAQ.map((f) => ({
+  '@id': `${url}#faq`,
+  inLanguage: lang,
+  mainEntity: dict.home.faq.map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
-}
+})
 
 /* Each top-level route gets a real file, so Pages answers /components/,
    /themes/ and /docs/<slug>/ with a 200 and this route's own head, instead
@@ -347,13 +360,26 @@ function preloadsFor(page) {
 const PAGE_FOR = { '': 'HomePage', components: 'CatalogPage', themes: 'ThemesPage' }
 const pageFor = (path) => PAGE_FOR[path] ?? (path.startsWith('docs') ? 'DocsPage' : undefined)
 
-function withHead(html, meta, { noindex = false } = {}) {
+/* `locale` and `english` (the route's path in English, '' for home) are
+   given for a page that exists in every language: it gets its lang, its
+   hreflang set, and its home copy in its own words. */
+function withHead(html, meta, { noindex = false, locale = LOCALES[0], english: en = null } = {}) {
+  const dict = dictionaries.get(locale.code)
   const url = absolute(meta.path)
   const title = escape(meta.title)
   const description = escape(meta.description)
-  const preload = pageFor(meta.path) ? preloadsFor(pageFor(meta.path)) : ''
+  const englishPath = en ?? meta.path
+  const preload = pageFor(englishPath) ? preloadsFor(pageFor(englishPath)) : ''
+  const hreflang =
+    en === null
+      ? ''
+      : alternates(en)
+          .map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
+          .join('\n    ')
   let next = html
+    .replace(/<html lang="[^"]*"/, `<html lang="${locale.code}"`)
     .replace('</head>', preload ? `  ${preload}\n  </head>` : '</head>')
+    .replace('</head>', hreflang ? `  ${hreflang}\n  </head>` : '</head>')
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*"/, `$1${description}"`)
     .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
@@ -369,15 +395,17 @@ function withHead(html, meta, { noindex = false } = {}) {
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)
   }
-  next = meta.path
+  const isHome = englishPath === ''
+  next = !isHome
     ? next.replace(/\s*<!-- prerender:home -->/, '')
     : next
-        .replace('<!-- prerender:home -->', homeBlock)
+        .replace('<!-- prerender:home -->', homeBlock(dict, locale.prefix))
+        .replace(/(<main class="boot">\s*<h1>)[^<]*(<\/h1>)/, `$1${escape(dict.home.h1)}$2`)
         .replace(
           '</head>',
-          `  <script type="application/ld+json">\n${ldJson([faqLd])}\n    </script>\n  </head>`,
+          `  <script type="application/ld+json">\n${ldJson([faqLd(dict, url, locale.code)])}\n    </script>\n  </head>`,
         )
-  if (meta.path && !noindex) {
+  if (!isHome && !noindex) {
     next = next
       .replace(
         /(<main class="boot">\s*<h1>)[^<]*(<\/h1>)/,
@@ -391,25 +419,29 @@ function withHead(html, meta, { noindex = false } = {}) {
   return next
 }
 
-writeFileSync(shell, withHead(shellHtml, HOME_META))
+/* Every localized route, in every language. English is the root. */
+const localized = []
+for (const locale of LOCALES) {
+  const metas = routeMetas(dictionaries.get(locale.code), locale.prefix)
+  STATIC_META.forEach((englishMeta, i) => {
+    localized.push({ meta: metas[i], locale, english: englishMeta.path })
+  })
+}
 
-for (const meta of STATIC_META) {
-  if (!meta.path) continue
-  mkdirSync(`${out}${meta.path}/`, { recursive: true })
-  writeFileSync(`${out}${meta.path}/index.html`, withHead(shellHtml, meta))
+for (const { meta, locale, english: en } of localized) {
+  const file = meta.path ? `${out}${meta.path}/index.html` : shell
+  if (meta.path) mkdirSync(`${out}${meta.path}/`, { recursive: true })
+  writeFileSync(file, withHead(shellHtml, meta, { locale, english: en }))
 }
 /* /docs/ itself is the install page; same words, canonical to the slug. */
-mkdirSync(`${out}docs/`, { recursive: true })
-writeFileSync(
-  `${out}docs/index.html`,
-  withHead(
-    shellHtml,
-    STATIC_META.find((m) => m.path === 'docs/install'),
-  ),
-)
+for (const { meta, locale, english: en } of localized.filter((p) => p.english === 'docs/install')) {
+  const dir = `${out}${locale.prefix ? `${locale.prefix}/` : ''}docs/`
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(`${dir}index.html`, withHead(shellHtml, meta, { locale, english: en }))
+}
 
-/* Anything else still boots the app from 404.html (Pages serves it with a
-   404 status), so the router can draw its not-found page. Never indexed. */
+/* Anything else still boots the app from 404.html (served with a 404
+   status), so the router can draw its not-found page. Never indexed. */
 writeFileSync(`${out}404.html`, withHead(shellHtml, NOT_FOUND_META, { noindex: true }))
 
 /* lastmod: the date of the commit being built, not the wall clock. */
@@ -420,20 +452,24 @@ try {
   /* Not a checkout: today will do. */
 }
 
+/* Each localized page lists its siblings, which is how a search engine
+   learns that /ja/themes/ is /themes/ for a Japanese reader. */
+const entry = (loc, links = '') =>
+  `  <url><loc>${loc}</loc>${links}<lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${loc === site ? '1.0' : '0.7'}</priority></url>`
 const urls = [
-  ...STATIC_META.map((meta) => absolute(meta.path)),
-  ...catalogue.map((component) => `${site}c/${component.name}/`),
+  ...localized.map((p) => ({
+    loc: absolute(p.meta.path),
+    links: alternates(p.english)
+      .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`)
+      .join(''),
+  })),
+  ...catalogue.map((component) => ({ loc: `${site}c/${component.name}/`, links: '' })),
 ]
 writeFileSync(
   `${out}sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (url) =>
-      `  <url><loc>${url}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${url === site ? '1.0' : '0.7'}</priority></url>`,
-  )
-  .join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map((u) => entry(u.loc, u.links)).join('\n')}
 </urlset>
 `,
 )

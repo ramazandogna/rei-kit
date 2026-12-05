@@ -477,7 +477,7 @@ describe('every written component count is the real one', () => {
     'package.json',
     'README.md',
     'docs/index.html',
-    'docs/head-meta.ts',
+    'docs/i18n/en/meta.ts',
     'scripts/prerender-docs.mjs',
     ...(agents === null ? [] : ['AGENTS.md']),
   ]

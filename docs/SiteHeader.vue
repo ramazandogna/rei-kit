@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { Menu, Search } from 'lucide-vue-next'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import { BaseKbd, BaseSheet, VERSION } from '../src/index'
+import { lp, m } from './i18n'
+import LanguageSwitch from './LanguageSwitch.vue'
 import { REPO } from './site'
 
 /**
@@ -12,11 +14,11 @@ import { REPO } from './site'
  */
 defineEmits<{ find: []; 'find-intent': [] }>()
 
-const LINKS = [
-  { to: '/docs', label: 'Docs' },
-  { to: '/components', label: 'Components' },
-  { to: '/themes', label: 'Themes' },
-]
+const LINKS = computed(() => [
+  { to: lp('/docs'), label: m.value.chrome.nav.docs },
+  { to: lp('/components'), label: m.value.chrome.nav.components },
+  { to: lp('/themes'), label: m.value.chrome.nav.themes },
+])
 /* The header names the major line only; the exact release is in the footer. */
 const MAJOR = VERSION.split('.')[0]
 
@@ -40,13 +42,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 <template>
   <header class="sh" :class="{ 'is-scrolled': scrolled }">
     <div class="site-page sh-row">
-      <RouterLink to="/" class="sh-brand focus-ring">
+      <RouterLink :to="lp('/')" class="sh-brand focus-ring">
         <span class="sc-logo" aria-hidden="true">零</span>
         <span class="sh-name">rei-kit</span>
         <span class="sh-ver site-mono" :title="`v${VERSION}`">v{{ MAJOR }}</span>
       </RouterLink>
 
-      <nav class="sh-nav" aria-label="Site">
+      <nav class="sh-nav" :aria-label="m.chrome.nav.site">
         <RouterLink
           v-for="link in LINKS"
           :key="link.to"
@@ -68,17 +70,19 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         @click="$emit('find')"
       >
         <Search class="size-4" aria-hidden="true" />
-        <span class="sh-find-text">Search</span>
+        <span class="sh-find-text">{{ m.chrome.header.search }}</span>
         <BaseKbd class="sh-find-kbd" :keys="[mac ? '⌘' : 'Ctrl', 'K']" joiner="+" />
-        <span class="sr-only">the kit</span>
+        <span class="sr-only">{{ m.chrome.header.searchHint }}</span>
       </button>
+
+      <LanguageSwitch />
 
       <a
         class="sh-gh focus-ring"
         :href="REPO"
         target="_blank"
         rel="noopener"
-        aria-label="rei-kit on GitHub"
+        :aria-label="m.chrome.header.github"
       >
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
           <path
@@ -90,7 +94,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <button
         type="button"
         class="sh-menu focus-ring"
-        aria-label="Menu"
+        :aria-label="m.chrome.header.menu"
         :aria-expanded="menu"
         @click="menu = true"
       >
@@ -98,8 +102,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       </button>
     </div>
 
-    <BaseSheet v-model="menu" title="rei-kit" close-label="Close">
-      <nav class="sh-sheet" aria-label="Site">
+    <BaseSheet v-model="menu" title="rei-kit" :close-label="m.chrome.header.close">
+      <nav class="sh-sheet" :aria-label="m.chrome.nav.site">
         <RouterLink v-for="link in LINKS" :key="link.to" :to="link.to" @click="menu = false">
           {{ link.label }}
         </RouterLink>

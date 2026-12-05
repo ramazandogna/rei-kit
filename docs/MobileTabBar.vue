@@ -3,6 +3,8 @@ import { BookOpen, Home, LayoutGrid, Palette, SwatchBook } from 'lucide-vue-next
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
+import { lp, m, splitLocale } from './i18n'
+
 /**
  * Phones only (< 640px): the five places a thumb goes, pinned to the bottom
  * edge. "Look" opens the appearance sheet, so material, palette and mode are
@@ -12,22 +14,33 @@ defineProps<{ lookOpen: boolean }>()
 defineEmits<{ look: [] }>()
 
 const route = useRoute()
-const TABS = [
-  { to: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
-  { to: '/docs', label: 'Docs', icon: BookOpen, match: (p: string) => p.startsWith('/docs') },
+const TABS = computed(() => [
+  { to: lp('/'), label: m.value.chrome.nav.home, icon: Home, match: (p: string) => p === '/' },
   {
-    to: '/components',
-    label: 'Components',
+    to: lp('/docs'),
+    label: m.value.chrome.nav.docs,
+    icon: BookOpen,
+    match: (p: string) => p.startsWith('/docs'),
+  },
+  {
+    to: lp('/components'),
+    label: m.value.chrome.nav.components,
     icon: LayoutGrid,
     match: (p: string) => p.startsWith('/components') || p.startsWith('/c/'),
   },
-  { to: '/themes', label: 'Themes', icon: Palette, match: (p: string) => p.startsWith('/themes') },
-]
-const path = computed(() => route.path)
+  {
+    to: lp('/themes'),
+    label: m.value.chrome.nav.themes,
+    icon: Palette,
+    match: (p: string) => p.startsWith('/themes'),
+  },
+])
+/* The path in English terms, so `/tr/docs` matches the Docs tab. */
+const path = computed(() => splitLocale(route.path).rest)
 </script>
 
 <template>
-  <nav class="mtb surface-overlay" aria-label="Primary">
+  <nav class="mtb surface-overlay" :aria-label="m.chrome.nav.primary">
     <RouterLink
       v-for="tab in TABS"
       :key="tab.to"
@@ -49,7 +62,7 @@ const path = computed(() => route.path)
       @click="$emit('look')"
     >
       <SwatchBook class="mtb-icon" aria-hidden="true" />
-      <span>Look</span>
+      <span>{{ m.chrome.nav.look }}</span>
     </button>
   </nav>
 </template>

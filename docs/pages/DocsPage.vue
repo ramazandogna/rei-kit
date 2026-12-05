@@ -9,6 +9,7 @@ import AxesSection from '../AxesSection.vue'
 import CodeBlock from '../CodeBlock.vue'
 import { CONVENTIONS } from '../conventions'
 import { DOC_PAGES } from '../docs'
+import { lp } from '../i18n'
 import EvidenceSection from '../EvidenceSection.vue'
 import GettingStarted from '../GettingStarted.vue'
 import InstallCommand from '../InstallCommand.vue'
@@ -70,7 +71,7 @@ const dir = textDirection('ar') // 'rtl'`
       <ul>
         <li v-for="p in DOC_PAGES" :key="p.slug">
           <RouterLink
-            :to="`/docs/${p.slug}`"
+            :to="lp(`/docs/${p.slug}`)"
             class="docs-link focus-ring"
             :aria-current="p.slug === slug ? 'page' : undefined"
             >{{ p.title }}</RouterLink
@@ -200,11 +201,11 @@ const dir = textDirection('ar') // 'rtl'`
       </template>
 
       <nav class="docs-pn" aria-label="Docs pages">
-        <RouterLink v-if="prev" :to="`/docs/${prev.slug}`" class="docs-pn-link surface"
+        <RouterLink v-if="prev" :to="lp(`/docs/${prev.slug}`)" class="docs-pn-link surface"
           ><small>Previous</small><b>{{ prev.title }}</b></RouterLink
         >
         <span v-else />
-        <RouterLink v-if="next" :to="`/docs/${next.slug}`" class="docs-pn-link surface is-next"
+        <RouterLink v-if="next" :to="lp(`/docs/${next.slug}`)" class="docs-pn-link surface is-next"
           ><small>Next</small><b>{{ next.title }}</b></RouterLink
         >
       </nav>

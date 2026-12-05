@@ -17,6 +17,7 @@ import type { ThemePreference } from '../src/index'
 import { CommandMenu } from '../src/web/index'
 import { ENTRIES, ENTRY_LABEL, REPO, plain } from './catalog'
 import { DOC_PAGES } from './docs'
+import { lp } from './i18n'
 import { seam } from './seam'
 
 /**
@@ -169,13 +170,13 @@ async function onSelect(id: string) {
   const kind = id.slice(0, at)
   const value = id.slice(at + 1)
 
-  if (kind === 'go') void router.push(value)
+  if (kind === 'go') void router.push(lp(value))
   else if (kind === 'c') {
     remember(value)
     void router.push(`/c/${value}`)
   } else if (kind === 'doc') {
     const [slug, hash] = value.split('#')
-    void router.push({ path: `/docs/${slug}`, hash: hash ? `#${hash}` : '' })
+    void router.push({ path: lp(`/docs/${slug}`), hash: hash ? `#${hash}` : '' })
   } else if (kind === 'mat') {
     seam(() => {
       material.value = value as (typeof MATERIALS)[number]

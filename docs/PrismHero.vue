@@ -11,7 +11,7 @@ import {
   usePalette,
 } from '../src/index'
 import { HeroBackdrop } from '../src/motion/index'
-import { HOME_H1 } from './home-content'
+import { m } from './i18n'
 import { COMPONENT_COUNT } from './site'
 import { SIZE, kb } from './sizes'
 import PrismCard, { prismAmount } from './PrismCard.vue'
@@ -267,10 +267,10 @@ const count = computed(() => COMPONENT_COUNT)
     <HeroBackdrop variant="aurora" fade="radial" :animate="false" class="prism-bg" />
     <div ref="bands" class="prism-bands" aria-hidden="true">
       <span
-        v-for="(m, i) in MATERIALS"
-        :key="m"
+        v-for="(mat, i) in MATERIALS"
+        :key="mat"
         class="prism-band"
-        :data-material="m"
+        :data-material="mat"
         :data-i="i"
       />
     </div>
@@ -286,7 +286,7 @@ const count = computed(() => COMPONENT_COUNT)
         >
       </p>
       <h1 id="hero-title" class="prism-title">
-        <span class="sr-only">{{ HOME_H1 }}. </span>Change one attribute.<span
+        <span class="sr-only">{{ m.home.h1 }}. </span>Change one attribute.<span
           >Every surface follows.</span
         >
       </h1>
@@ -315,16 +315,16 @@ const count = computed(() => COMPONENT_COUNT)
           The same card shown in four materials: quiet, glass, brutal and soft.
         </figcaption>
         <div
-          v-for="(m, i) in MATERIALS"
-          :key="m"
+          v-for="(mat, i) in MATERIALS"
+          :key="mat"
           class="prism-layer"
-          :data-material="m"
+          :data-material="mat"
           :data-i="i"
           inert
           aria-hidden="true"
         >
           <PrismCard />
-          <span class="prism-tag site-mono">{{ m }}</span>
+          <span class="prism-tag site-mono">{{ mat }}</span>
         </div>
         <div v-if="intro !== 'off'" class="prism-mosaic" aria-hidden="true">
           <span v-for="t in tiles" :key="t.i" :style="{ transitionDelay: `${t.delay}ms` }" />

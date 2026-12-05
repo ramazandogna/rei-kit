@@ -3,6 +3,14 @@ import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router
 
 import App from './App.vue'
 import { applyRouteHead } from './head'
+import {
+  PREFIX_PATTERN,
+  locale,
+  localizePath,
+  preferredLocale,
+  setLocale,
+  splitLocale,
+} from './i18n'
 import { reduceMotion, showSeamLine } from './seam'
 import { printSignature } from './signature'
 import './main.css'
@@ -23,11 +31,29 @@ const router = createRouter({
     ? createWebHashHistory()
     : createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', name: 'home', component: () => import('./pages/HomePage.vue') },
-    { path: '/components', name: 'catalog', component: () => import('./pages/CatalogPage.vue') },
+    /* Every page but a component's has a copy per language, under its
+       prefix; English is the bare path. */
+    {
+      path: `/:lang(${PREFIX_PATTERN})?`,
+      name: 'home',
+      component: () => import('./pages/HomePage.vue'),
+    },
+    {
+      path: `/:lang(${PREFIX_PATTERN})?/components`,
+      name: 'catalog',
+      component: () => import('./pages/CatalogPage.vue'),
+    },
     { path: '/c/:name', name: 'component', component: () => import('./pages/ComponentPage.vue') },
-    { path: '/themes', name: 'themes', component: () => import('./pages/ThemesPage.vue') },
-    { path: '/docs/:page?', name: 'docs', component: () => import('./pages/DocsPage.vue') },
+    {
+      path: `/:lang(${PREFIX_PATTERN})?/themes`,
+      name: 'themes',
+      component: () => import('./pages/ThemesPage.vue'),
+    },
+    {
+      path: `/:lang(${PREFIX_PATTERN})?/docs/:page?`,
+      name: 'docs',
+      component: () => import('./pages/DocsPage.vue'),
+    },
     { path: '/:pathMatch(.*)*', name: '404', component: () => import('./pages/NotFound.vue') },
   ],
   scrollBehavior(to, from, saved) {
@@ -37,6 +63,23 @@ const router = createRouter({
     if (to.hash) return { el: to.hash, top: 72 }
     return { top: 0 }
   },
+})
+
+/* The language comes from the URL. A component page has none of its own and
+   keeps the reader's. The first visit to an English address, from a reader
+   who never chose, opens in their browser's language when the site has it;
+   a crawler announces none, so it always gets the page the link named. */
+router.beforeEach(async (to, from) => {
+  if (to.name === 'component') {
+    await setLocale(from.name ? locale.value : preferredLocale())
+    return
+  }
+  const { locale: inUrl } = splitLocale(to.path)
+  if (!from.name && !inUrl.prefix && to.name !== '404') {
+    const wanted = preferredLocale()
+    if (wanted !== 'en') return localizePath(to.fullPath, wanted)
+  }
+  await setLocale(inUrl.code)
 })
 
 /* View Transitions on navigation. The new page is rendered inside the

@@ -4,6 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import { BaseBadge, BaseButton, BaseChip, BaseInput, EmptyState, ScrollArea } from '../../src/index'
 import { CATEGORIES, ENTRIES, ENTRY_LABEL, plain } from '../catalog'
+import { splitLocale } from '../i18n'
 import { ART_SPRITE, HINT, NEW, artFor } from '../catalog-art'
 
 /**
@@ -45,7 +46,7 @@ watch([query, active], syncUrl)
 watch(
   () => route.query,
   () => {
-    if (route.path !== '/components') return
+    if (splitLocale(route.path).rest !== '/components') return
     const c = catFromUrl()
     if (c !== active.value) active.value = c
     const q = one(route.query['q'])

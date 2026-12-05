@@ -341,12 +341,6 @@ material.value = '<b>{{ material }}</b>'</code></pre>
   gap: 1rem;
 }
 
-@media (min-width: 56rem) {
-  .axes-live {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
 .axes-code {
   display: flex;
   flex-direction: column;

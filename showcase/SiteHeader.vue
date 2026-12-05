@@ -12,7 +12,7 @@ import { REPO } from './site'
  */
 defineEmits<{ find: [] }>()
 
-const SERIES = VERSION.split('.').slice(0, 2).join('.')
+const MAJOR = VERSION.split('.')[0]
 const LINKS = [
   { to: '/components', label: 'Components' },
   { to: '/themes', label: 'Themes' },
@@ -41,7 +41,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <RouterLink to="/" class="sh-brand focus-ring">
         <span class="sc-logo" aria-hidden="true">零</span>
         <span class="sh-name">rei-kit</span>
-        <span class="sh-ver site-mono" :title="`v${VERSION}`">v{{ SERIES }}</span>
+        <span class="sh-ver site-mono" :title="`v${VERSION}`">V{{ MAJOR }}</span>
       </RouterLink>
 
       <nav class="sh-nav" aria-label="Site">
@@ -142,11 +142,17 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   margin-inline-end: 16px;
   border-radius: var(--radius-control);
 }
+/* The wordmark's line box is the logo's height, so the two read as one mark. */
 .sh-name {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 .sh-ver {
+  border: 1px solid var(--color-hair);
+  border-radius: 9999px;
+  padding: 1px 7px;
   font-size: var(--site-text-xs);
   color: var(--color-ink-soft);
 }

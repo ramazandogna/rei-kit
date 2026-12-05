@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
 /**
@@ -46,6 +46,7 @@ const { STATIC_META, NOT_FOUND_META, HOME_META } = await import(
 /* The FAQ and h1 the app's home renders, so the static copy and the
    FAQPage JSON-LD say exactly what the hydrated page says. */
 const { FAQ } = await import(new URL('./showcase/home-content.ts', root).href)
+const { signHtml } = await import(new URL('./showcase/signature.ts', root).href)
 
 const catalogue = JSON.parse(
   readFileSync(fileURLToPath(new URL('./showcase/props.generated.json', root)), 'utf8'),
@@ -477,6 +478,16 @@ ${FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 /* The manifest is a build input, not part of the site. */
 rmSync(`${out}.vite`, { recursive: true, force: true })
+
+/* The author's signature at the top of every page's source, last, so every
+   file written above carries it and nothing after it reformats the comment. */
+const pages = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((file) =>
+  file.endsWith('.html'),
+)
+for (const file of pages) {
+  const path = `${out}${file}`
+  writeFileSync(path, signHtml(readFileSync(path, 'utf8')))
+}
 
 console.log(
   `prerender-showcase: ${catalogue.length} component pages, a sitemap of ${urls.length} URLs, and the shell names them all`,

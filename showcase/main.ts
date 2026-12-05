@@ -4,6 +4,7 @@ import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router
 import App from './App.vue'
 import { applyRouteHead } from './head'
 import { reduceMotion, showSeamLine } from './seam'
+import { printSignature } from './signature'
 import './main.css'
 
 /**
@@ -92,6 +93,7 @@ void Promise.all([
   new Promise((r) => setTimeout(r, wait)),
 ]).then(() => {
   app.mount('#app')
+  printSignature()
   if (!bootStage) return
   if (reduceMotion()) {
     bootStage.remove()

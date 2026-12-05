@@ -533,12 +533,6 @@ const pie = (swatch: readonly string[]) =>
   align-items: start;
 }
 
-@media (min-width: 56rem) {
-  .mk-row {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  }
-}
-
 .mk-panel {
   border-radius: var(--radius-card);
   padding: 1.25rem;

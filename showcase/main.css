@@ -131,21 +131,17 @@ body {
   color: var(--color-ink-soft);
 }
 
-/* One column on a phone, sized by the page rather than by the longest line
-   in it — a code sample's own width would otherwise set the column, and a
-   marquee's track alone is two thousand pixels wide. Two from a laptop up. */
+/* One column at every width: the demo or the prose first, its code
+   underneath at the full width of the docs column, so a sample is read at
+   its own line length instead of wrapped into half the page. `minmax(0, 1fr)`
+   keeps the column sized by the page rather than by the longest line in it —
+   a marquee's track alone is two thousand pixels wide. */
 .sc-part-row {
   margin-top: 1rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-}
-
-@media (min-width: 64rem) {
-  .sc-part-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
 }
 
 /* The way in to the command palette, beside the appearance controls. It is a
@@ -488,18 +484,24 @@ html body {
 .site-mono {
   font-family: var(--site-mono);
 }
-.site-section {
-  padding-block: 4rem;
+/* One vertical rhythm for every home section. Sections stack, so the gap
+   between two of them is twice this value: 5rem on phones, 7rem on tablets,
+   9rem on desktops. Every section uses the same value; none sets its own. */
+:root {
+  --site-section-y: 2.5rem;
 }
 @media (min-width: 40rem) {
-  .site-section {
-    padding-block: 6rem;
+  :root {
+    --site-section-y: 3.5rem;
   }
 }
 @media (min-width: 64rem) {
-  .site-section {
-    padding-block: 8rem;
+  :root {
+    --site-section-y: 4.5rem;
   }
+}
+.site-section {
+  padding-block: var(--site-section-y);
 }
 
 /* Prism hero registrations: registered so the seams interpolate and the

@@ -68,7 +68,8 @@ const JS = TS.replace(' lang="ts"', '')
   font-size: var(--site-text-lg);
 }
 .is-link {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-top: 32px;
   color: var(--color-primary);
   font-weight: 600;

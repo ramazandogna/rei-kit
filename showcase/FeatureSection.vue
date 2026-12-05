@@ -74,7 +74,7 @@ const WEIGHTS = [
 
 <style scoped>
 .fs {
-  padding-block: 5rem 2rem;
+  padding-block: calc(var(--site-section-y) * 1.5) var(--site-section-y);
 }
 .fs-title {
   font-size: clamp(2.25rem, 6vw, 4.5rem);
